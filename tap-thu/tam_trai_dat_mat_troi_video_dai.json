@@ -1,0 +1,1079 @@
+{
+ "title": "地球の中心は6000℃！太陽と同じ熱さなのに溶けない理由",
+ "title_vi": "Tâm Trái Đất 6.000°C, nóng ngang Mặt Trời mà không tan chảy: vì sao?",
+ "thumbnailText": "地球の中心 6000℃",
+ "beats": [
+  {
+   "id": "beat_01",
+   "scene": "sun_surface",
+   "cameraPreset": "sun_kai",
+   "characterAction": "freefall_float",
+   "emotion": "sweating",
+   "spacesuit": true,
+   "caption": "太陽の表面",
+   "sun": {
+    "sunLabel": "太陽の表面 約5500℃",
+    "countUp": true,
+    "activity": 1.3
+   },
+   "sfx": [
+    {
+     "text": "アチチッ!!",
+     "at": 1.4,
+     "color": "#ffcf3a"
+    }
+   ],
+   "hideHud": true,
+   "vi_note": "Nóng quá…! Đây là bề mặt Mặt Trời, khoảng 5.500°C.",
+   "ja_narration": "アッツ…！ここは太陽の表面。温度は、およそ5500℃です。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_02",
+   "scene": "sun_surface",
+   "cameraPreset": "sun_compare",
+   "characterAction": "idle",
+   "caption": "足の下に太陽！？",
+   "sun": {
+    "linkLabel": "ほぼ同じ！"
+   },
+   "hideHud": true,
+   "vi_note": "Nhưng thật ra… có một nơi nóng ngang vậy ngay dưới chân chúng ta.",
+   "ja_narration": "でも実は…これと同じくらい熱い場所が、ぼくたちの足の下にあるんです。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_intro",
+   "scene": "stage_studio",
+   "cameraPreset": "studio_front",
+   "characterAction": "idle_wave",
+   "emotion": "excited",
+   "brandOverlay": {
+    "type": "intro_banner",
+    "channelName": "もしも検証ラボ",
+    "headline": "地球の中心 vs 太陽",
+    "subline": "どっちが熱い？3Dで検証"
+   },
+   "hideHud": true,
+   "vi_note": "Chào mừng đến もしも検証ラボ, mình là Kai! Hôm nay so tâm Trái Đất với Mặt Trời, bên nào nóng hơn.",
+   "ja_narration": "もしも検証ラボへようこそ、案内役のカイです！今回は、地球の中心と太陽、どっちが熱いのか、3Dで本気で比べます！",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_04",
+   "scene": "japanese_street",
+   "cameraPreset": "front_medium",
+   "characterAction": "look_down",
+   "emotion": "curious",
+   "env": {
+    "timeOfDay": "day",
+    "showHole": true
+   },
+   "hudMarks": [
+    "地表",
+    "外核",
+    "中心"
+   ],
+   "vi_note": "Xuất phát từ phố Tokyo. Từ đây xuống tâm Trái Đất là 6.371 km thẳng xuống.",
+   "ja_narration": "スタートは東京の道。ここから地球の中心までは、まっすぐ下に6371キロです。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_05",
+   "scene": "earth_cutaway",
+   "cameraPreset": "cut_side",
+   "characterAction": "idle",
+   "cutaway": {
+    "label": "中心まで 6371km",
+    "labelAt": "center"
+   },
+   "hideHud": true,
+   "vi_note": "Tokyo – Osaka khoảng 400 km. Tâm Trái Đất sâu gấp 16 lần quãng đó.",
+   "ja_narration": "東京から大阪までが約400キロ。その16倍も深いところです。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_06",
+   "scene": "underground_tunnel",
+   "cameraPreset": "tunnel_follow",
+   "characterAction": "freefall_float",
+   "emotion": "excited",
+   "spacesuit": true,
+   "platform": true,
+   "hudMarks": [
+    "地表",
+    "外核",
+    "中心"
+   ],
+   "vi_note": "Xuất phát! Đầu tiên xuyên qua lớp ngoài cùng: vỏ Trái Đất.",
+   "ja_narration": "では、さっそく出発！まずは地面のいちばん外がわ、「地殻」をぬけていきます。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 35,
+    "speedKmh": 0,
+    "progress": 0.003
+   }
+  },
+  {
+   "id": "beat_07",
+   "scene": "stage_studio",
+   "cameraPreset": "studio_front",
+   "characterAction": "point_explain",
+   "visual": {
+    "type": "gauge",
+    "title": "地殻の底（約30km）",
+    "fromValue": 15,
+    "toValue": 500,
+    "unit": "℃",
+    "position": "right"
+   },
+   "hideHud": true,
+   "vi_note": "Đáy vỏ Trái Đất, sâu khoảng 30 km, đã vài trăm độ C. Từ đây càng xuống càng nóng.",
+   "ja_narration": "地殻のいちばん下、深さ30キロくらいで、温度はもう数百℃。ここからどんどん熱くなります。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 35,
+    "speedKmh": 0,
+    "progress": 0.003
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 35,
+    "speedKmh": 0,
+    "progress": 0.003
+   }
+  },
+  {
+   "id": "beat_08",
+   "scene": "underground_tunnel",
+   "cameraPreset": "tunnel_follow",
+   "characterAction": "freefall_float",
+   "emotion": "curious",
+   "spacesuit": true,
+   "platform": true,
+   "caption": "マントル",
+   "hudMarks": [
+    "地表",
+    "外核",
+    "中心"
+   ],
+   "vi_note": "Bên dưới là lớp phủ (manti). Là đá nhưng vẫn chảy rất chậm, vài cm mỗi năm.",
+   "ja_narration": "その下は「マントル」。岩なのに、1年に数センチほど、とてもゆっくり流れているんです。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 35,
+    "speedKmh": 0,
+    "progress": 0.003
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 2900,
+    "speedKmh": 0,
+    "progress": 0.228
+   }
+  },
+  {
+   "id": "beat_09",
+   "scene": "stage_studio",
+   "cameraPreset": "studio_front",
+   "characterAction": "point_explain",
+   "visual": {
+    "type": "gauge",
+    "title": "マントルの底（2900km）",
+    "fromValue": 500,
+    "toValue": 4000,
+    "unit": "℃",
+    "position": "right"
+   },
+   "hideHud": true,
+   "vi_note": "Đáy lớp phủ, sâu 2.900 km, khoảng 4.000°C.",
+   "ja_narration": "マントルの底、深さ2900キロでは、およそ4000℃。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 2900,
+    "speedKmh": 0,
+    "progress": 0.228
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 2900,
+    "speedKmh": 0,
+    "progress": 0.228
+   }
+  },
+  {
+   "id": "beat_10",
+   "scene": "underground_tunnel",
+   "cameraPreset": "tunnel_follow",
+   "characterAction": "freefall_float",
+   "emotion": "sweating",
+   "spacesuit": true,
+   "platform": true,
+   "caption": "外核＝溶けた鉄",
+   "hudMarks": [
+    "地表",
+    "外核",
+    "中心"
+   ],
+   "vi_note": "Từ 2.900 km là lõi ngoài: một biển sắt nóng chảy.",
+   "ja_narration": "深さ2900キロからは「外核」。どろどろに溶けた鉄の海です。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 2900,
+    "speedKmh": 0,
+    "progress": 0.228
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 5150,
+    "speedKmh": 0,
+    "progress": 0.404
+   }
+  },
+  {
+   "id": "beat_11",
+   "scene": "earth_cutaway",
+   "cameraPreset": "cut_front",
+   "characterAction": "idle",
+   "cutaway": {
+    "overlay": "magnetic",
+    "label": "地球は大きな磁石",
+    "labelAt": "center"
+   },
+   "hideHud": true,
+   "vi_note": "Sắt lỏng chuyển động khiến cả Trái Đất thành một nam châm khổng lồ.",
+   "ja_narration": "この溶けた鉄がぐるぐる動くことで、地球ぜんたいが大きな磁石になっています。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_12",
+   "scene": "underground_tunnel",
+   "cameraPreset": "core_orbit",
+   "characterAction": "freefall_float",
+   "emotion": "shocked",
+   "spacesuit": true,
+   "platform": true,
+   "sfx": [
+    {
+     "text": "ゴォォォ…",
+     "at": 0.6,
+     "color": "#ff9a3a"
+    }
+   ],
+   "hudMarks": [
+    "地表",
+    "外核",
+    "中心"
+   ],
+   "vi_note": "Và cuối cùng tới tâm: lõi trong. Nhiệt độ khoảng 5.000–6.000°C!",
+   "ja_narration": "そしてついに、地球の中心「内核」へ。温度は、およそ5000〜6000℃！",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 6371,
+    "speedKmh": 0,
+    "progress": 0.5
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 6371,
+    "speedKmh": 0,
+    "progress": 0.5
+   }
+  },
+  {
+   "id": "beat_13",
+   "scene": "sun_surface",
+   "cameraPreset": "sun_compare",
+   "characterAction": "idle",
+   "caption": "ほぼ同じ！",
+   "sun": {
+    "countUp": true
+   },
+   "hideHud": true,
+   "vi_note": "Bề mặt Mặt Trời khoảng 5.500°C. Gần như bằng tâm Trái Đất!",
+   "ja_narration": "太陽の表面は約5500℃。地球の中心と、ほとんど同じなんです！",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_like",
+   "scene": "stage_studio",
+   "cameraPreset": "studio_front",
+   "characterAction": "idle_wave",
+   "emotion": "excited",
+   "promo": {
+    "type": "like_surprise",
+    "text": "高評価で サプライズ解禁！",
+    "sub": "このあと… 太陽の中心は何℃？🔥",
+    "at": 0.4
+   },
+   "hideHud": true,
+   "vi_note": "Thấy hay thì bấm Like nhé! Bất ngờ: lát nữa sẽ biết nhiệt độ khủng khiếp ở TÂM Mặt Trời.",
+   "ja_narration": "ここまで面白いと思ったら、高評価をポチッとお願いします！押してくれたあなたに、ちょっとしたサプライズ。このあと、太陽の「中心」の、とんでもない温度がわかります。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_15",
+   "scene": "sun_surface",
+   "cameraPreset": "sun_core",
+   "characterAction": "idle",
+   "caption": "なぜ溶けない？",
+   "sun": {
+    "coreLabel": "内核 かたい鉄のボール"
+   },
+   "hideHud": true,
+   "vi_note": "Nhưng lạ ở chỗ: nóng vậy mà lõi trong lại là quả cầu sắt RẮN, không tan chảy.",
+   "ja_narration": "でも、ふしぎなことがあります。こんなに熱いのに、中心の内核は、溶けていない「かたい鉄のボール」なんです。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_16",
+   "scene": "stage_studio",
+   "cameraPreset": "studio_front",
+   "characterAction": "point_explain",
+   "visual": {
+    "type": "fact_card",
+    "title": "地球の中心の圧力",
+    "highlightText": "約360万気圧",
+    "subText": "上の岩と鉄の重さでおされる",
+    "position": "right"
+   },
+   "hideHud": true,
+   "vi_note": "Lý do là áp suất: sức nặng của đá và sắt phía trên ép tới khoảng 3,6 triệu lần áp suất mặt đất.",
+   "ja_narration": "理由は「圧力」。上にのっている岩や鉄の重さで、地上のおよそ360万倍の力でおされているんです。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 6371,
+    "speedKmh": 0,
+    "progress": 0.5
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 6371,
+    "speedKmh": 0,
+    "progress": 0.5
+   }
+  },
+  {
+   "id": "beat_17",
+   "scene": "stage_studio",
+   "cameraPreset": "studio_front",
+   "characterAction": "point_explain",
+   "visual": {
+    "type": "split_compare",
+    "leftTitle": "地上の鉄",
+    "leftSub": "約1500℃で溶ける",
+    "rightTitle": "地球の中心の鉄",
+    "rightSub": "5000℃以上でも かたいまま",
+    "position": "right"
+   },
+   "hideHud": true,
+   "vi_note": "Sắt ở mặt đất tan ở khoảng 1.500°C. Nhưng bị ép mạnh thì cần nóng hơn nhiều mới tan, nên sắt ở tâm vẫn rắn dù trên 5.000°C.",
+   "ja_narration": "地上の鉄は、約1500℃で溶けます。でも強くおされると、溶けるのにもっと高い温度が必要になる。だから中心の鉄は、5000℃をこえてもかたいままなんです。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 6371,
+    "speedKmh": 0,
+    "progress": 0.5
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 6371,
+    "speedKmh": 0,
+    "progress": 0.5
+   }
+  },
+  {
+   "id": "beat_18",
+   "scene": "stage_studio",
+   "cameraPreset": "studio_front",
+   "characterAction": "point_explain",
+   "visual": {
+    "type": "fact_card",
+    "title": "内核の大きさ",
+    "highlightText": "半径 約1220km",
+    "subText": "月の約7割の大きさ",
+    "position": "right"
+   },
+   "hideHud": true,
+   "vi_note": "Lõi trong có bán kính khoảng 1.220 km, bằng khoảng 70% Mặt Trăng.",
+   "ja_narration": "内核の大きさは、半径およそ1220キロ。なんと、月の大きさの約7割もあります。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 6371,
+    "speedKmh": 0,
+    "progress": 0.5
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 6371,
+    "speedKmh": 0,
+    "progress": 0.5
+   }
+  },
+  {
+   "id": "beat_19",
+   "scene": "stage_studio",
+   "cameraPreset": "studio_front",
+   "characterAction": "point_explain",
+   "visual": {
+    "type": "fact_card",
+    "title": "熱い理由①",
+    "highlightText": "生まれたときの熱",
+    "subText": "46億年前の熱が まだ残っている",
+    "position": "right"
+   },
+   "hideHud": true,
+   "vi_note": "Vì sao bên trong Trái Đất nóng vậy? Thứ nhất: nhiệt từ lúc Trái Đất hình thành 4,6 tỉ năm trước vẫn còn.",
+   "ja_narration": "では、なぜ地球の中はこんなに熱いのか。ひとつめは、46億年前に地球が生まれたときの熱が、まだ残っているからです。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_20",
+   "scene": "stage_studio",
+   "cameraPreset": "studio_front",
+   "characterAction": "point_explain",
+   "visual": {
+    "type": "fact_card",
+    "title": "熱い理由②",
+    "highlightText": "中から出る熱",
+    "subText": "ウランやトリウムが 少しずつ熱を出す",
+    "position": "right"
+   },
+   "hideHud": true,
+   "vi_note": "Thứ hai: các chất như urani, thori liên tục toả nhiệt từng chút một qua thời gian dài.",
+   "ja_narration": "ふたつめは、ウランやトリウムなどの物質が、長い時間をかけて少しずつ熱を出し続けているからです。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_21",
+   "scene": "earth_globe",
+   "cameraPreset": "globe_wide",
+   "characterAction": "idle",
+   "hideHud": true,
+   "vi_note": "Vì vậy dù đã 4,6 tỉ năm, bên trong Trái Đất vẫn nóng hổi.",
+   "ja_narration": "だから地球は、46億年たった今でも、中がアツアツなんですね。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_21a",
+   "scene": "kola_borehole",
+   "cameraPreset": "kola_section",
+   "characterAction": "idle",
+   "emotion": "curious",
+   "hideHud": true,
+   "kola": {
+    "label": "人類最深 12km"
+   },
+   "vi_note": "Khoan đã. Hố sâu nhất loài người khoan chỉ 12 km. Chưa ai từng xuống tâm Trái Đất.",
+   "ja_narration": "でも、ちょっと待って。人類が掘ったいちばん深い穴でも、たった12キロ。地球の中心まで行った人は、だれもいません。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0
+   }
+  },
+  {
+   "id": "beat_21b",
+   "scene": "earth_cutaway",
+   "cameraPreset": "cut_side",
+   "characterAction": "idle",
+   "hideHud": true,
+   "cutaway": {
+    "overlay": "seismic",
+    "label": "地震の波"
+   },
+   "vi_note": "Manh mối là sóng địa chấn: cách sóng truyền qua lòng đất thay đổi ở đâu cho biết bên trong ra sao.",
+   "ja_narration": "手がかりは「地震の波」。地震の波が地球の中を通るとき、伝わり方が変わる場所から、中のようすがわかるんです。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0
+   }
+  },
+  {
+   "id": "beat_21c",
+   "scene": "stage_studio",
+   "cameraPreset": "studio_front",
+   "characterAction": "point_explain",
+   "hideHud": true,
+   "visual": {
+    "type": "split_compare",
+    "leftTitle": "外核",
+    "leftSub": "ある波が通れない → 液体",
+    "rightTitle": "内核",
+    "rightSub": "1936年 レーマンが発見 → かたい",
+    "position": "right"
+   },
+   "vi_note": "Có loại sóng không đi qua chất lỏng; nó dừng ở lõi ngoài nên biết lõi ngoài là sắt lỏng. Lõi trong rắn được nhà địa chấn Lehmann (Đan Mạch) phát hiện năm 1936.",
+   "ja_narration": "たとえば、ある種類の波は液体を通れません。その波が外核で止まることから、外核は溶けた鉄だとわかりました。そして内核がかたいことは、1936年、デンマークの地震学者レーマンが見つけたんです。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0
+   }
+  },
+  {
+   "id": "beat_22",
+   "scene": "sun_surface",
+   "cameraPreset": "sun_wide",
+   "characterAction": "idle",
+   "sun": {
+    "sunLabel": "太陽の中心は？"
+   },
+   "hideHud": true,
+   "vi_note": "Giờ là bất ngờ: tâm Mặt Trời nóng bao nhiêu độ?",
+   "ja_narration": "では、いよいよサプライズ。太陽の「中心」は、何℃だと思いますか？",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_23",
+   "scene": "sun_surface",
+   "cameraPreset": "sun_flare",
+   "characterAction": "freefall_float",
+   "emotion": "shocked",
+   "spacesuit": true,
+   "caption": "太陽の中心 約1500万℃",
+   "sun": {
+    "activity": 1.8,
+    "sunLabel": "中心 約1500万℃"
+   },
+   "sfx": [
+    {
+     "text": "ケタちがい!!",
+     "at": 0.9,
+     "color": "#ff4a2a",
+     "size": 1.2
+    }
+   ],
+   "hideHud": true,
+   "vi_note": "Đáp án… khoảng 15 triệu °C! Gấp khoảng 2.500 lần tâm Trái Đất!",
+   "ja_narration": "答えは…およそ1500万℃！地球の中心の、なんと2500倍です！",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_24",
+   "scene": "stage_studio",
+   "cameraPreset": "studio_front",
+   "characterAction": "point_explain",
+   "visual": {
+    "type": "bar_compare",
+    "title": "温度くらべ（℃）",
+    "items": [
+     {
+      "label": "地球の中心",
+      "value": 6000,
+      "unit": "℃",
+      "color": "#ff9a3a"
+     },
+     {
+      "label": "太陽の表面",
+      "value": 5500,
+      "unit": "℃",
+      "color": "#ffd23a"
+     },
+     {
+      "label": "太陽の中心",
+      "value": 15000000,
+      "unit": "℃",
+      "color": "#ff4a2a"
+     }
+    ],
+    "position": "right"
+   },
+   "hideHud": true,
+   "vi_note": "Vẽ thành biểu đồ thì tâm Trái Đất và bề mặt Mặt Trời gần như không thấy khi so với tâm Mặt Trời.",
+   "ja_narration": "グラフにすると、こんな感じ。地球の中心も、太陽の表面も、太陽の中心にくらべたら、ほとんど見えません。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_25",
+   "scene": "stage_studio",
+   "cameraPreset": "studio_front",
+   "characterAction": "point_explain",
+   "visual": {
+    "type": "fact_card",
+    "title": "太陽のなぞ",
+    "highlightText": "コロナ 100万℃以上",
+    "subText": "表面より外なのに ずっと熱い",
+    "position": "right"
+   },
+   "hideHud": true,
+   "vi_note": "Lạ hơn nữa là vành nhật hoa: ở ngoài bề mặt mà lại hơn 1 triệu °C. Vì sao thì khoa học vẫn chưa giải thích trọn vẹn.",
+   "ja_narration": "さらにふしぎなのが、太陽のまわりの「コロナ」。表面より外がわなのに、100万℃以上。なぜそんなに熱いのか、じつはまだ完全にはわかっていません。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_26",
+   "scene": "solar_system",
+   "cameraPreset": "solar_earth",
+   "characterAction": "idle",
+   "hideHud": true,
+   "vi_note": "Từ Mặt Trời tới Trái Đất khoảng 150 triệu km.",
+   "ja_narration": "そんな太陽から地球までは、およそ1億5000万キロ。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_27",
+   "scene": "sun_surface",
+   "cameraPreset": "sun_compare",
+   "characterAction": "idle",
+   "caption": "直径 約109倍",
+   "sun": {
+    "trueScale": true,
+    "linkLabel": "",
+    "sunLabel": "太陽",
+    "coreLabel": "地球"
+   },
+   "hideHud": true,
+   "vi_note": "Về kích thước, Mặt Trời to gấp khoảng 109 lần Trái Đất: xếp 109 Trái Đất mới bằng đường kính Mặt Trời.",
+   "ja_narration": "大きさも、太陽は地球の約109倍。地球を109個ならべて、やっと太陽の直径になります。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_28",
+   "scene": "onsen_bath",
+   "cameraPreset": "onsen_kai",
+   "characterAction": "idle",
+   "emotion": "excited",
+   "onsen": {
+    "sign": "♨ 地球の熱の湯"
+   },
+   "sfx": [
+    {
+     "text": "チャポン♪",
+     "at": 0.3,
+     "color": "#ffd27a"
+    }
+   ],
+   "hideHud": true,
+   "vi_note": "Thật ra hơi nóng trong lòng đất tới tận đời sống chúng ta. Ví dụ… suối nước nóng! Phù~",
+   "ja_narration": "じつは地球の中の熱は、ぼくたちのくらしにも届いています。たとえば…温泉！ふぅ〜。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_29",
+   "scene": "stage_studio",
+   "cameraPreset": "studio_front",
+   "characterAction": "point_explain",
+   "visual": {
+    "type": "fact_card",
+    "title": "地球の熱の使いみち",
+    "highlightText": "地熱発電",
+    "subText": "地下の熱で 電気をつくる",
+    "position": "right"
+   },
+   "hideHud": true,
+   "vi_note": "Ở Nhật nhiều núi lửa, người ta còn dùng nhiệt trong lòng đất để làm điện: điện địa nhiệt.",
+   "ja_narration": "火山の多い日本では、地下の熱で電気をつくる「地熱発電」もおこなわれています。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_30",
+   "scene": "earth_cutaway",
+   "cameraPreset": "cut_wide",
+   "characterAction": "idle",
+   "cutaway": {
+    "overlay": "magnetic",
+    "label": "太陽風から守るバリア",
+    "labelAt": "center"
+   },
+   "hideHud": true,
+   "vi_note": "Và từ trường do lõi ngoài tạo ra là tấm khiên bảo vệ Trái Đất khỏi gió Mặt Trời.",
+   "ja_narration": "そして外核がつくる磁石の力は、太陽から飛んでくる「太陽風」から、地球を守るバリアにもなっているんです。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_31",
+   "scene": "stage_studio",
+   "cameraPreset": "studio_front",
+   "characterAction": "point_explain",
+   "visual": {
+    "type": "split_compare",
+    "leftTitle": "太陽",
+    "leftSub": "外から あたためる",
+    "rightTitle": "地球の中心",
+    "rightSub": "中から あたためる",
+    "position": "right"
+   },
+   "hideHud": true,
+   "vi_note": "Mặt Trời sưởi ấm Trái Đất từ bên ngoài, tâm Trái Đất sưởi từ bên trong. Hai nơi nóng bỏng cùng nuôi sự sống.",
+   "ja_narration": "太陽は、外から地球をあたためる。地球の中心は、中から地球をあたためる。熱い2つが、地球の生き物をささえているんですね。",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_32",
+   "scene": "japanese_street",
+   "cameraPreset": "front_medium",
+   "characterAction": "look_down",
+   "emotion": "curious",
+   "env": {
+    "timeOfDay": "sunset",
+    "showHole": false
+   },
+   "hideHud": true,
+   "vi_note": "Dưới chân 6.371 km có một thế giới nóng ngang bề mặt Mặt Trời. Nghĩ vậy thấy con đường hằng ngày thú vị hơn không?",
+   "ja_narration": "足の下6371キロに、太陽の表面と同じくらい熱い世界がある。そう思うと、ふだんの道もちょっとワクワクしませんか？",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_outro_recap",
+   "scene": "stage_studio",
+   "cameraPreset": "studio_front",
+   "characterAction": "point_explain",
+   "emotion": "curious",
+   "brandOverlay": {
+    "type": "outro_recap",
+    "channelName": "もしも検証ラボ",
+    "headline": "中心まで6371km・内核5000〜6000℃・太陽の表面5500℃・360万気圧・太陽の中心1500万℃",
+    "subline": "行ってみたい「熱い場所」をコメントで！"
+   },
+   "hideHud": true,
+   "vi_note": "Tổng kết: tâm Trái Đất sâu 6.371 km, lõi trong 5.000–6.000°C, gần bằng bề mặt Mặt Trời; bị ép 3,6 triệu atm nên là quả cầu sắt rắn; còn tâm Mặt Trời tới 15 triệu °C. Bạn muốn tới 'nơi nóng' nào? Comment nhé!",
+   "ja_narration": "今回のまとめ！地球の中心までは6371キロ、内核は約5000〜6000℃で太陽の表面とほぼ同じ。360万気圧でおされて溶けない鉄のボール。そして太陽の中心は、なんと1500万℃でした。あなたが行ってみたい「熱い場所」はどこですか？ぜひコメントで教えてください！",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  },
+  {
+   "id": "beat_outro_cta",
+   "scene": "stage_studio",
+   "cameraPreset": "studio_front",
+   "characterAction": "idle_wave",
+   "emotion": "excited",
+   "brandOverlay": {
+    "type": "outro_cta",
+    "channelName": "もしも検証ラボ",
+    "subline": "高評価・チャンネル登録・通知オンが励みになります！"
+   },
+   "hideHud": true,
+   "vi_note": "Thấy hay hãy Like, Đăng ký và bật chuông nhé! Hẹn gặp lại tập sau!",
+   "ja_narration": "少しでも面白いと思ったら、高評価・チャンネル登録・通知オンをお願いします！皆さんの応援が動画作りの一番の励みになります。また次回の検証でお会いしましょう、案内役のカイでした！",
+   "hudStart": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   },
+   "hudEnd": {
+    "time": "12:00:00",
+    "depthKm": 0,
+    "speedKmh": 0,
+    "progress": 0.0
+   }
+  }
+ ],
+ "youtube": {
+  "titles": [
+   "地球の中心は6000℃！太陽と同じ熱さなのに溶けない理由",
+   "足の下6371km、太陽と同じ熱さの世界【3Dシミュレーション】",
+   "地球の中心 vs 太陽、どっちが熱い？【もしも検証】"
+  ],
+  "description": "地球の中心は、太陽の表面と同じくらい熱い！？\n東京の道からまっすぐ下へ6371km。地殻・マントル・溶けた鉄の外核をぬけて、内核へ。温度はおよそ5000〜6000℃、太陽の表面（約5500℃）とほぼ同じです。それなのに中心の鉄は溶けていない…その理由と、太陽の中心のとんでもない温度まで、3Dで検証しました！\n\n【目次】\n0:00 太陽の表面は5500℃\n0:23 地球の中心まで6371km\n0:36 地殻とマントル\n1:06 外核：溶けた鉄の海\n1:19 中心は5000〜6000℃\n1:33 🎁 サプライズ\n1:48 なぜ溶けない？360万気圧\n2:28 地球の中が熱い2つの理由\n2:54 行ったことがないのに、なぜわかる？\n3:32 太陽の中心は何℃？\n3:55 コロナのなぞ・大きさくらべ\n4:22 温泉・地熱発電・磁場のバリア\n5:09 まとめ\n\n📌 この動画は公開されている科学データをもとにした3Dシミュレーションです。地球内部の温度には研究により幅があります。太陽と地球の大きさは、一部の場面をのぞき実際の比率ではありません。\n出典：JAMSTEC（海洋研究開発機構）、国立天文台、NASA、気象庁、東京大学地震研究所\n🔔 チャンネル登録・通知オンで、新しい「もしも検証」を続々とお届けします！\n\n#もしも検証ラボ #もしも #3Dアニメ #雑学 #地球の中心 #太陽 #科学",
+  "tags": [
+   "もしも",
+   "もしも検証ラボ",
+   "地球の中心",
+   "内核",
+   "外核",
+   "マントル",
+   "太陽",
+   "太陽の表面",
+   "太陽の中心",
+   "コロナ",
+   "地熱",
+   "温泉",
+   "3Dアニメ",
+   "雑学",
+   "シミュレーション"
+  ]
+ }
+}
