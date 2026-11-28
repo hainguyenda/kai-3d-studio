@@ -51,6 +51,7 @@ rồi nhập mật khẩu đó ở mục "Mật khẩu studio" trong ô Giọng 
 | `src/components/` | 4 panel: Kịch bản, Giọng, Xem trước, Xuất video |
 | `src/lib/engine.ts` | Engine three.js: dựng cảnh, camera, nhân vật |
 | `src/lib/scenes/` | Từng bối cảnh (Phố Nhật, Đường hầm, Trái Đất, Mặt biển, NY…), preset camera |
+| `src/lib/scenes/SunSurface.ts` | Cảnh `sun_surface`: Mặt Trời cận cảnh + so sánh lõi Trái Đất (góc máy `sun_wide`, `sun_kai`, `sun_low`, `sun_flare`, `sun_compare`, `sun_core`; tuỳ chọn `beat.sun`). Mẫu: `tap-thu/tam_trai_dat_mat_troi_short.json` |
 | `src/lib/timeline.ts` | Tính thời gian từng beat |
 | `src/lib/exporter.ts`, `compositor.ts` | Ghép khung hình + HUD + phụ đề, xuất MP4 |
 | `src/lib/types.ts` | Định dạng JSON của tập phim (Episode / Beat) |

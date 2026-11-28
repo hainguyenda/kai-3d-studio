@@ -2,6 +2,7 @@ import type { GravityTrainOptions } from "./GravityTrain";
 import type { KolaOptions } from "./KolaBorehole";
 import type { GravityRoomOptions } from "./GravityRoom";
 import type { OnsenBathOptions } from "./OnsenBath";
+import type { SunOptions } from "./SunSurface";
 /* Dữ liệu 3 bối cảnh mới (NewScenes.ts): tên cảnh, góc máy, tuỳ chọn trong beat JSON.
    Tách riêng file này để cameraPresets.ts import được mà không bị vòng lặp import. */
 
@@ -9,7 +10,7 @@ export type NewSceneId = "moon_surface" | "earth_moon_space" | "deep_sea"
   | "tokyo_glass_street" | "tokyo_deep_infra" | "tokyo_strata_onsen"
   | "space_elevator" | "solar_system" | "sky_mountain" | "typhoon_eye"
   | "ocean_world" | "sea_level_city" | "whale_inside" | "space_stairs"
-  | "gravity_train" | "kola_borehole" | "gravity_room" | "onsen_bath";
+  | "gravity_train" | "kola_borehole" | "gravity_room" | "onsen_bath" | "sun_surface";
 
 export type NewCameraPreset =
   | "moon_wide" | "moon_close" | "moon_earthrise"
@@ -29,7 +30,8 @@ export type NewCameraPreset =
   | "gt_wide" | "gt_tunnel" | "gt_follow"
   | "kola_site" | "kola_cap" | "kola_section" | "kola_deep"
   | "grav_kai" | "grav_scale" | "grav_wide" | "grav_jump"
-  | "onsen_kai" | "onsen_wide" | "onsen_top";
+  | "onsen_kai" | "onsen_wide" | "onsen_top"
+  | "sun_kai" | "sun_low" | "sun_flare" | "sun_wide" | "sun_compare" | "sun_core";
 
 /** tuỳ chọn trong beat JSON (thêm vào interface Beat) */
 export interface NewBeatFields {
@@ -96,6 +98,8 @@ export interface NewBeatFields {
   grav?: GravityRoomOptions;
   /** onsen_bath: bồn suối nóng lộ thiên, Kai ngâm mình (sign, towel, label, boil) */
   onsen?: OnsenBathOptions;
+  /** sun_surface: Mặt Trời cận cảnh + so sánh lõi Trái Đất (sunLabel, coreLabel, linkLabel, countUp, trueScale, activity...) */
+  sun?: SunOptions;
 }
 
 type V3 = [number, number, number];
@@ -182,4 +186,12 @@ export const NEW_SHOTS: Record<NewCameraPreset, Shot> = {
   onsen_top: { from: [0.05, 6.4, 1.6], to: [0.04, 5.6, 1.2], look: [0, 0.9, 0], fov: 46 },
   kola_deep: { from: [0.6, 0.6, 6.5], to: [0.3, 0.2, 5.2], look: [0, 0, 0], fov: 40 },
   st_up: { from: [0.9, 0.4, 1.3], to: [0.8, 0.5, 1.1], look: [-0.7, 30, 0], fov: 65 },
+  // Mặt Trời (SunSurface.ts): neo = Kai lơ lửng trên bề mặt; sun_wide neo = tâm Mặt Trời.
+  // sun_compare / sun_core: camera do cảnh tự đặt (bố cục đổi theo khung ngang / dọc)
+  sun_kai: { from: [0.7, 1.7, 4.6], to: [0.45, 1.6, 3.8], look: [0, 1.35, -2], fov: 40 },
+  sun_low: { from: [1.9, 0.15, 4.4], to: [1.5, 0.3, 3.7], look: [0, 5, -14], fov: 52 },
+  sun_flare: { from: [-12, 5, 24], to: [-9.5, 4.2, 20], look: [0, 5, -20], fov: 46 },
+  sun_wide: { from: [0, 28, 235], to: [0, 24, 205], look: [0, 0, 0], fov: 40 },
+  sun_compare: { from: [0, 18, 220], to: [0, 14, 205], look: [0, 0, 0], fov: 38 },
+  sun_core: { from: [50, 20, 50], to: [45, 18, 45], look: [0, 0, 0], fov: 38 },
 };

@@ -12,6 +12,7 @@ import { GravityTrain } from "./GravityTrain";
 import { KolaBorehole } from "./KolaBorehole";
 import { GravityRoom } from "./GravityRoom";
 import { OnsenBath } from "./OnsenBath";
+import { SunSurface } from "./SunSurface";
 
 /* =====================================================================
    3 BỐI CẢNH MỚI (bản ví dụ – chưa gắn vào app)
@@ -594,6 +595,7 @@ export const createNewScenes = (): Record<NewSceneId, ScenePrefab> => ({
   kola_borehole: new KolaBorehole(),
   gravity_room: new GravityRoom(),
   onsen_bath: new OnsenBath(),
+  sun_surface: new SunSurface(),
   moon_surface: new MoonSurface(),
   earth_moon_space: new EarthMoonSpace(),
   deep_sea: new DeepSea(),
