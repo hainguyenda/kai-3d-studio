@@ -34,7 +34,7 @@ export class CharacterPrefab2 implements CharacterLike {
 
   constructor() {
     const C = {
-      skin: mat("#f2cbb0", 0.72), hair: mat("#2c2623", 0.62), sage: mat("#3b7a75", 0.8), cream: mat("#f4efe6", 0.85),
+      skin: mat("#f2cbb0", 0.72), hair: mat("#2c2623", 0.39), sage: mat("#3b7a75", 0.8), cream: mat("#f4efe6", 0.85),
       strap: mat("#1e272e", 0.65), silver: new THREE.MeshStandardMaterial({ color: "#c8ced3", roughness: 0.3, metalness: 0.85 }),
       pants: mat("#2f3542", 0.86), shoe: mat("#f7f7f5", 0.6), teal: mat("#2e8f88", 0.6), sole: mat("#d9dde0", 0.7),
       zip: mat("#3a3f44", 0.5), frame: mat("#2f3640", 0.4),
@@ -116,7 +116,7 @@ export class CharacterPrefab2 implements CharacterLike {
     cap.position.set(0, HEAD_Y + 0.035, -0.015); cap.rotation.x = -0.22;
     const back = add(this.head, mesh(new THREE.SphereGeometry(HEAD_R * 1.03, 32, 18), C.hair), false); back.position.set(0, HEAD_Y + 0.01, -0.08); back.scale.set(1.02, 0.96, 0.85);
     const lock = (x: number, y: number, z: number, sx: number, sy: number, sz: number, rx: number, ry: number, rz: number, detail = 1) => {
-      const l = add(this.head, mesh(new THREE.IcosahedronGeometry(0.1, detail), C.hair), false);
+      const l = add(this.head, mesh(new THREE.IcosahedronGeometry(0.1, Math.max(3,detail)), C.hair), false);
       l.position.set(x, HEAD_Y + y, z); l.scale.set(sx, sy, sz); l.rotation.set(rx, ry, rz); return l;
     };
     // lọn quanh đỉnh đầu
@@ -138,7 +138,7 @@ export class CharacterPrefab2 implements CharacterLike {
       new THREE.Vector3(0.02, HEAD_Y + 0.33, 0.0), new THREE.Vector3(0.05, HEAD_Y + 0.45, 0.02),
       new THREE.Vector3(0.0, HEAD_Y + 0.53, 0.07), new THREE.Vector3(-0.07, HEAD_Y + 0.5, 0.1),
     ]);
-    this.ahoge = add(this.head, mesh(new THREE.TubeGeometry(curve, 24, 0.018, 8, false), C.hair), false);
+    this.ahoge = add(this.head, mesh(new THREE.TubeGeometry(curve, 24, 0.018, 20, false), C.hair), false);
 
     // kính Boston vuông bo góc + tròng trong suốt mờ
     const rr = (w: number, h: number, r: number) => {

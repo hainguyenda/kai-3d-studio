@@ -72,10 +72,10 @@ export class FaceCanvas {
     for (const side of [-1, 1]) {
       const [cx, cy] = toPx(side * 0.345, 0.035);
       if(s.emotion==="crying"){g.fillStyle="#62cfff";g.fillRect(cx-11,cy,22,80)}
-      if(s.emotion==="sleepy"||s.emotion==="laughing"||s.emotion==="dizzy"||(s.emotion==="confident"&&side===1)){
+      if(s.emotion==="laughing"||s.emotion==="dizzy"||(s.emotion==="confident"&&side===1)){
         g.save();g.strokeStyle="#351f20";g.lineWidth=10;g.lineCap="round";g.beginPath()
         if(s.emotion==="dizzy"){for(let i=0;i<90;i++)g.lineTo(cx+Math.cos(i*.2)*i*.42,cy+Math.sin(i*.2)*i*.42)}
-        else{g.moveTo(cx-32,cy);g.quadraticCurveTo(cx,cy+(s.emotion==="sleepy"?26:-50),cx+32,cy)}
+        else{g.moveTo(cx-32,cy);g.quadraticCurveTo(cx,cy-50,cx+32,cy)}
         g.stroke();g.restore();continue
       }
       const rx = 35 * eyeScale, ry = 42 * eyeScale;
@@ -94,7 +94,7 @@ export class FaceCanvas {
       this.ell(cx - 10, icy - 12, excited ? 11 : 9.5, excited ? 11 : 9.5); g.fill();
       this.ell(cx + 9, icy + 10, 4.5, 4.5); g.fill();
       // mi trên chớp mắt (màu da phủ từ trên xuống)
-      const lid = clamp(s.blink) * ry * 2.1 + (sweating ? ry * 0.18 : 0);
+      const lid = clamp(s.emotion==="sleepy" ? .38+.62*s.blink : s.blink) * ry * 2.1 + (sweating ? ry * 0.18 : 0);
       if (lid > 0.5) {
         g.fillStyle = this.skin; g.fillRect(cx - 80, cy - ry - 2, 160, lid);
         const ly = Math.min(cy - ry + lid, cy + ry * 0.75);
