@@ -1,3 +1,4 @@
+import {faces,options} from "./director";
 import type { Beat, Emotion } from "./types";
 
 /**
@@ -17,6 +18,7 @@ export function inferEmotion(beat: Beat, depthKm = 0): Emotion {
 }
 
 export const EMOTIONS: { id: Emotion; vi: string }[] = [
+  ...options(faces),
   { id: "neutral", vi: "Bình thường" },
   { id: "curious", vi: "Tò mò" },
   { id: "excited", vi: "Hào hứng" },

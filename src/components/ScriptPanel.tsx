@@ -1,4 +1,5 @@
 "use client";
+import {options,worlds,moves,props,motions,sounds} from "@/lib/director";
 import { useState } from "react";
 import type { Beat, CameraPreset, CharacterAction, Emotion, Episode, HudState, SceneId, Timeline } from "@/lib/types";
 import { EMOTIONS, inferEmotion } from "@/lib/emotion";
@@ -7,6 +8,7 @@ import { buildIntroBeat, buildOutroBeats } from "@/lib/introOutro";
 import type { BeatAudio } from "./studioTypes";
 
 const SCENES: { id: SceneId; vi: string }[] = [
+  ...options(worlds),
   { id: "japanese_street", vi: "Phố Nhật" }, { id: "underground_tunnel", vi: "Đường hầm lòng đất" }, { id: "earth_globe", vi: "Trái Đất (vũ trụ)" },
   { id: "earth_cutaway", vi: "Trái Đất bổ đôi (lõi)" }, { id: "ocean_surface", vi: "Mặt biển" },
   { id: "stage_studio", vi: "Sân khấu giải thích (biểu đồ)" },
@@ -28,6 +30,7 @@ const SCENES: { id: SceneId; vi: string }[] = [
   { id: "sun_surface", vi: "Mặt Trời cận cảnh + so sánh lõi Trái Đất (mới)" },
 ];
 const ACTIONS: { id: CharacterAction; vi: string }[] = [
+  ...options(moves),
   { id: "idle", vi: "Đứng yên" }, { id: "idle_wave", vi: "Vẫy tay" }, { id: "look_down", vi: "Nhìn xuống" },
   { id: "jump_in", vi: "Nhảy xuống hố" }, { id: "freefall_float", vi: "Lơ lửng" }, { id: "flip_upside_down", vi: "Lộn ngược" },
   { id: "heavy_crouch", vi: "Khom người (trọng lực nặng)" }, { id: "blown_wind", vi: "Chống gió bão" }, { id: "jump_low", vi: "Nhảy thấp" },
@@ -80,7 +83,7 @@ export default function ScriptPanel({ episode, timeline, audios, busyBeat, onCha
       const ep = JSON.parse(json) as Episode;
       if (!ep || !Array.isArray(ep.beats) || !ep.beats.length) throw new Error("JSON phải có mảng \"beats\".");
       ep.beats.forEach((b, i) => { if (!b.id) b.id = `beat_${String(i + 1).padStart(2, "0")}`; if (!b.hudStart || !b.hudEnd) throw new Error(`Beat ${i + 1} thiếu hudStart / hudEnd`); });
-      onChange(ep); setErr(""); setMode("cards");
+      validate(ep); onChange(ep); setErr(""); setMode("cards");
     } catch (e) { setErr(e instanceof Error ? e.message : String(e)); }
   };
   const loadFile = async (f?: File) => { if (!f) return; setJson(await f.text()); setMode("json"); };
@@ -121,7 +124,7 @@ export default function ScriptPanel({ episode, timeline, audios, busyBeat, onCha
         <div>
           <textarea className="input h-[560px] font-mono text-xs" value={json} onChange={e => setJson(e.target.value)} spellCheck={false} />
           {err && <p className="mt-2 text-sm text-red-400">Lỗi: {err}</p>}
-          <div className="mt-2 flex gap-2"><button className="btn" onClick={applyJson}>Áp dụng JSON</button><button className="btn-ghost" onClick={() => setMode("cards")}>Huỷ</button></div>
+          <div className="mt-2 flex gap-2"><button className="btn-ghost" onClick={()=>{try{validate(JSON.parse(json));setErr("✓ JSON hợp lệ")}catch(e){setErr(String(e))}}}>Kiểm tra JSON</button><button className="btn" onClick={applyJson}>Áp dụng JSON</button><button className="btn-ghost" onClick={() => setMode("cards")}>Huỷ</button></div>
         </div>
       ) : (
         <div className="max-h-[640px] space-y-3 overflow-y-auto pr-1">
@@ -163,6 +166,9 @@ export default function ScriptPanel({ episode, timeline, audios, busyBeat, onCha
                 <div className="mt-2 grid grid-cols-2 gap-2 md:grid-cols-4">
                   <label><span className="label">Cảnh</span>
                     <select className="input" value={b.scene} onChange={e => setBeat(i, { scene: e.target.value as SceneId })}>{SCENES.map(s => <option key={s.id} value={s.id}>{s.vi}</option>)}</select></label>
+                  <label><span className="label">Đạo cụ</span><select className="input" value={b.prop??""} onChange={e=>setBeat(i,{prop:(e.target.value||undefined) as Beat["prop"]})}><option value="">Không</option>{props.map(p=><option key={p}>{p}</option>)}</select></label>
+                  <label><span className="label">Chuyển động máy</span><select className="input" value={b.cameraMotion?.type??""} onChange={e=>setBeat(i,{cameraMotion:e.target.value?{...b.cameraMotion,type:e.target.value as typeof motions[number]}:undefined})}><option value="">Theo cảnh</option>{motions.map(p=><option key={p}>{p}</option>)}</select></label>
+                  <label><span className="label">Âm thanh đầu tiên</span><select className="input" value={b.soundEffects?.[0]?.name??""} onChange={e=>setBeat(i,{soundEffects:e.target.value?[{at:0,...b.soundEffects?.[0],name:e.target.value as typeof sounds[number]},...b.soundEffects?.slice(1)??[]]:b.soundEffects?.slice(1)})}><option value="">Không</option>{sounds.map(p=><option key={p}>{p}</option>)}</select></label>
                   <label><span className="label">Camera</span>
                     <select className="input" value={b.cameraPreset} onChange={e => setBeat(i, { cameraPreset: e.target.value as CameraPreset })}>{CAMERA_PRESETS.map(c => <option key={c} value={c}>{c}</option>)}</select></label>
                   <label><span className="label">Hành động</span>
@@ -199,4 +205,46 @@ export default function ScriptPanel({ episode, timeline, audios, busyBeat, onCha
       )}
     </section>
   );
+}
+
+export function validate(ep:Episode){
+ if(!ep||typeof ep.title!=='string'||!ep.title.trim()||!Array.isArray(ep.beats)||!ep.beats.length)throw Error('Thiếu title hoặc beats')
+ if(ep.youtube&&(!Array.isArray(ep.youtube.titles)||!Array.isArray(ep.youtube.tags)||typeof ep.youtube.description!=="string"||![...ep.youtube.tags,...ep.youtube.titles].every(s=>typeof s==="string")))throw Error("Kiểm tra youtube.titles, description và tags")
+ const seen=new Set<string>()
+ const problems:string[]=[]
+ ep.beats.forEach((b,i)=>{
+ const fail=(s:string)=>problems.push('#'+(i+1)+' '+s)
+ if(!b||typeof b!=='object'){fail('beat không hợp lệ');return}
+ b.id??='beat_'+String(i+1).padStart(2,'0')
+ if(typeof b.id!=='string'||!b.id.trim()||b.id in {}||b.id==='__full_track__'||seen.has(b.id))fail('ID trùng hoặc sai')
+ seen.add(b.id)
+ if(!SCENES.some(x=>x.id===b.scene))fail('scene '+b.scene)
+ if(!CAMERA_PRESETS.includes(b.cameraPreset))fail('cameraPreset '+b.cameraPreset)
+ if(!ACTIONS.some(x=>x.id===b.characterAction))fail('characterAction '+b.characterAction)
+ if(b.emotion&&!EMOTIONS.some(x=>x.id===b.emotion))fail('emotion')
+ if(typeof b.ja_narration!=='string'||typeof b.vi_note!=='string')fail('ja_narration / vi_note')
+ for(const h of [b.hudStart,b.hudEnd])if(!h||typeof h.time!=='string'||![h.progress,h.depthKm,h.speedKmh].every(Number.isFinite)||h.progress<0||h.progress>1)fail('HUD')
+ if(b.prop&&!props.includes(b.prop))fail('prop')
+ const m=b.cameraMotion
+ if(m&&(!motions.includes(m.type)||[m.startZoom,m.endZoom,m.duration].some(n=>n!==undefined&&(!Number.isFinite(n)||n<=0))))fail('cameraMotion')
+ if(b.actionSpeed!==undefined&&(!Number.isFinite(b.actionSpeed)||b.actionSpeed<=0))fail('actionSpeed')
+ if(b.soundEffects&&(!Array.isArray(b.soundEffects)||b.soundEffects.some(v=>!v||!sounds.includes(v.name)||!Number.isFinite(v.at)||v.at<0||!Number.isFinite(v.volume??1)||(v.volume??1)>1||(v.volume??1)<0)))fail('soundEffects')
+ if([b.caption,b.chapter,b.note].some(v=>v!=null&&typeof v!=="string"))fail("caption / chapter / note")
+ if(b.sfx&&(!Array.isArray(b.sfx)||b.sfx.some(v=>!v||typeof v.text!=="string")))fail('sfx')
+ })
+ if(problems.length)throw Error(problems.join(' • '))
+}
+export function review(ep:Episode,tl:Timeline){
+ const issues:string[]=[]
+ if(ep.aspect==='9:16'&&tl.total>50)issues.push('Short dài hơn 50 giây')
+ if(!ep.youtube?.description?.includes('#もしも検証ラボ'))issues.push('Kiểm tra hashtag #もしも検証ラボ')
+ const prefixes='front wide side hole|tunnel core|globe|cut|ocean|studio|ny|storm|tsunami|pole|orbit|climate|pendulum|moon|em|sea|glass|infra|strata|elev|solar|mt|ty|ow|flood|wi|st|gt|kola|grav|onsen|sun'.split('|')
+ ep.beats.forEach((b,i)=>{
+ const n=SCENES.findIndex(s=>s.id===b.scene)-Object.keys(worlds).length
+ if(!(prefixes[n]??prefixes[0]).split(' ').includes(b.cameraPreset.split('_')[0]))issues.push('#'+(i+1)+' kiểm tra góc '+b.cameraPreset+' với '+b.scene)
+ if(b.ja_narration.length>(ep.aspect==='9:16'?52:90))issues.push('#'+(i+1)+' lời dài, cân nhắc tách câu')
+ if(i>=4&&ep.beats.slice(i-4,i).every(v=>v.cameraPreset===b.cameraPreset&&v.scene===b.scene))issues.push('#'+(i+1)+' lặp góc máy')
+ if(b.soundEffects?.some(e=>e.at>=tl.durs[i]))issues.push('#'+(i+1)+' âm thanh vượt thời lượng cảnh')
+ })
+ return issues
 }

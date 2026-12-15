@@ -203,6 +203,7 @@ export class CharacterPrefab2 implements CharacterLike {
 
     // lông mày theo cảm xúc: [độ cao thêm, góc nghiêng] cho trái/phải (trái = phía người xem bên trái)
     const B: Record<Emotion, [number, number, number, number]> = {
+      laughing:[.035,.2,.035,-.2],crying:[.01,-.45,.01,.45],panic:[.065,-.3,.065,.3],angry:[-.03,.48,-.03,-.48],dizzy:[.04,.24,-.02,.22],sleepy:[-.02,0,-.02,0],thoughtful:[.05,.2,-.02,.25],confident:[.02,.28,0,-.15],
       neutral: [0, 0.05, 0, -0.05], curious: [0.035, 0.18, -0.005, -0.05], excited: [0.02, 0.1, 0.02, -0.1],
       shocked: [0.05, 0.12, 0.05, -0.12], sweating: [0.01, -0.32, 0.01, 0.32],
     };

@@ -1,3 +1,4 @@
+import type { Direction } from "./director";
 import type * as THREE from "three";
 import type { BeatEnv, BeatImageOverlay, BeatVisual, ExtraCharacterAction } from "./visualTypes";
 export type { BeatEnv, BeatImageOverlay, BeatVisual } from "./visualTypes";
@@ -7,7 +8,7 @@ import type { BeatPromo } from "./promo";
 import type { BeatSfx } from "./gag";
 import type { NewBeatFields, NewCameraPreset, NewSceneId } from "./scenes/newScenesData";
 
-export type SceneId = "japanese_street" | "underground_tunnel" | "earth_globe" | "earth_cutaway" | "ocean_surface" | "stage_studio" | "city_ny"
+export type SceneId = keyof typeof import("./director").worlds | "japanese_street" | "underground_tunnel" | "earth_globe" | "earth_cutaway" | "ocean_surface" | "stage_studio" | "city_ny"
   | ExtraSceneId | NewSceneId;
 
 export type CameraPreset =
@@ -20,12 +21,12 @@ export type CameraPreset =
   | "ny_wide" | "ny_close" | "ny_street"
   | ExtraCameraPreset | NewCameraPreset;
 
-export type CharacterAction =
+export type CharacterAction = keyof typeof import("./director").moves
   | "idle" | "idle_wave" | "look_down" | "jump_in" | "freefall_float" | "flip_upside_down"
   | ExtraCharacterAction | "slam_land" | "faceplant" | "struggle_up";
 
 /** cảm xúc khuôn mặt (chỉ nhân vật 2). Bỏ trống thì app tự đoán từ lời đọc */
-export type Emotion = "neutral" | "curious" | "excited" | "shocked" | "sweating";
+export type Emotion = keyof typeof import("./director").faces | "neutral" | "curious" | "excited" | "shocked" | "sweating";
 
 /** nv1 = nhân vật cũ, nv2 = nhân vật mới (mặc định) */
 export type CharacterId = "nv1" | "nv2";
@@ -77,7 +78,7 @@ export interface OceanOptions {
   time?: "night" | "day";
 }
 
-export interface Beat extends NewBeatFields {
+export interface Beat extends Direction, NewBeatFields {
   id: string;
   scene: SceneId;
   cameraPreset: CameraPreset;

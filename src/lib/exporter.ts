@@ -1,3 +1,4 @@
+import {cues} from "./director";
 import type { Episode, Timeline } from "./types";
 import type { StudioEngine, RenderOptions } from "./engine";
 import { createAmbience, getAudioContext } from "./audio";
@@ -36,6 +37,7 @@ export async function startPlayback(engine: StudioEngine, ep: Episode, tl: Timel
   const dest = ac.createMediaStreamDestination(), mix = ac.createGain(); mix.connect(dest); mix.connect(ac.destination);
   const t0 = ac.currentTime + 0.3 - from, nodes: AudioScheduledSourceNode[] = [];
   // đường riêng cho giọng đọc → AnalyserNode đo độ lớn để nhân vật nhép miệng
+  nodes.push(...cues(ac,mix,ep,tl,t0,from));
   const voiceBus = ac.createGain(); voiceBus.connect(mix);
   const analyser = ac.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = 0.2; voiceBus.connect(analyser);
   const wave = new Float32Array(analyser.fftSize);
@@ -57,7 +59,7 @@ export async function startPlayback(engine: StudioEngine, ep: Episode, tl: Timel
   if (audio.bgm) {
     const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = audio.bgm; n.loop = true; g.gain.value = audio.bgmVolume;
     n.connect(g); g.connect(mix); n.start(ac.currentTime + 0.3, from % audio.bgm.duration); nodes.push(n);
-    g.gain.setValueAtTime(audio.bgmVolume, t0 + tl.total - 1.5); g.gain.linearRampToValueAtTime(0, t0 + tl.total);
+    g.gain.setValueAtTime(audio.bgmVolume, Math.max(ac.currentTime,t0 + tl.total - 1.5)); g.gain.linearRampToValueAtTime(0, t0 + tl.total);
   }
   let wind: ReturnType<typeof createAmbience> | null = null, rumble: ReturnType<typeof createAmbience> | null = null;
   if (audio.sfx) {
@@ -129,6 +131,7 @@ async function renderAudio(ep: Episode, tl: Timeline, audio: PlaybackAudio): Pro
   const len = Math.ceil(tl.total * SR) + SR;
   const build = async (voiceOnly: boolean) => {
     const ac = new OfflineAudioContext(voiceOnly ? 1 : 2, len, SR), out = ac.createGain(); out.connect(ac.destination);
+    if(!voiceOnly)cues(ac,out,ep,tl);
     const put = (buf: AudioBuffer, at: number) => { const n = ac.createBufferSource(); n.buffer = buf; n.connect(out); n.start(Math.max(0, at)); };
     if (audio.fullTrack) put(audio.fullTrack, LEAD); else audio.perBeat.forEach((b, i) => { if (b) put(b, tl.starts[i]); });
     if (!voiceOnly && audio.bgm) {
