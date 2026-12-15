@@ -1,7 +1,22 @@
 import * as T from "three";
-import type {FrameCtx} from "./types";
+import type {Beat, Episode, FrameCtx} from "./types";
+
+// Keep the narration and beat ID so older .kai files retain their recorded voice.
+export function bedroomEpisode(ep: Episode): Episode {
+  const beats = ep.beats.map((beat): Beat => {
+    if (beat.scene !== "japanese_street" || beat.env?.timeOfDay !== "night") return beat;
+    if (beat.id === "day12_24" && beat.env.nightBackdrop === undefined) {
+      return {...beat, env: {...beat.env, nightBackdrop: false}};
+    }
+    if (beat.id !== "day12_15" && beat.id !== "kai12v3_15") return beat;
+    return {...beat, scene: "japanese_home", characterAction: "idle", cameraPreset: "front_medium",
+      cameraMotion: undefined, env: {timeOfDay: "night"}};
+  });
+  return {...ep, beats};
+}
 
 export function experimentShot(id:string) {
+  if (id === "day12_15") return 15;
   return /^kai12v3_\d{2}$/.test(id) ? Number(id.slice(-2)) : 0;
 }
 
@@ -23,7 +38,11 @@ export function positionShot(ctx:FrameCtx,kai:T.Group,c:T.PerspectiveCamera,port
     c.lookAt(kai.position.x+(portrait?0:offset),h,kai.position.z);
   };
   const street=beat.scene==="japanese_street";
-  if(s===3 && beat.scene==="japanese_home"){
+  if(s===15 && beat.scene==="japanese_home"){
+    c.fov=36;
+    c.position.set(.1+.42*slide,1.6,3.28-.68*slide);
+    c.lookAt(portrait?1.16:.38,1.21,-1.56);
+  }else if(s===3 && beat.scene==="japanese_home"){
     kai.visible=false;
     c.fov=36;
     c.position.set(1.15+.3*q,1.29,-.06-.25*q);
@@ -112,7 +131,7 @@ export function drawExperiment(g:CanvasRenderingContext2D,ctx:FrameCtx,w:number,
       case 11:str="お湯を注ぐ  0:00";break;
       case 12:str=hm(Math.round(90*k))+" / 03:00";break;
       case 55:str=hm(90+Math.round(90*k))+" / 03:00";break;
-      case 15:str="アラーム  ＋8:00";break;
+      case 15:str=q<.38?"日没  18:00":"アラーム  02:00";break;
       case 17:str="日の出 ＋02:00";break;
       case 24:str=hm(Math.round(1440*k))+" / 24:00";break;
       case 30:str="365 / 約730日";break;

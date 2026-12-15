@@ -297,6 +297,7 @@ class SetPiece implements ScenePrefab {
   private shadow!: T.Mesh;
   private clock?: T.CanvasTexture;
   private clockValue="";
+  private bedsideLight?: T.PointLight;
   constructor(public id: World) {}
   build() {
     const g = this.root,
@@ -380,6 +381,9 @@ class SetPiece implements ScenePrefab {
         A(white, -2.48, 0.48, -1.3, 0.83, 0.22, 1.35, "ball");
         A(0x824733, 1.75, 0.39, -1.6, 1, 0.78, 0.8);
         A(red, 1.75, 1.06, -1.6, 0.56, 0.56, 0.23, "ball");
+        this.bedsideLight = new T.PointLight(0xffbd75,0,4);
+        this.bedsideLight.position.set(1.88,1.94,-.76);
+        g.add(this.bedsideLight);
         this.clock=sign("06:00", 1.75, 1.07, -1.46, 0.55, "#293958");
         break;
       case "shibuya_crossing":
@@ -546,11 +550,13 @@ class SetPiece implements ScenePrefab {
     const { beat, t, lp } = ctx;
     const shot=experimentShot(beat.id);
     if(this.clock){
-      const val=shot===3||shot===5||shot===17?hm((1080+elapsed(shot,lp))%1440):"06:00";
+      if (this.bedsideLight) this.bedsideLight.intensity = shot===15 ? 2.8 : 0;
+      const val = shot===15 ? (lp < .38 ? "18:00" : "02:00")
+        : shot===3||shot===5||shot===17 ? hm((1080+elapsed(shot,lp))%1440) : "06:00";
       if(val!==this.clockValue){
         const face=this.clock.image.getContext("2d");
         face.fillStyle="#122138";face.fillRect(0,0,512,128);
-        face.fillStyle="#bcfaff";face.font="bold 114px monospace";face.textAlign="center";
+        face.fillStyle=shot===15 && lp>=.38 ? "#ffd377" : "#bcfaff";face.font="bold 114px monospace";face.textAlign="center";
         face.fillText(val,256,104);
         this.clock.needsUpdate=true;this.clockValue=val;
       }
@@ -578,6 +584,14 @@ class SetPiece implements ScenePrefab {
       ch.root.rotation.y = 1.1;
     }
     if (beat.characterAction === "climb") ch.root.position.y = lp * 1.5;
+    if (shot === 15 && this.id === "japanese_home") {
+      ch.root.position.set(.87, 0, -1.6);
+      const rig = ch as unknown as Rig;
+      const reach = T.MathUtils.smootherstep(lp,.09,.31) - T.MathUtils.smootherstep(lp,.5,.77);
+      const tap = Math.exp(-Math.pow((lp-.38)/.045,2));
+      rig.armR.rotation.set(0,0,.12+1.88*reach-.15*tap);
+      rig.head.rotation.set(.12+.23*reach,.46*reach,.04);
+    }
     this.shadow.position.set(ch.root.position.x,.02,ch.root.position.z);
     this.shadow.visible = shot!==3 && this.id !== "human_body" && ch.root.position.y===0;
     applyCameraPreset(c, beat.cameraPreset, ch.root.position, lp);

@@ -8,6 +8,7 @@ import { decodeAudio, getAudioContext, snapBounds } from "@/lib/audio";
 import { clearAudio, deleteAudio, FULL_TRACK_KEY, loadAllAudio, narrationSignature, putAudio } from "@/lib/audioStore";
 import type { StudioEngine } from "@/lib/engine";
 import { startPlayback, type PlaybackHandle } from "@/lib/exporter";
+import {bedroomEpisode} from "@/lib/DayExperiment";
 import day12 from "../../tap-thu/Kai-12h-V3.json";
 import demoV2 from "../../tap-thu/kai_v2_demo.json";
 import {archive,restore} from "@/lib/project";
@@ -70,7 +71,7 @@ export default function StudioPage() {
 
   // nạp dữ liệu đã lưu
   useEffect(() => {
-    const ep = fixEpisode(load(LS_EPISODE, initialScript));
+    const ep = bedroomEpisode(fixEpisode(load(LS_EPISODE, initialScript)));
     setHydrated(true);
     setEpisode(ep); setVoice(load(LS_VOICE, DEFAULT_VOICE));
     // nạp lại giọng đã tạo từ IndexedDB (chỉ giữ beat có lời đọc chưa đổi)
@@ -226,7 +227,8 @@ export default function StudioPage() {
   const onClear = () => { Object.values(audios).forEach(a => URL.revokeObjectURL(a.url)); setAudios({}); setFullTrack(null); void clearAudio(); setVoiceMsg({ text: "Đã xoá giọng.", kind: "info" }); };
   const onBgm = async (f?: File) => { if (!f) { setBgm(null); return; } try { setBgm(await decodeAudio(await f.arrayBuffer())); } catch { setVoiceMsg({ text: "Không đọc được nhạc nền", kind: "err" }); } };
 
-  const onEpisodeChange = (ep: Episode) => {
+  const onEpisodeChange = (input: Episode) => {
+    const ep = bedroomEpisode(input);
     // giọng cũ không còn khớp nếu đổi lời đọc
     setAudios(a => {
       const keep: Record<string, BeatAudio> = {};
@@ -342,7 +344,7 @@ export default function StudioPage() {
   })
   const openProject=(f:File)=>task(async()=>{
     const p=await restore(f,validate)
-    onClear();setEpisode(p.episode);setAudios(p.audios);setBgm(p.bgm);setBgmVolume(p.bgmVolume);setFullTrack(p.fullTrack)
+    onClear();setEpisode(bedroomEpisode(p.episode));setAudios(p.audios);setBgm(p.bgm);setBgmVolume(p.bgmVolume);setFullTrack(p.fullTrack)
     setCharacter(p.character);setResolution(p.resolution);setFps(p.fps);setShowHud(p.showHud);setShowSubs(p.showSubs);setSfx(p.sfx);setTime(.65);setVideo(null)
     for(const b of p.episode.beats){const a=p.audios[b.id];if(a)await putAudio(b.id,{text:b.ja_narration,source:a.source,data:await (await fetch(a.url)).arrayBuffer()})}
     notify("Đã mở dự án. Mở lại .kai sau khi tải lại trang để khôi phục toàn bộ tài nguyên.")

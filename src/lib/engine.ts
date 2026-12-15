@@ -246,6 +246,7 @@ export class StudioEngine {
     });
     const exposure=this.renderer.toneMappingExposure;
     if(experimentShot(beat.id)===3)this.renderer.toneMappingExposure=.28+.36*ctx.lp;
+    if(experimentShot(beat.id)===15 && beat.scene==="japanese_home") this.renderer.toneMappingExposure=.62;
     try {
       this.renderer.render(this.scene, this.camera);
     } finally {
