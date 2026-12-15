@@ -2,6 +2,7 @@ export type TimeOfDay = 'day' | 'sunset' | 'night' | 'scorching' | 'frozen';
 export type WeatherType = 'clear' | 'wind_storm' | 'heavy_rain' | 'snow';
 
 export interface BeatEnv {
+  nightBackdrop?: boolean;
   timeOfDay?: TimeOfDay;
   weather?: WeatherType;
   windSpeed?: number;   // 0.0 -> 2.0

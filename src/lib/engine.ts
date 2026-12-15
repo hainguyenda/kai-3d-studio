@@ -1,3 +1,4 @@
+import {NightStreet,useNight} from "./NightStreet";
 import {sets,pose,direct,Gear} from "./stage2";
 import * as THREE from "three";
 import type { AspectRatio, CharacterId, CharacterLike, Episode, SceneId, ScenePrefab, Timeline } from "./types";
@@ -67,6 +68,7 @@ export class StudioEngine {
   characters: Record<CharacterId, CharacterLike> = { nv1: new CharacterPrefab(), nv2: new CharacterPrefab2() };
   characterId: CharacterId = "nv2";
   get character(): CharacterLike { return this.characters[this.characterId]; }
+  private night=new NightStreet();
   private gear=new Gear();
   prefabs: Record<SceneId, ScenePrefab>;
   compositor: Compositor;
@@ -95,7 +97,8 @@ export class StudioEngine {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.localClippingEnabled = true;
-    this.ready = earthAssets().ready;
+    this.scene.add(this.night.lights);this.night.lights.visible=false;
+    this.ready = Promise.all([earthAssets().ready,this.night.ready]).then(()=>undefined);
     // ảnh vệ tinh tải xong → vẽ lại khung hình gần nhất
     this.ready.then(() => { if (this.last) this.renderAt(...this.last); });
     this.compositor = new Compositor(out);
@@ -192,6 +195,8 @@ export class StudioEngine {
     }
     this.camera.zoom=1;
     active.update(ctx, ch, this.camera);
+    const night = !!this.night.texture && this.characterId==="nv2" && useNight(beat);
+    if(night)this.night.prepare(this.scene,this.camera,active.root,ch.root,rig,ctx,this.portrait);
     direct(this.camera,ch.root,ctx);
     const fx = this.scene.getObjectByName("weather_env_fx");
     if (fx) fx.position.set(ch.root.position.x, 0, ch.root.position.z);
@@ -219,11 +224,11 @@ export class StudioEngine {
       const v = l.pos.clone().project(this.camera);
       return v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 ? [{ x: (v.x + 1) / 2, y: (1 - v.y) / 2, text: l.text }] : [];
     });
-    this.renderer.render(this.scene, this.camera);
+    try {this.renderer.render(this.scene, this.camera);} finally {if(night)this.night.reset(rig)}
     if (this.camera.fov !== baseFov) { this.camera.fov = baseFov; this.camera.updateProjectionMatrix(); }
     const showLayer = beat.scene === "underground_tunnel" || (beat.scene === "earth_cutaway" && ctx.hud.depthKm > 0.5);
     this.compositor.draw(this.renderer.domElement, ctx, {
-      showHud: opts.showHud, showSubs: opts.showSubs, fade, labels,
+      showHud: opts.showHud, showSubs: opts.showSubs, fade, labels, night,
       layerName: showLayer ? this.tunnel.layerName(ctx.hud.depthKm) : undefined,
       image: img, imageMode: beat.imageOverlay?.mode ?? "fullscreen_kenburns",
     });
@@ -236,7 +241,7 @@ export class StudioEngine {
   }
 
   dispose(): void {
-    this.gear.dispose();
+    this.night.dispose();this.gear.dispose();
     Object.values(this.prefabs).forEach(p => p.dispose());
     Object.values(this.characters).forEach(c => c.dispose());
     this.env.dispose(); this.skies.forEach(t => t.dispose());

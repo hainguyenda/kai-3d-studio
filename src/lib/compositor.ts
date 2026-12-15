@@ -9,6 +9,7 @@ import { drawSfx } from "./gag";
 const FONT = '"Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif';
 
 export interface CompositeOptions {
+  night?:boolean;
   showHud: boolean;
   showSubs: boolean;
   /** 0..1 màn đen phủ (chuyển cảnh, mở/kết) */
@@ -81,7 +82,10 @@ export class Compositor {
     }
     // beat Intro / Outro: ẩn HUD, vẽ thẻ kênh bên phải (trước phụ đề)
     if (o.showHud && !ctx.beat.brandOverlay && !ctx.beat.hideHud) this.hud(ctx, o.layerName);
-    if (ctx.beat.caption) this.caption(ctx.beat.caption, ctx.lt);
+    if(o.night){
+      const grad=g.createLinearGradient(0,H*.78,0,H);grad.addColorStop(0,"#06102200");grad.addColorStop(1,"#061022ed");g.fillStyle=grad;g.fillRect(0,H*.78,W,H*.22)
+    }
+    if (ctx.beat.caption) this.caption(ctx.beat.caption, ctx.lt, o.night && (ctx.beat.hideHud||!o.showHud));
     const brand = ctx.beat.brandOverlay;
     if (brand) {
       if (P9) this.portraitCard(1920 - 940 - 95, 215, 940, 520, () => drawIntroOutroOverlay(g, brand, ctx.lt));
@@ -91,7 +95,7 @@ export class Compositor {
     if (ctx.beat.sfx?.length) drawSfx(g, ctx.beat.sfx, ctx.lt, W, H);
     if (ctx.beat.promo) drawPromo(g, ctx.beat.promo, ctx.lt, W, H, s, P9);
     const note = ctx.beat.note?.trim();
-    if (o.showSubs) this.subtitle(ctx.beat.ja_narration, ctx.lp, note ? 44 : 0);
+    if (o.showSubs) this.subtitle(ctx.beat.ja_narration, ctx.lp, note ? 44 : 0, o.night);
     if (o.showSubs && note) this.note(note);
     if (o.fade > 0) { g.fillStyle = `rgba(0,0,0,${clamp(o.fade)})`; g.fillRect(0, 0, W, H); }
   }
@@ -219,14 +223,14 @@ export class Compositor {
   }
 
   /** phụ đề: chia lời đọc thành các câu, hiện câu tương ứng tiến độ beat */
-  private subtitle(text: string, lp: number, lift = 0): void {
+  private subtitle(text: string, lp: number, lift = 0, night=false): void {
     if (!text) return;
     const sentences = text.match(/[^。！？!?]+[。！？!?]*/g)?.map(x => x.trim()).filter(Boolean) ?? [text];
     const total = sentences.reduce((a, b) => a + b.length, 0);
     let acc = 0, cur = sentences[0];
     for (const sn of sentences) { if (lp * total <= acc + sn.length) { cur = sn; break; } acc += sn.length; cur = sn; }
     const g = this.g, s = this.s, W = this.out.width, H = this.out.height;
-    g.save(); g.font = this.font(900, 58); g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+    g.save(); g.font = this.font(900, night?50:58); g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
     const P9 = this.portrait;
     if (P9) g.font = this.font(900, 62);
     const lines = this.wrap(cur.replace(/。$/, ""), (P9 ? P.subWidth : 1680) * s), lh = (P9 ? 84 : 78) * s;
@@ -238,14 +242,25 @@ export class Compositor {
       const ly = bottom - (lines.length - 1 - i) * lh;
       g.strokeStyle = "rgba(10,12,16,0.95)"; g.lineWidth = 15 * s; g.strokeText(l, W / 2, ly);
       g.fillStyle = "#ffffff"; g.fillText(l, W / 2, ly);
+      if(night){
+        g.textAlign="left";g.fillStyle="#ffd444";
+        for(const m of l.matchAll(/(?:[0-9０-９一二三四五六七八九十]+(?:時間|日分|日|分|秒|時))/g)){
+          g.fillText(m[0],(W-g.measureText(l).width)/2+g.measureText(l.slice(0,m.index)).width,ly)
+        }
+        g.textAlign="center"
+      }
     });
     g.restore();
   }
 
-  private caption(text: string, lt: number): void {
+  private caption(text: string, lt: number, night=false): void {
     const g = this.g, s = this.s, a = easeOut(lt / 0.6);
     g.save(); g.globalAlpha = a; g.font = this.font(900, this.portrait ? 92 : 104); g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
-    const y0 = this.portrait ? P.captionY : 190, y = (y0 - 18 * (1 - a)) * s; // phía trên khung, tránh che mặt nhân vật
+    if(night&&!this.portrait){
+      g.textAlign="left";g.strokeStyle="#071327";g.lineWidth=16*s;g.fillStyle="#ffcf53";
+      g.strokeText(text,80*s,135*s,760*s);g.fillText(text,80*s,135*s,760*s);g.restore();return
+    }
+    const y0 = this.portrait ? (night?230:P.captionY) : 190, y = (y0 - 18 * (1 - a)) * s; // phía trên khung, tránh che mặt nhân vật
     // khung dọc hẹp: chữ dài thì xuống dòng
     const lines = this.portrait ? this.wrap(text, 980 * s) : [text], lh = 108 * s;
     lines.forEach((l, i) => {
