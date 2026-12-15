@@ -57,7 +57,7 @@ export class FaceCanvas {
     this.last = key;
     const g = this.g;
     g.clearRect(0, 0, SIZE, SIZE);
-    const shocked = s.emotion === "shocked", excited = s.emotion === "excited", sweating = s.emotion === "sweating";
+    const shocked = ["shocked","panic"].includes(s.emotion), excited = ["excited","laughing","confident"].includes(s.emotion), sweating = s.emotion === "sweating";
 
     /* ---------- má hồng ---------- */
     for (const side of [-1, 1]) {
@@ -71,6 +71,13 @@ export class FaceCanvas {
     const eyeScale = shocked ? 1.16 : 1;
     for (const side of [-1, 1]) {
       const [cx, cy] = toPx(side * 0.345, 0.035);
+      if(s.emotion==="crying"){g.fillStyle="#62cfff";g.fillRect(cx-11,cy,22,80)}
+      if(s.emotion==="sleepy"||s.emotion==="laughing"||s.emotion==="dizzy"||(s.emotion==="confident"&&side===1)){
+        g.save();g.strokeStyle="#351f20";g.lineWidth=10;g.lineCap="round";g.beginPath()
+        if(s.emotion==="dizzy"){for(let i=0;i<90;i++)g.lineTo(cx+Math.cos(i*.2)*i*.42,cy+Math.sin(i*.2)*i*.42)}
+        else{g.moveTo(cx-32,cy);g.quadraticCurveTo(cx,cy+(s.emotion==="sleepy"?26:-50),cx+32,cy)}
+        g.stroke();g.restore();continue
+      }
       const rx = 35 * eyeScale, ry = 42 * eyeScale;
       g.save();
       this.ell(cx, cy, rx, ry); g.clip();

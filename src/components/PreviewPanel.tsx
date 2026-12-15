@@ -1,4 +1,5 @@
 "use client";
+import {useState} from "react";
 import type { RefObject } from "react";
 import type { AspectRatio, CharacterId } from "@/lib/types";
 
@@ -27,6 +28,7 @@ interface Props {
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 export default function PreviewPanel({ canvasRef, ready, loadingText, playing, time, total, showHud, showSubs, onPlay, onPause, onSeek, onHud, onSubs, beatLabel, character, onCharacter, aspect, onAspect, disabled }: Props) {
+  const [safe,setSafe]=useState(false);
   return (
     <section className="panel">
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -38,8 +40,11 @@ export default function PreviewPanel({ canvasRef, ready, loadingText, playing, t
           ))}
         </div>
       </div>
+      <button className="btn-ghost mb-2 text-xs" aria-pressed={safe} onClick={()=>setSafe(!safe)}>{safe?"Ẩn":"Hiện"} vùng an toàn</button>
+      <button className="btn-ghost mb-2 text-xs" onClick={()=>canvasRef.current?.requestFullscreen?.()}>Toàn màn hình</button>
       <div className={`relative overflow-hidden rounded-lg bg-black ${aspect === "9:16" ? "mx-auto w-fit" : ""}`}>
         <canvas ref={canvasRef} className={aspect === "9:16" ? "block aspect-[9/16] h-[min(72vh,760px)] w-auto" : "block aspect-video w-full"} />
+        {safe&&<div className="pointer-events-none absolute border-2 border-dashed border-teal-300" style={{inset:aspect==="9:16"?"10% 18% 22% 7%":"6%"}}/>}
         {!ready && <div className="absolute inset-0 flex items-center justify-center bg-black/80 text-sm text-studio-muted">{loadingText}</div>}
       </div>
       <input type="range" min={0} max={Math.max(0.1, total)} step={0.01} value={Math.min(time, total)} className="mt-2 w-full" disabled={!ready} onChange={e => onSeek(Number(e.target.value))} />

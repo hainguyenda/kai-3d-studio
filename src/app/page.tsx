@@ -8,7 +8,9 @@ import { decodeAudio, getAudioContext, snapBounds } from "@/lib/audio";
 import { clearAudio, deleteAudio, FULL_TRACK_KEY, loadAllAudio, narrationSignature, putAudio } from "@/lib/audioStore";
 import type { StudioEngine } from "@/lib/engine";
 import { startPlayback, type PlaybackHandle } from "@/lib/exporter";
-import ScriptPanel from "@/components/ScriptPanel";
+import demoV2 from "../../tap-thu/kai_v2_demo.json";
+import {archive,restore} from "@/lib/project";
+import ScriptPanel,{validate,review} from "@/components/ScriptPanel";
 import VoicePanel from "@/components/VoicePanel";
 import PreviewPanel from "@/components/PreviewPanel";
 import ExportPanel from "@/components/ExportPanel";
@@ -19,7 +21,7 @@ import { buildChapters } from "@/lib/chapters";
 
 const LS_EPISODE = "moshimo.episode.v1", LS_VOICE = "moshimo.voice.v1", LS_CHAR = "moshimo.character.v1";
 const load = <T,>(key: string, fallback: T): T => {
-  try { const s = localStorage.getItem(key); return s ? { ...fallback, ...JSON.parse(s) } : fallback; } catch { return fallback; }
+  try { const s = localStorage.getItem(key); return s ? (key===LS_EPISODE?JSON.parse(s):{ ...fallback, ...JSON.parse(s) }) : fallback; } catch { return fallback; }
 };
 /** sửa lỗi tiêu đề gợi ý thiếu số ngày ở tập mẫu cũ đã lưu trong trình duyệt */
 const fixEpisode = (ep: Episode): Episode => {
@@ -117,7 +119,7 @@ export default function StudioPage() {
         if (disposed || !canvasRef.current) return;
         engineRef.current = new StudioEngine(canvasRef.current, 1920, aspectOf(load(LS_EPISODE, DEMO_EPISODE)));
         setReady(true);
-      } catch (e) { setLoadingText("Không khởi tạo được WebGL: " + (e instanceof Error ? e.message : String(e))); }
+      } catch (e) { setLoadingText("Không khởi tạo được WebGL. Kiểm tra tăng tốc đồ họa trong Chrome hoặc Edge rồi mở lại app. " + (e instanceof Error ? e.message : String(e))); }
     })();
     return () => { disposed = true; playRef.current?.stop(); engineRef.current?.dispose(); engineRef.current = null; };
   }, []);
@@ -178,6 +180,7 @@ export default function StudioPage() {
     await onGenerate(beat);
   };
   const onGenerateAll = async () => {
+    try{validate(episode)}catch(e){setVoiceMsg({kind:"err",text:String(e)});return}
     if (voice.mode === "upload") return;
     setVoiceMsg(null);
     const beats = episode.beats;
@@ -271,21 +274,38 @@ export default function StudioPage() {
   };
   const onSeekBeat = (i: number) => seekTo((timeline.starts[i] ?? 0) + 0.6);
 
-  const onExport = async () => {
+  const onExport = async (trial=false,segment=false) => {
+    try {validate(episode)}catch(e){setExportStatus(String(e));return}
+    const start=segment?Math.max(0,timeline.starts.filter(t=>t<=time).length-1):0
+    const from=segment?timeline.starts[start]:0
+    const end=segment?Math.min(timeline.total,from+timeline.durs[start]):timeline.total
+    const clip=trial?{...timeline,total:Math.min(15,timeline.total)}:segment?{starts:[0],durs:[end-from],total:end-from}:timeline
+    const source=segment?{...episode,beats:[episode.beats[start]]}:episode
+    const payload=audioPayload()
+    if(segment){
+      payload.perBeat=[payload.perBeat[start]]
+      const slice=(a:AudioBuffer,at:number,n:number,loop=false)=>{
+        const out=new AudioBuffer({sampleRate:a.sampleRate,length:Math.ceil(n*a.sampleRate),numberOfChannels:a.numberOfChannels})
+        for(let c=0;c<a.numberOfChannels;c++){const d=out.getChannelData(c),s=a.getChannelData(c),i0=Math.round(at*a.sampleRate);for(let j=0;j<d.length;j++)d[j]=s[loop?(i0+j)%s.length:i0+j]??0}
+        return out
+      }
+      if(payload.fullTrack){payload.perBeat=[slice(payload.fullTrack,from-timeline.starts[0],clip.total)];payload.fullTrack=undefined}
+      if(payload.bgm)payload.bgm=slice(payload.bgm,from,clip.total,true)
+    }
     const eng = engineRef.current; if (!eng) return;
     playRef.current?.stop();
     setExporting(true); setExportProgress(0); setExportStatus("Đang xuất… giữ tab này mở."); if (video) URL.revokeObjectURL(video.url); setVideo(null);
     try {
       eng.setResolution(resolution, aspect);
-      const h = await startPlayback(eng, episode, timeline, audioPayload(), {
+      const h = await startPlayback(eng, source, clip, payload, {
         record: true, fps, showHud, showSubs,
-        onTime: t => { const now = performance.now(); if (now - lastTimeUpdate.current > 250) { lastTimeUpdate.current = now; setExportProgress(Math.min(1, t / timeline.total)); setExportStatus(`Đang xuất ${t.toFixed(0)}s / ${timeline.total.toFixed(0)}s – giữ tab này mở.`); } },
+        onTime: t => { const now = performance.now(); if (now - lastTimeUpdate.current > 250) { lastTimeUpdate.current = now; setExportProgress(Math.min(1, t / clip.total)); setExportStatus(`Đang xuất ${t.toFixed(0)}s / ${clip.total.toFixed(0)}s – giữ tab này mở.`); } },
       });
       playRef.current = h;
       const blob = await h.done; playRef.current = null;
       if (blob && blob.size > 0) {
         const ext = h.mime.includes("mp4") ? "mp4" : "webm";
-        setVideo({ url: URL.createObjectURL(blob), name: `${episode.title.replace(/[\\/:*?"<>|]/g, "").slice(0, 40)}${aspect === "9:16" ? "-shorts-9x16" : ""}.${ext}` });
+        setVideo({ url: URL.createObjectURL(blob), name: `${trial?"TEST-":segment?"BEAT-"+(start+1)+"-":""}${episode.title.replace(/[\\/:*?"<>|]/g, "").slice(0, 40)}${aspect === "9:16" ? "-shorts-9x16" : ""}.${ext}` });
         setExportStatus(`✓ Xuất xong (${(blob.size / 1e6).toFixed(1)} MB, ${ext.toUpperCase()}).`);
       } else setExportStatus("Đã huỷ.");
     } catch (e) { setExportStatus("Lỗi xuất video: " + (e instanceof Error ? e.message : String(e))); }
@@ -305,16 +325,63 @@ export default function StudioPage() {
   const missingAudio = fullTrack ? 0 : episode.beats.filter(b => !audios[b.id]).length;
   const chapters = useMemo(() => buildChapters(episode, timeline), [episode, timeline]);
   // VOICEVOX / AivisSpeech bắt buộc ghi credit trong mô tả video
+  const [notice,notify]=useState("")
+  const [frames,setFrames]=useState<string[]>([])
+  const [working,setWorking]=useState(false)
+  useEffect(()=>setFrames([]),[episode,character,showHud,showSubs,timeline])
+  const task=async(fn:()=>Promise<void>)=>{setWorking(true);notify("");try{await fn()}catch(e){notify(String(e))}finally{setWorking(false)}}
+  const saveProject=()=>task(async()=>{
+    await archive({episode,audios,fullTrack,bgm,bgmVolume,character,resolution,fps,showHud,showSubs,sfx})
+    notify("Đã tạo tệp .kai gồm hình, âm thanh và thiết lập xuất. Không lưu khóa API.")
+  })
+  const openProject=(f:File)=>task(async()=>{
+    const p=await restore(f,validate)
+    onClear();setEpisode(p.episode);setAudios(p.audios);setBgm(p.bgm);setBgmVolume(p.bgmVolume);setFullTrack(p.fullTrack)
+    setCharacter(p.character);setResolution(p.resolution);setFps(p.fps);setShowHud(p.showHud);setShowSubs(p.showSubs);setSfx(p.sfx);setTime(.65);setVideo(null)
+    for(const b of p.episode.beats){const a=p.audios[b.id];if(a)await putAudio(b.id,{text:b.ja_narration,source:a.source,data:await (await fetch(a.url)).arrayBuffer()})}
+    notify("Đã mở dự án. Mở lại .kai sau khi tải lại trang để khôi phục toàn bộ tài nguyên.")
+  })
+  const storyboard=()=>task(async()=>{
+    const eng=engineRef.current;if(!eng)return
+    const c=document.createElement("canvas");c.width=aspect==="9:16"?108:192;c.height=aspect==="9:16"?192:108
+    const pics:string[]=[]
+    try{
+      eng.setResolution(480,aspect)
+      for(const [i,t] of timeline.starts.entries()){
+        eng.renderAt(episode,timeline,t+timeline.durs[i]*.45,{showHud,showSubs})
+        c.getContext("2d")!.drawImage(eng.out,0,0,c.width,c.height);pics.push(c.toDataURL("image/jpeg",.8))
+        notify("Dựng ảnh "+(i+1)+"/"+episode.beats.length);await new Promise(r=>requestAnimationFrame(r))
+      }
+      setFrames(pics);notify("")
+    }finally{eng.setResolution(1920,aspect);eng.renderAt(episode,timeline,time,{showHud,showSubs})}
+  })
+  const warnings=review(episode,timeline)
+  const missing=fullTrack?0:episode.beats.filter(b=>b.ja_narration&&!audios[b.id]).length
   const usesLocalVoice = Object.values(audios).some(a => a.source === "voicevox") || (voice.mode === "local" && !fullTrack);
   const credit = usesLocalVoice ? localCredit(voice.localEngine, voice.localCharacter) : "";
+  if(!credit&&!episode.youtube?.description?.match(/VOICEVOX|AivisSpeech/i))warnings.push("Kiểm tra credit giọng đọc trước khi đăng")
 
   return (
     <main className="mx-auto max-w-[1500px] px-4 py-5">
       <header className="mb-4 flex flex-wrap items-end gap-3">
-        <h1 className="text-2xl font-black">🎬 Kai 3D Studio</h1>
+        <h1 className="text-2xl font-black">Kai 3D Studio <span className="text-orange-400">2.0</span></h1>
         <p className="text-sm text-studio-muted">Kịch bản song ngữ → giọng Nhật tự động → hình 3D + HUD + phụ đề → MP4 1080p ngang 16:9 hoặc dọc 9:16 (Shorts / Reels / TikTok)</p>
         <button className="btn-ghost ml-auto text-xs" onClick={() => { onClear(); setEpisode(DEMO_EPISODE); setTime(1.2); }}>Nạp lại tập mẫu</button>
       </header>
+      <fieldset disabled={working||exporting||playing||!!genProgress||!!busyBeat} className="mb-4 rounded-xl border border-studio-line bg-black/20 p-3 text-sm">
+        <div className="flex flex-wrap items-center gap-2">
+          <button className="btn" onClick={saveProject}>Lưu dự án .kai</button>
+          <label className="btn-ghost cursor-pointer">Mở .kai<input hidden type="file" accept=".kai" onChange={e=>{const f=e.target.files?.[0];if(f)void openProject(f);e.target.value=""}}/></label>
+          <button className="btn-ghost" disabled={!ready} onClick={storyboard}>Bảng phân cảnh</button>
+          <button className="btn-ghost" disabled={!ready} onClick={()=>onExport(true)}>Xuất thử 15s</button>
+          <button className="btn-ghost" disabled={!ready} onClick={()=>onExport(false,true)}>Xuất cảnh hiện tại</button>
+          <button className="btn-ghost" onClick={()=>{if(confirm("Thay kịch bản hiện tại bằng bản mẫu 8 cảnh? Hãy lưu .kai trước nếu đang dựng.")){onEpisodeChange(structuredClone(demoV2) as Episode);setTime(.8)}}}>Mẫu V2</button>
+          <span className="ml-auto text-studio-muted">{episode.beats.length} cảnh · {Math.round(timeline.total)}s · {missing?missing+" đoạn thiếu giọng":"Đủ giọng"}</span>
+        </div>
+        {notice&&<p role="status" className="mt-2">{notice}</p>}
+        <details className="mt-2 text-xs text-orange-200"><summary className="cursor-pointer">Rà soát trước khi xuất · {warnings.length} lưu ý</summary>{warnings.map((w,i)=><p key={i}>{w}</p>)}</details>
+        {frames.length>0&&<div className="mt-2 flex gap-2 overflow-x-auto">{frames.map((src,i)=><button className="shrink-0" key={i} onClick={()=>onSeekBeat(i)}><img alt={"Cảnh "+(i+1)} src={src}/>#{i+1}</button>)}</div>}
+      </fieldset>
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         <div className="space-y-4">
           <ScriptPanel episode={episode} timeline={timeline} audios={audios} busyBeat={busyBeat} onChange={onEpisodeChange} onGenerate={onGenerate} onListen={onListen} onSeekBeat={onSeekBeat} />
@@ -328,7 +395,7 @@ export default function StudioPage() {
               onClear={onClear} onBgm={onBgm} bgmVolume={bgmVolume} onBgmVolume={setBgmVolume} hasFullTrack={!!fullTrack}
               readings={episode.readings} onReadings={r => setEpisode(ep => ({ ...ep, readings: Object.keys(r).length ? r : undefined }))} />
             <ExportPanel episode={episode} ready={ready} exporting={exporting} progress={exportProgress} resolution={resolution} fps={fps} sfx={sfx} thumbBeat={thumbBeat}
-              aspect={aspect} onAspect={onAspect} onResolution={setResolution} onFps={setFps} onSfx={setSfx} onThumbBeat={setThumbBeat} onExport={onExport} onCancel={onCancel} onThumbnail={onThumbnail}
+              aspect={aspect} onAspect={onAspect} onResolution={setResolution} onFps={setFps} onSfx={setSfx} onThumbBeat={setThumbBeat} onExport={()=>onExport()} onCancel={onCancel} onThumbnail={onThumbnail}
               videoUrl={video?.url ?? null} videoName={video?.name ?? ""} thumbUrl={thumbUrl} status={exportStatus} missingAudio={missingAudio}
               total={timeline.total} chapters={chapters} credit={credit} />
           </div>

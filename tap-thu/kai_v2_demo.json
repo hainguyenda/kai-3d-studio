@@ -1,0 +1,261 @@
+{
+  "title": "Kai 2.0 • カイの夢",
+  "beats": [
+    {
+      "id": "test0",
+      "scene": "japanese_home",
+      "characterAction": "wake_up",
+      "emotion": "sleepy",
+      "prop": "phone",
+      "cameraPreset": "front_medium",
+      "cameraMotion": {
+        "type": "dolly_in"
+      },
+      "soundEffects": [
+        {
+          "name": "tick",
+          "at": 0.1
+        }
+      ],
+      "hudStart": {
+        "time": "06:00:00",
+        "speedKmh": 0,
+        "depthKm": 0,
+        "progress": 0.0
+      },
+      "hudEnd": {
+        "time": "06:00:00",
+        "speedKmh": 0,
+        "depthKm": 0,
+        "progress": 0.0
+      },
+      "hideHud": true,
+      "vi_note": "japanese_home",
+      "ja_narration": "もう朝？"
+    },
+    {
+      "id": "test1",
+      "scene": "shibuya_crossing",
+      "characterAction": "panic_run",
+      "emotion": "panic",
+      "prop": "backpack",
+      "cameraPreset": "front_medium",
+      "cameraMotion": {
+        "type": "follow"
+      },
+      "soundEffects": [
+        {
+          "name": "whoosh",
+          "at": 0.1
+        }
+      ],
+      "hudStart": {
+        "time": "06:00:00",
+        "speedKmh": 0,
+        "depthKm": 0,
+        "progress": 0.125
+      },
+      "hudEnd": {
+        "time": "06:00:00",
+        "speedKmh": 0,
+        "depthKm": 0,
+        "progress": 0.125
+      },
+      "hideHud": true,
+      "vi_note": "shibuya_crossing",
+      "ja_narration": "遅刻だ！"
+    },
+    {
+      "id": "test2",
+      "scene": "science_lab",
+      "characterAction": "thinking",
+      "emotion": "thoughtful",
+      "prop": "thermometer",
+      "cameraPreset": "front_medium",
+      "cameraMotion": {
+        "type": "orbit"
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.1
+        }
+      ],
+      "hudStart": {
+        "time": "06:00:00",
+        "speedKmh": 0,
+        "depthKm": 0,
+        "progress": 0.25
+      },
+      "hudEnd": {
+        "time": "06:00:00",
+        "speedKmh": 0,
+        "depthKm": 0,
+        "progress": 0.25
+      },
+      "hideHud": true,
+      "vi_note": "science_lab",
+      "ja_narration": "ここはどこ？"
+    },
+    {
+      "id": "test3",
+      "scene": "shinkansen",
+      "characterAction": "check_watch",
+      "emotion": "angry",
+      "prop": "watch",
+      "cameraPreset": "front_medium",
+      "cameraMotion": {
+        "type": "punch"
+      },
+      "soundEffects": [
+        {
+          "name": "error",
+          "at": 0.1
+        }
+      ],
+      "hudStart": {
+        "time": "06:00:00",
+        "speedKmh": 0,
+        "depthKm": 0,
+        "progress": 0.375
+      },
+      "hudEnd": {
+        "time": "06:00:00",
+        "speedKmh": 0,
+        "depthKm": 0,
+        "progress": 0.375
+      },
+      "hideHud": true,
+      "vi_note": "shinkansen",
+      "ja_narration": "まだ六時？"
+    },
+    {
+      "id": "test4",
+      "scene": "konbini",
+      "characterAction": "eat_drink",
+      "emotion": "laughing",
+      "prop": "noodles",
+      "cameraPreset": "front_medium",
+      "cameraMotion": {
+        "type": "pull_out"
+      },
+      "soundEffects": [
+        {
+          "name": "boing",
+          "at": 0.1
+        }
+      ],
+      "hudStart": {
+        "time": "06:00:00",
+        "speedKmh": 0,
+        "depthKm": 0,
+        "progress": 0.5
+      },
+      "hudEnd": {
+        "time": "06:00:00",
+        "speedKmh": 0,
+        "depthKm": 0,
+        "progress": 0.5
+      },
+      "hideHud": true,
+      "vi_note": "konbini",
+      "ja_narration": "いただきます！"
+    },
+    {
+      "id": "test5",
+      "scene": "future_city",
+      "characterAction": "walk",
+      "emotion": "confident",
+      "prop": "ball",
+      "cameraPreset": "front_medium",
+      "cameraMotion": {
+        "type": "dive"
+      },
+      "soundEffects": [
+        {
+          "name": "sparkle",
+          "at": 0.1
+        }
+      ],
+      "hudStart": {
+        "time": "06:00:00",
+        "speedKmh": 0,
+        "depthKm": 0,
+        "progress": 0.625
+      },
+      "hudEnd": {
+        "time": "06:00:00",
+        "speedKmh": 0,
+        "depthKm": 0,
+        "progress": 0.625
+      },
+      "hideHud": true,
+      "vi_note": "future_city",
+      "ja_narration": "未来の東京だ！"
+    },
+    {
+      "id": "test6",
+      "scene": "human_body",
+      "characterAction": "swim",
+      "emotion": "dizzy",
+      "prop": "oxygen",
+      "cameraPreset": "front_medium",
+      "cameraMotion": {
+        "type": "shake"
+      },
+      "soundEffects": [
+        {
+          "name": "heartbeat",
+          "at": 0.1
+        }
+      ],
+      "hudStart": {
+        "time": "06:00:00",
+        "speedKmh": 0,
+        "depthKm": 0,
+        "progress": 0.75
+      },
+      "hudEnd": {
+        "time": "06:00:00",
+        "speedKmh": 0,
+        "depthKm": 0,
+        "progress": 0.75
+      },
+      "hideHud": true,
+      "vi_note": "human_body",
+      "ja_narration": "血管の中？"
+    },
+    {
+      "id": "test7",
+      "scene": "dinosaur_world",
+      "characterAction": "panic_head",
+      "emotion": "crying",
+      "prop": "cup",
+      "cameraPreset": "front_medium",
+      "cameraMotion": {
+        "type": "orbit"
+      },
+      "soundEffects": [
+        {
+          "name": "boom",
+          "at": 0.1
+        }
+      ],
+      "hudStart": {
+        "time": "06:00:00",
+        "speedKmh": 0,
+        "depthKm": 0,
+        "progress": 0.875
+      },
+      "hudEnd": {
+        "time": "06:00:00",
+        "speedKmh": 0,
+        "depthKm": 0,
+        "progress": 0.875
+      },
+      "hideHud": true,
+      "vi_note": "dinosaur_world",
+      "ja_narration": "恐竜だ！"
+    }
+  ]
+}

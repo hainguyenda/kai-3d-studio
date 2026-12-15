@@ -1,3 +1,4 @@
+import {sets,pose,direct,Gear} from "./stage2";
 import * as THREE from "three";
 import type { AspectRatio, CharacterId, CharacterLike, Episode, SceneId, ScenePrefab, Timeline } from "./types";
 import { aspectOf } from "./types";
@@ -66,6 +67,7 @@ export class StudioEngine {
   characters: Record<CharacterId, CharacterLike> = { nv1: new CharacterPrefab(), nv2: new CharacterPrefab2() };
   characterId: CharacterId = "nv2";
   get character(): CharacterLike { return this.characters[this.characterId]; }
+  private gear=new Gear();
   prefabs: Record<SceneId, ScenePrefab>;
   compositor: Compositor;
   /** xong khi ảnh bản đồ Trái Đất đã tải (hoặc hết thời gian chờ) */
@@ -105,7 +107,7 @@ export class StudioEngine {
       wind_storm_street: new ExtraScenePrefab("wind_storm_street"), mega_tsunami_coast: new ExtraScenePrefab("mega_tsunami_coast"),
       arctic_pole: new ExtraScenePrefab("arctic_pole"), space_iss_orbit: new ExtraScenePrefab("space_iss_orbit"),
       extreme_climate_zone: new ExtraScenePrefab("extreme_climate_zone"), science_museum_pendulum: new ExtraScenePrefab("science_museum_pendulum"),
-      ...createNewScenes() };
+      ...sets(), ...createNewScenes() };
     Object.values(this.prefabs).forEach(p => this.scene.add(p.root));
     Object.values(this.characters).forEach(c => this.scene.add(c.root));
     this.scene.add(this.impact.group);
@@ -166,6 +168,7 @@ export class StudioEngine {
     ch.setAction(extra || gag ? "idle" : beat.characterAction, ctx.lt, ctx.lp, ctx.t);
     if (gag) applyGagAction(rig, beat.characterAction as Parameters<typeof applyGagAction>[1], ctx.lt, ctx.t);
     if (extra) applyExtraCharacterAction({ root: rig.body, head: rig.head, leftArm: rig.armL, rightArm: rig.armR, leftLeg: rig.legL, rightLeg: rig.legR }, beat.characterAction, ctx.t);
+    pose(rig,ctx); this.gear.update(rig,beat.prop);
     ch.setFace?.({
       t: ctx.t, lt: ctx.lt, lp: ctx.lp, emotion: inferEmotion(beat, ctx.hud.depthKm),
       voiceLevel: opts.voiceLevel, speaking: !!beat.ja_narration && ctx.lp < 0.97,
@@ -187,7 +190,9 @@ export class StudioEngine {
       this.env.applyLighting(envOn ? env : undefined);
       active.apply(this.scene);
     }
+    this.camera.zoom=1;
     active.update(ctx, ch, this.camera);
+    direct(this.camera,ch.root,ctx);
     const fx = this.scene.getObjectByName("weather_env_fx");
     if (fx) fx.position.set(ch.root.position.x, 0, ch.root.position.z);
     const dt = Math.min(0.1, Math.max(0, ctx.t - this.envT)); this.envT = ctx.t;
@@ -222,9 +227,16 @@ export class StudioEngine {
       layerName: showLayer ? this.tunnel.layerName(ctx.hud.depthKm) : undefined,
       image: img, imageMode: beat.imageOverlay?.mode ?? "fullscreen_kenburns",
     });
+    if(beat.transition==="manga"&&ctx.lt<.28){
+      const g=this.out.getContext("2d")!
+      g.save();g.translate(W/2,H/2);g.globalAlpha=.86*(1-ctx.lt/.28);g.fillStyle="#fff"
+      for(let i=0;i<60;i++){g.rotate(Math.PI/30);g.beginPath();g.moveTo(W,-9);g.lineTo(W,9);g.lineTo(Math.min(W,H)*(.27+i%7*.04),0);g.fill()}
+      g.restore()
+    }
   }
 
   dispose(): void {
+    this.gear.dispose();
     Object.values(this.prefabs).forEach(p => p.dispose());
     Object.values(this.characters).forEach(c => c.dispose());
     this.env.dispose(); this.skies.forEach(t => t.dispose());
