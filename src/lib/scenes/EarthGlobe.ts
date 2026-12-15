@@ -145,6 +145,7 @@ export class EarthGlobe implements ScenePrefab {
       // globe_wide: Nhật lệch sang trái ~35° để thấy rõ đường hầm xuyên tâm, rồi quay chậm.
       this.spin.rotation.set(close ? 0.45 : 0.2, close ? this.homeAngle + Math.sin(ctx.lt * 0.15) * 0.25 : this.homeAngle + WIDE_OFFSET + ctx.lt * 0.05, 0, "XYZ");
     }
+    if(ctx.beat.id==="kai12v3_02")this.spin.rotation.y+=ctx.lp*2.4;
     this.clouds.quaternion.copy(this.spin.quaternion); this.clouds.rotateY(ctx.t * 0.004);
 
     this.arrows.visible = o.arrows ?? (!o.focus && preset === "globe_wide");
