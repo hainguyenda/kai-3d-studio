@@ -40,7 +40,7 @@ export class CharacterPrefab2 implements CharacterLike {
       zip: mat("#3a3f44", 0.5), frame: mat("#2f3640", 0.4),
     };
     this.materials.push(...Object.values(C));
-    const lens = new THREE.MeshPhysicalMaterial({ color: "#e8f4ff", roughness: 0.05, metalness: 0, transparent: true, opacity: 0.14, depthWrite: false });
+    const lens = new THREE.MeshPhysicalMaterial({ color: "#e8f4ff", roughness: 0.05, metalness: 0, transparent: true, opacity: 0.07, depthWrite: false });
     this.materials.push(lens);
     const add = <T extends THREE.Object3D>(parent: THREE.Object3D, o: T, cast = true): T => {
       parent.add(o); o.traverse(m => { if ((m as THREE.Mesh).isMesh) { m.castShadow = cast; m.receiveShadow = true; } }); return o;
@@ -51,11 +51,11 @@ export class CharacterPrefab2 implements CharacterLike {
     /* ---------- chân: quần túi hộp + giày thể thao ---------- */
     const leg = (g: THREE.Group, x: number) => {
       g.position.set(x, 0.74, 0); this.body.add(g);
-      const thigh = add(g, mesh(new THREE.CapsuleGeometry(0.125, 0.4, 6, 16), C.pants)); thigh.position.y = -0.3;
+      const thigh = add(g, mesh(new THREE.CapsuleGeometry(0.125, 0.4, 10, 28), C.pants)); thigh.position.y = -0.3;
       const pocket = add(g, mesh(new THREE.BoxGeometry(0.03, 0.13, 0.12), C.pants)); pocket.position.set(Math.sign(x) * 0.125, -0.26, 0);
       const flap = add(g, mesh(new THREE.BoxGeometry(0.035, 0.025, 0.125), C.zip)); flap.position.set(Math.sign(x) * 0.127, -0.195, 0);
       const cuff = add(g, mesh(new THREE.CylinderGeometry(0.13, 0.12, 0.07, 18), C.pants)); cuff.position.y = -0.57;
-      const shoe = add(g, mesh(new THREE.CapsuleGeometry(0.11, 0.17, 6, 14), C.shoe)); shoe.rotation.x = Math.PI / 2; shoe.position.set(0, -0.665, 0.06); shoe.scale.set(1.08, 1, 0.9);
+      const shoe = add(g, mesh(new THREE.CapsuleGeometry(0.11, 0.17, 10, 28), C.shoe)); shoe.rotation.x = Math.PI / 2; shoe.position.set(0, -0.665, 0.06); shoe.scale.set(1.08, 1, 0.9);
       const stripe = add(g, mesh(new THREE.BoxGeometry(0.235, 0.035, 0.2), C.teal)); stripe.position.set(0, -0.655, 0.04);
       const heel = add(g, mesh(new THREE.BoxGeometry(0.2, 0.07, 0.06), C.teal)); heel.position.set(0, -0.67, -0.12);
       const sole = add(g, mesh(new THREE.BoxGeometry(0.235, 0.05, 0.42), C.sole)); sole.position.set(0, -0.74, 0.06);
@@ -80,17 +80,21 @@ export class CharacterPrefab2 implements CharacterLike {
       const len = a.distanceTo(b), s = add(this.body, mesh(new THREE.BoxGeometry(0.055, len, 0.018), C.strap));
       s.position.copy(a).lerp(b, 0.5); s.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); return s;
     };
-    strapPiece(new THREE.Vector3(-0.17, 1.34, 0.17), new THREE.Vector3(0.24, 0.86, 0.205));
+    const strap = [
+      [-.17,1.34,.17],[-.095,1.25,.222],[.015,1.12,.252],
+      [.11,1.006,.234],[.19,.91,.187],[.25,.86,.122]
+    ].map(([x,y,z]) => new THREE.Vector3(x,y,z));
+    for (let i=1;i<strap.length;i++) strapPiece(strap[i-1],strap[i]);
     strapPiece(new THREE.Vector3(-0.17, 1.34, -0.17), new THREE.Vector3(0.25, 0.88, -0.2));
     strapPiece(new THREE.Vector3(-0.17, 1.345, 0.17), new THREE.Vector3(-0.17, 1.345, -0.17));
-    const buckle = add(this.body, mesh(new THREE.BoxGeometry(0.075, 0.05, 0.022), C.silver)); buckle.position.set(-0.075, 1.23, 0.218); buckle.rotation.z = -0.7;
-    const bag = add(this.body, mesh(new THREE.CapsuleGeometry(0.075, 0.12, 6, 12), C.strap)); bag.rotation.z = Math.PI / 2; bag.position.set(0.27, 0.85, 0.03); bag.scale.set(1, 1, 0.75);
-    const bagZip = add(this.body, mesh(new THREE.BoxGeometry(0.2, 0.012, 0.012), C.silver)); bagZip.position.set(0.27, 0.9, 0.085);
+    const buckle = add(this.body, mesh(new THREE.BoxGeometry(0.075, 0.05, 0.022), C.silver)); buckle.position.set(-0.075, 1.23, 0.243); buckle.rotation.z = -0.7;
+    const bag = add(this.body, mesh(new THREE.CapsuleGeometry(0.075, 0.12, 6, 12), C.strap)); bag.rotation.z = Math.PI / 2; bag.position.set(0.27, 0.85, 0.11); bag.scale.set(1, 1, 0.75);
+    const bagZip = add(this.body, mesh(new THREE.BoxGeometry(0.2, 0.012, 0.012), C.silver)); bagZip.position.set(0.27, 0.89, 0.17);
 
     /* ---------- tay: tay áo + cổ tay bo + bàn tay có ngón cái ---------- */
     const arm = (g: THREE.Group, x: number) => {
       g.position.set(x, 1.27, 0); this.body.add(g);
-      const sleeve = add(g, mesh(new THREE.CapsuleGeometry(0.08, 0.34, 6, 14), C.sage)); sleeve.position.y = -0.24;
+      const sleeve = add(g, mesh(new THREE.CapsuleGeometry(0.08, 0.34, 10, 28), C.sage)); sleeve.position.y = -0.24;
       const cuff = add(g, mesh(new THREE.TorusGeometry(0.07, 0.025, 8, 20), C.cream)); cuff.rotation.x = Math.PI / 2; cuff.position.y = -0.46;
       const hand = add(g, mesh(new THREE.SphereGeometry(0.068, 18, 14), C.skin)); hand.position.y = -0.53; hand.scale.set(0.95, 1.08, 0.85);
       const thumb = add(g, mesh(new THREE.CapsuleGeometry(0.022, 0.04, 4, 8), C.skin)); thumb.position.set(-Math.sign(x) * 0.045, -0.5, 0.035); thumb.rotation.z = Math.sign(x) * 0.6;
@@ -116,7 +120,7 @@ export class CharacterPrefab2 implements CharacterLike {
     cap.position.set(0, HEAD_Y + 0.035, -0.015); cap.rotation.x = -0.22;
     const back = add(this.head, mesh(new THREE.SphereGeometry(HEAD_R * 1.03, 32, 18), C.hair), false); back.position.set(0, HEAD_Y + 0.01, -0.08); back.scale.set(1.02, 0.96, 0.85);
     const lock = (x: number, y: number, z: number, sx: number, sy: number, sz: number, rx: number, ry: number, rz: number, detail = 1) => {
-      const l = add(this.head, mesh(new THREE.IcosahedronGeometry(0.1, Math.max(3,detail)), C.hair), false);
+      const l = add(this.head, mesh(new THREE.IcosahedronGeometry(0.1, Math.max(5,detail)), C.hair), false);
       l.position.set(x, HEAD_Y + y, z); l.scale.set(sx, sy, sz); l.rotation.set(rx, ry, rz); return l;
     };
     // lọn quanh đỉnh đầu
@@ -156,7 +160,7 @@ export class CharacterPrefab2 implements CharacterLike {
       const ln = mesh(new THREE.ShapeGeometry(inner, 10), lens); ln.position.set(s * 0.104, 0, HEAD_R + 0.004); ln.rotation.y = s * 0.3; ln.renderOrder = 3; glasses.add(ln);
       const temple = mesh(new THREE.BoxGeometry(0.008, 0.008, 0.25), C.frame); temple.position.set(s * 0.29, 0.02, 0.13); temple.rotation.y = s * -0.06; glasses.add(temple);
     }
-    const bridge = mesh(new THREE.TorusGeometry(0.022, 0.0055, 6, 12, Math.PI), C.frame); bridge.position.set(0, 0.012, HEAD_R + 0.018); glasses.add(bridge);
+    const bridge = mesh(new THREE.TorusGeometry(0.022, 0.007, 6, 12, Math.PI), C.frame); bridge.position.set(0, 0.012, HEAD_R + 0.018); glasses.add(bridge);
 
     // lông mày 3D
     const browGeo = new THREE.CapsuleGeometry(0.0145, 0.062, 4, 8);

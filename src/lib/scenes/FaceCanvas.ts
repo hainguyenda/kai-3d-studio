@@ -3,7 +3,7 @@ import type { Emotion } from "../types";
 import { clamp, lerp } from "../math";
 
 /**
- * Khuôn mặt vẽ bằng canvas 512×512, dán lên nửa trước quả cầu đầu.
+ * Khuôn mặt vẽ bằng canvas 1024×1024, dán lên nửa trước quả cầu đầu.
  * Ảnh phủ một dải góc ngang PHI_LEN và dọc THETA_START..THETA_END của quả cầu,
  * nên 1 px ngang dài hơn 1 px dọc K lần → vẽ hình tròn thì chia bán kính ngang cho K.
  */
@@ -36,13 +36,14 @@ export class FaceCanvas {
 
   constructor(private skin = "#f2cbb0") {
     this.canvas = document.createElement("canvas");
-    this.canvas.width = SIZE; this.canvas.height = SIZE;
+    this.canvas.width = this.canvas.height = SIZE * 2;
     const g = this.canvas.getContext("2d");
     if (!g) throw new Error("Canvas 2D không khả dụng");
+    g.scale(2, 2);
     this.g = g;
     this.texture = new THREE.CanvasTexture(this.canvas);
     this.texture.colorSpace = THREE.SRGBColorSpace;
-    this.texture.anisotropy = 4;
+    this.texture.anisotropy = 8;
   }
 
   /** elip đúng tỉ lệ trên mặt cầu (rx, ry theo px dọc) */
@@ -78,7 +79,7 @@ export class FaceCanvas {
         else{g.moveTo(cx-32,cy);g.quadraticCurveTo(cx,cy-50,cx+32,cy)}
         g.stroke();g.restore();continue
       }
-      const rx = 35 * eyeScale, ry = 42 * eyeScale;
+      const rx = 37 * eyeScale, ry = 44 * eyeScale;
       g.save();
       this.ell(cx, cy, rx, ry); g.clip();
       // lòng trắng

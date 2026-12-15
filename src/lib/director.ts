@@ -77,6 +77,7 @@ export const sounds = [
   "sparkle",
 ] as const;
 export interface Direction {
+  previewSeconds?:number;
   prop?: (typeof props)[number];
   cameraMotion?: {
     type: (typeof motions)[number];

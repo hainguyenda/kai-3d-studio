@@ -3,7 +3,7 @@
   (localStorage quá nhỏ cho file MP3). Mỗi beat lưu kèm lời đọc lúc tạo giọng:
   nếu lời đọc đã đổi thì giọng cũ bị bỏ qua khi nạp lại.
 */
-const DB_NAME = "kai3d.audio", STORE = "beats", VERSION = 1;
+const STORE = "beats", VERSION = 1;
 export const FULL_TRACK_KEY = "__full_track__";
 
 export interface StoredAudio {
@@ -21,7 +21,8 @@ function openDb(): Promise<IDBDatabase | null> {
   dbPromise = new Promise(resolve => {
     try {
       if (typeof indexedDB === "undefined") return resolve(null);
-      const req = indexedDB.open(DB_NAME, VERSION);
+      const episodeTab = window.location.pathname.replace(/\/$/, "") === "/v3";
+      const req = indexedDB.open(episodeTab ? "kai3d.audio.day12.v3" : "kai3d.audio", VERSION);
       req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE); };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => resolve(null);

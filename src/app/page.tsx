@@ -8,6 +8,7 @@ import { decodeAudio, getAudioContext, snapBounds } from "@/lib/audio";
 import { clearAudio, deleteAudio, FULL_TRACK_KEY, loadAllAudio, narrationSignature, putAudio } from "@/lib/audioStore";
 import type { StudioEngine } from "@/lib/engine";
 import { startPlayback, type PlaybackHandle } from "@/lib/exporter";
+import day12 from "../../tap-thu/Kai-12h-V3.json";
 import demoV2 from "../../tap-thu/kai_v2_demo.json";
 import {archive,restore} from "@/lib/project";
 import ScriptPanel,{validate,review} from "@/components/ScriptPanel";
@@ -19,7 +20,10 @@ import { audioMime, localCredit, synthLocal } from "@/lib/localVoice";
 import { applyReadings } from "@/lib/readings";
 import { buildChapters } from "@/lib/chapters";
 
-const LS_EPISODE = "moshimo.episode.v1", LS_VOICE = "moshimo.voice.v1", LS_CHAR = "moshimo.character.v1";
+const isDay12 = typeof window !== "undefined" && window.location.pathname.replace(/\/$/, "") === "/v3";
+const prefix = isDay12 ? "kai.day12.v3" : "moshimo";
+const LS_EPISODE = prefix + ".episode.v1", LS_VOICE = prefix + ".voice.v1", LS_CHAR = prefix + ".character.v1";
+const initialScript = isDay12 ? day12 as Episode : DEMO_EPISODE;
 const load = <T,>(key: string, fallback: T): T => {
   try { const s = localStorage.getItem(key); return s ? (key===LS_EPISODE?JSON.parse(s):{ ...fallback, ...JSON.parse(s) }) : fallback; } catch { return fallback; }
 };
@@ -32,6 +36,7 @@ const fixEpisode = (ep: Episode): Episode => {
 const save = (key: string, v: unknown) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* bộ nhớ đầy hoặc bị chặn */ } };
 
 export default function StudioPage() {
+  const [hydrated,setHydrated] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<StudioEngine | null>(null);
   const playRef = useRef<PlaybackHandle | null>(null);
@@ -65,7 +70,8 @@ export default function StudioPage() {
 
   // nạp dữ liệu đã lưu
   useEffect(() => {
-    const ep = fixEpisode(load(LS_EPISODE, DEMO_EPISODE));
+    const ep = fixEpisode(load(LS_EPISODE, initialScript));
+    setHydrated(true);
     setEpisode(ep); setVoice(load(LS_VOICE, DEFAULT_VOICE));
     // nạp lại giọng đã tạo từ IndexedDB (chỉ giữ beat có lời đọc chưa đổi)
     let cancelled = false;
@@ -93,10 +99,10 @@ export default function StudioPage() {
     })();
     return () => { cancelled = true; };
   }, []);
-  useEffect(() => { save(LS_EPISODE, episode); }, [episode]);
-  useEffect(() => { save(LS_VOICE, voice); }, [voice]);
+  useEffect(() => { if(hydrated) save(LS_EPISODE, episode); }, [episode,hydrated]);
+  useEffect(() => { if(hydrated) save(LS_VOICE, voice); }, [voice,hydrated]);
   useEffect(() => { try { const c = localStorage.getItem(LS_CHAR); if (c === "nv1" || c === "nv2") setCharacter(c); } catch { /* bỏ qua */ } }, []);
-  useEffect(() => { try { localStorage.setItem(LS_CHAR, character); } catch { /* bỏ qua */ } engineRef.current?.setCharacter(character); }, [character]);
+  useEffect(() => { if (!hydrated) return; try { localStorage.setItem(LS_CHAR, character); } catch { /* bỏ qua */ } engineRef.current?.setCharacter(character); }, [character,hydrated]);
 
   // tỉ lệ khung hình nằm trong kịch bản (JSON "aspect") để lưu / mở file giữ nguyên
   const aspect = aspectOf(episode);
@@ -117,7 +123,7 @@ export default function StudioPage() {
         await new Promise(r => setTimeout(r, 30));
         const { StudioEngine } = await import("@/lib/engine");
         if (disposed || !canvasRef.current) return;
-        engineRef.current = new StudioEngine(canvasRef.current, 1920, aspectOf(load(LS_EPISODE, DEMO_EPISODE)));
+        engineRef.current = new StudioEngine(canvasRef.current, 1920, aspectOf(load(LS_EPISODE, initialScript)));
         setReady(true);
       } catch (e) { setLoadingText("Không khởi tạo được WebGL. Kiểm tra tăng tốc đồ họa trong Chrome hoặc Edge rồi mở lại app. " + (e instanceof Error ? e.message : String(e))); }
     })();
@@ -364,9 +370,18 @@ export default function StudioPage() {
   return (
     <main className="mx-auto max-w-[1500px] px-4 py-5">
       <header className="mb-4 flex flex-wrap items-end gap-3">
-        <h1 className="text-2xl font-black">Kai 3D Studio <span className="text-orange-400">2.0</span></h1>
+        <h1 className="text-2xl font-black">Kai 3D Studio <span className="text-orange-400">3.0</span></h1>
         <p className="text-sm text-studio-muted">Kịch bản song ngữ → giọng Nhật tự động → hình 3D + HUD + phụ đề → MP4 1080p ngang 16:9 hoặc dọc 9:16 (Shorts / Reels / TikTok)</p>
-        <button className="btn-ghost ml-auto text-xs" onClick={() => { onClear(); setEpisode(DEMO_EPISODE); setTime(1.2); }}>Nạp lại tập mẫu</button>
+        <a href={hydrated && isDay12 ? "/" : "/v3"} target="_blank" rel="noopener" className="btn ml-auto">
+          {hydrated && isDay12 ? "Mở studio chính" : "V3 · Một ngày 12 tiếng"}
+        </a>
+        <button className="btn-ghost text-xs" disabled={!hydrated || playing || exporting || !!genProgress || !!busyBeat || working}
+          onClick={() => {
+            if (!confirm("Nạp lại kịch bản mẫu? Hãy lưu .kai trước để giữ chỉnh sửa và giọng đã tạo.")) return;
+            onEpisodeChange(structuredClone(initialScript));
+            setTime(1.2);
+            setVideo(null);
+          }}>Nạp lại tập mẫu</button>
       </header>
       <fieldset disabled={working||exporting||playing||!!genProgress||!!busyBeat} className="mb-4 rounded-xl border border-studio-line bg-black/20 p-3 text-sm">
         <div className="flex flex-wrap items-center gap-2">

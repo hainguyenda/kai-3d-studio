@@ -1,3 +1,4 @@
+import {experimentShot,drawExperiment} from "./DayExperiment";
 import type { FrameCtx } from "./types";
 import { clamp, easeOut, formatDepth, formatHudTime, formatSpeed } from "./math";
 import { drawBeatImageOverlay, drawVisualDiagram } from "./DiagramOverlay";
@@ -85,7 +86,11 @@ export class Compositor {
     if(o.night){
       const grad=g.createLinearGradient(0,H*.78,0,H);grad.addColorStop(0,"#06102200");grad.addColorStop(1,"#061022ed");g.fillStyle=grad;g.fillRect(0,H*.78,W,H*.22)
     }
-    if (ctx.beat.caption) this.caption(ctx.beat.caption, ctx.lt, o.night && (ctx.beat.hideHud||!o.showHud));
+    if (experimentShot(ctx.beat.id) && !P9) {
+      drawExperiment(g,ctx,W,H);
+    } else if (ctx.beat.caption) {
+      this.caption(ctx.beat.caption.replace("|"," "),ctx.lt,o.night && (ctx.beat.hideHud||!o.showHud));
+    }
     const brand = ctx.beat.brandOverlay;
     if (brand) {
       if (P9) this.portraitCard(1920 - 940 - 95, 215, 940, 520, () => drawIntroOutroOverlay(g, brand, ctx.lt));

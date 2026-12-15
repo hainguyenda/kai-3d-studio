@@ -1,3 +1,4 @@
+import {experimentShot,elapsed,hm} from "./DayExperiment";
 import * as T from "three";
 import type { FrameCtx, ScenePrefab, CharacterLike } from "./types";
 import { applyCameraPreset } from "./scenes/cameraPresets";
@@ -107,7 +108,7 @@ export function pose(r: Rig, ctx: FrameCtx) {
       y.rotation.x = 0.44;
       break;
     case "eat_drink":
-      a.rotation.set(-1.94 - 0.56 * Math.sin(t * 3), 0.45, -0.32);
+      a.rotation.set(-1.72 - 0.27 * Math.sin(t * 3), -0.16, -0.08);
       h.rotation.x = -0.18 * Math.sin(t * 3);
       break;
   }
@@ -170,9 +171,9 @@ function shape(g: T.Object3D) {
   ) => {
     const geo =
       kind === "ball"
-        ? new T.SphereGeometry(0.5, 20, 14)
+        ? new T.SphereGeometry(0.5, 32, 24)
         : kind === "tube"
-          ? new T.CylinderGeometry(0.5, 0.5, 1, 24)
+          ? new T.CylinderGeometry(0.5, 0.5, 1, 40)
           : kind === "cone"
             ? new T.ConeGeometry(0.5, 1, 24)
             : new T.BoxGeometry();
@@ -265,6 +266,8 @@ export class Gear {
           0.21,
           "tube",
         );
+        add(0xffffff, 0, 0.25, 0, 0.245, 0.02, 0.245, "tube");
+        add(0xb7392b, 0, 0.065, 0, 0.234, 0.012, 0.234, "tube");
         add(red, 0, 0.13, 0, 0.235, 0.08, 0.235, "tube");
         break;
       case "umbrella":
@@ -291,6 +294,9 @@ type World = keyof typeof worlds;
 class SetPiece implements ScenePrefab {
   root = new T.Group();
   movers: T.Object3D[] = [];
+  private shadow!: T.Mesh;
+  private clock?: T.CanvasTexture;
+  private clockValue="";
   constructor(public id: World) {}
   build() {
     const g = this.root,
@@ -303,6 +309,21 @@ class SetPiece implements ScenePrefab {
     const light = new T.DirectionalLight(0xffecd6, 2.1);
     light.position.set(3, 6, 5);
     g.add(light, new T.HemisphereLight(0xf4fbff, 0xb4a6be, 1.6));
+    const rim = new T.DirectionalLight(0xb7e8ff, 2.25);
+    rim.position.set(-3, 3, -3);
+    g.add(rim);
+    const shadowCanvas = document.createElement("canvas");
+    shadowCanvas.width = shadowCanvas.height = 128;
+    const brush = shadowCanvas.getContext("2d")!;
+    const gradient = brush.createRadialGradient(64,64,0,64,64,64);
+    gradient.addColorStop(0,"rgba(0,0,0,.72)");
+    gradient.addColorStop(1,"rgba(0,0,0,0)");
+    brush.fillStyle = gradient;
+    brush.fillRect(0,0,128,128);
+    this.shadow = new T.Mesh(new T.PlaneGeometry(1.65,.93),
+      new T.MeshBasicMaterial({map:new T.CanvasTexture(shadowCanvas),transparent:true,depthWrite:false}));
+    this.shadow.rotation.x=-Math.PI/2;
+    g.add(this.shadow);
     function sign(
       text: string,
       x: number,
@@ -312,9 +333,10 @@ class SetPiece implements ScenePrefab {
       bg: string,
     ) {
       const c = document.createElement("canvas");
-      c.width = 512;
-      c.height = 128;
+      c.width = 1024;
+      c.height = 256;
       const a = c.getContext("2d")!;
+      a.scale(2,2);
       a.fillStyle = bg;
       a.fillRect(0, 0, 512, 128);
       a.fillStyle = "white";
@@ -329,9 +351,10 @@ class SetPiece implements ScenePrefab {
       );
       o.position.set(x, y, z);
       g.add(o);
+      return map;
     }
-    if (this.id !== "human_body")
-      A(
+    if (this.id !== "human_body") {
+      const floor=A(
         this.id === "dinosaur_world"
           ? 0x5e9a65
           : this.id === "japanese_home"
@@ -344,6 +367,8 @@ class SetPiece implements ScenePrefab {
         0.2,
         45,
       );
+      floor.material.roughness = .98;
+    }
     switch (this.id) {
       case "japanese_home":
         A(cream, 0, 2, -3, 15, 5, 0.2);
@@ -355,7 +380,7 @@ class SetPiece implements ScenePrefab {
         A(white, -2.48, 0.48, -1.3, 0.83, 0.22, 1.35, "ball");
         A(0x824733, 1.75, 0.39, -1.6, 1, 0.78, 0.8);
         A(red, 1.75, 1.06, -1.6, 0.56, 0.56, 0.23, "ball");
-        sign("06:00", 1.75, 1.07, -1.46, 0.55, "#293958");
+        this.clock=sign("06:00", 1.75, 1.07, -1.46, 0.55, "#293958");
         break;
       case "shibuya_crossing":
       case "future_city": {
@@ -390,24 +415,45 @@ class SetPiece implements ScenePrefab {
       case "konbini": {
         const lab = this.id === "science_lab";
         A(0x375676, 0, 2, -3.2, 14, 5, 0.2);
+        const profile = [[0,0],[.093,0],[.109,.018],[.109,.31],[.103,.345],[.055,.383],[.045,.402],[.045,.44],[0,.44]];
+        const bottle = new T.LatheGeometry(profile.map(([r,y])=>new T.Vector2(r,y)),32);
+        const uv = bottle.getAttribute("uv");
+        const positions = bottle.getAttribute("position");
+        for(let i=0;i<uv.count;i++) uv.setY(i,positions.getY(i)/.44);
+        const labels = [red, cyan, cream].map((color,index)=>{
+          const canvas = document.createElement("canvas");
+          canvas.width=256;canvas.height=256;
+          const ctx=canvas.getContext("2d")!;
+          ctx.fillStyle=new T.Color(color).getStyle();
+          ctx.fillRect(0,0,256,256);
+          ctx.fillStyle=index===2?"#bc5932":"#fff7e3";
+          for(const row of [89,189])ctx.fillRect(0,row,256,5);
+          for(const x of [0,64,128,192]){
+            ctx.beginPath();ctx.arc(x,141,20,0,Math.PI*2);ctx.fill();
+          }
+          const map=new T.CanvasTexture(canvas);
+          map.colorSpace=T.SRGBColorSpace;
+          map.anisotropy=4;
+          return new T.MeshStandardMaterial({map,roughness:.4});
+        });
         for (let i = -3; i <= 3; i++) {
           if (i === 0) continue;
           for (let j = 0; j < (lab ? 1 : 4); j++) {
-            const y = 0.78 + j * 0.56;
-            A(white, 1.57 * i, y, -2, 1.56, 0.09, 0.8);
-            for (let k = -2; k <= 2; k++) {
-              const x = i * 1.57 + k * 0.28;
-              A(
-                [red, cyan, cream][(k + 2 + j) % 3],
-                x,
-                y + 0.23,
-                -2,
-                0.22,
-                0.36,
-                0.22,
-                lab ? "ball" : "tube",
-              );
-              A(white, x, y + 0.43, -2, 0.1, 0.15, 0.1, "tube");
+            const y = .78+j*.56;
+            A(white,1.57*i,y,-2,1.56,.09,.8);
+            A(0x516685,1.57*i,y-.026,-1.598,1.56,.018,.009);
+            for(let k=-2;k<=2;k++){
+              const x=i*1.57+k*.28;
+              const index=(k+2+j)%3;
+              if(lab){
+                A([red,cyan,cream][index],x,y+.23,-2,.22,.36,.22,"ball");
+                A(white,x,y+.43,-2,.1,.15,.1,"tube");
+              }else{
+                const product=new T.Mesh(bottle,labels[index]);
+                product.position.set(x,y+.045,-2);
+                g.add(product);
+                A(white,x,y+.49,-2,.114,.067,.114,"tube");
+              }
             }
           }
         }
@@ -498,6 +544,18 @@ class SetPiece implements ScenePrefab {
   }
   update(ctx: FrameCtx, ch: CharacterLike, c: T.PerspectiveCamera) {
     const { beat, t, lp } = ctx;
+    const shot=experimentShot(beat.id);
+    if(this.clock){
+      const val=shot===3||shot===5||shot===17?hm((1080+elapsed(shot,lp))%1440):"06:00";
+      if(val!==this.clockValue){
+        const face=this.clock.image.getContext("2d");
+        face.fillStyle="#122138";face.fillRect(0,0,512,128);
+        face.fillStyle="#bcfaff";face.font="bold 114px monospace";face.textAlign="center";
+        face.fillText(val,256,104);
+        this.clock.needsUpdate=true;this.clockValue=val;
+      }
+      this.shadow.visible=shot!==3;
+    }
     this.movers.forEach((o, i) => {
       if (this.id === "human_body") {
         o.position.z = ((i * 5.4 + t * 1.7) % 19) - 16;
@@ -520,6 +578,8 @@ class SetPiece implements ScenePrefab {
       ch.root.rotation.y = 1.1;
     }
     if (beat.characterAction === "climb") ch.root.position.y = lp * 1.5;
+    this.shadow.position.set(ch.root.position.x,.02,ch.root.position.z);
+    this.shadow.visible = shot!==3 && this.id !== "human_body" && ch.root.position.y===0;
     applyCameraPreset(c, beat.cameraPreset, ch.root.position, lp);
   }
   dispose() {

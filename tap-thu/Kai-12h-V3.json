@@ -1,0 +1,1882 @@
+{
+  "title": "1日が12時間に！8時間寝たらもうすぐ昼？",
+  "title_vi": "Một ngày 12 tiếng – Ngủ 8 tiếng, dậy đã gần trưa?",
+  "aspect": "16:9",
+  "thumbnailText": "1日が12時間",
+  "beats": [
+    {
+      "id": "kai12v3_01",
+      "scene": "japanese_street",
+      "cameraPreset": "front_medium",
+      "characterAction": "check_watch",
+      "env": {
+        "timeOfDay": "sunset",
+        "showHole": false
+      },
+      "hideHud": true,
+      "vi_note": "Mặt trời vừa lặn. Kai sẽ ngủ 8 tiếng.",
+      "ja_narration": "日が沈んだ。今から八時間、寝てみます。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.0
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.017543859649122806
+      },
+      "emotion": "curious",
+      "caption": "1日が|12時間なら？",
+      "chapter": "8時間寝たら、もう昼？",
+      "previewSeconds": 3,
+      "soundEffects": [
+        {
+          "name": "boom",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ]
+    },
+    {
+      "id": "kai12v3_02",
+      "scene": "earth_globe",
+      "cameraPreset": "globe_wide",
+      "characterAction": "idle",
+      "globe": {
+        "arrows": false,
+        "path": false
+      },
+      "hideHud": true,
+      "vi_note": "Nếu Trái Đất tự quay nhanh gần gấp đôi thì sao?",
+      "ja_narration": "もしも、地球の自転が今の約二倍なら？",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.017543859649122806
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.03508771929824561
+      },
+      "emotion": "curious",
+      "caption": "昼  約6時間|夜  約6時間",
+      "previewSeconds": 3,
+      "soundEffects": [
+        {
+          "name": "whoosh",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ]
+    },
+    {
+      "scene": "japanese_home",
+      "cameraPreset": "front_medium",
+      "id": "kai12v3_03",
+      "ja_narration": "春分ごろの東京。夜は、わずか六時間。",
+      "vi_note": "Ở Tokyo gần xuân phân, đêm chỉ khoảng 6 giờ.",
+      "characterAction": "sleep",
+      "emotion": "sleepy",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.03508771929824561
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.05263157894736842
+      },
+      "previewSeconds": 4,
+      "soundEffects": [
+        {
+          "name": "tick",
+          "at": 0.0,
+          "volume": 0.12
+        },
+        {
+          "name": "tick",
+          "at": 0.25,
+          "volume": 0.12
+        },
+        {
+          "name": "tick",
+          "at": 0.5,
+          "volume": 0.12
+        },
+        {
+          "name": "tick",
+          "at": 0.75,
+          "volume": 0.12
+        },
+        {
+          "name": "tick",
+          "at": 1.0,
+          "volume": 0.12
+        },
+        {
+          "name": "tick",
+          "at": 1.25,
+          "volume": 0.12
+        },
+        {
+          "name": "tick",
+          "at": 1.5,
+          "volume": 0.12
+        },
+        {
+          "name": "tick",
+          "at": 1.75,
+          "volume": 0.12
+        },
+        {
+          "name": "tick",
+          "at": 2.0,
+          "volume": 0.12
+        },
+        {
+          "name": "tick",
+          "at": 2.25,
+          "volume": 0.12
+        },
+        {
+          "name": "tick",
+          "at": 2.5,
+          "volume": 0.12
+        },
+        {
+          "name": "tick",
+          "at": 2.75,
+          "volume": 0.12
+        },
+        {
+          "name": "tick",
+          "at": 3.0,
+          "volume": 0.12
+        }
+      ]
+    },
+    {
+      "id": "kai12v3_04",
+      "scene": "japanese_street",
+      "cameraPreset": "wide_street",
+      "characterAction": "idle",
+      "env": {
+        "timeOfDay": "day",
+        "showHole": false
+      },
+      "hideHud": true,
+      "vi_note": "Sáng rồi sao? Chuông còn chưa reo!",
+      "ja_narration": "もう朝？　まだ鳴ってないよ！",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.05263157894736842
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.07017543859649122
+      },
+      "emotion": "curious",
+      "previewSeconds": 2,
+      "soundEffects": [
+        {
+          "name": "sparkle",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ]
+    },
+    {
+      "scene": "japanese_home",
+      "cameraPreset": "front_medium",
+      "id": "kai12v3_05",
+      "ja_narration": "八時間寝ただけで、昼間の三分の一が過ぎた！？",
+      "vi_note": "Mới ngủ 8 tiếng mà đã qua một phần ba thời gian ban ngày?",
+      "characterAction": "panic_head",
+      "emotion": "panic",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.07017543859649122
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.08771929824561403
+      },
+      "caption": "日の出から|もう2時間！",
+      "previewSeconds": 4,
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.0,
+          "volume": 0.19
+        },
+        {
+          "name": "pop",
+          "at": 0.14,
+          "volume": 0.19
+        },
+        {
+          "name": "pop",
+          "at": 0.28,
+          "volume": 0.19
+        },
+        {
+          "name": "pop",
+          "at": 0.7000000000000001,
+          "volume": 0.19
+        },
+        {
+          "name": "pop",
+          "at": 0.8400000000000001,
+          "volume": 0.19
+        },
+        {
+          "name": "pop",
+          "at": 0.9800000000000001,
+          "volume": 0.19
+        }
+      ]
+    },
+    {
+      "id": "kai12v3_06",
+      "scene": "earth_globe",
+      "cameraPreset": "globe_wide",
+      "characterAction": "idle",
+      "globe": {
+        "arrows": false,
+        "path": false
+      },
+      "hideHud": true,
+      "vi_note": "Kai đây. Hãy tua lại lúc mặt trời mọc. Một ngày còn 12 giờ, nhưng một giây và một năm vẫn dài như cũ.",
+      "ja_narration": "カイです。まず、時計を日の出まで戻します。一日が十二時間でも、一秒の長さも、一年の長さも同じです。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.08771929824561403
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.10526315789473684
+      },
+      "emotion": "neutral",
+      "caption": "1年の長さは|同じ",
+      "soundEffects": [
+        {
+          "name": "whoosh",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ]
+    },
+    {
+      "scene": "science_lab",
+      "cameraPreset": "front_medium",
+      "id": "kai12v3_07",
+      "ja_narration": "今回は急に回転を速めるのではなく、空気も海も、すでにこの速さになじんだ世界を想像します。",
+      "vi_note": "Giả định khí quyển và biển đã thích nghi, không xét giai đoạn tăng tốc đột ngột.",
+      "characterAction": "point_explain",
+      "emotion": "thoughtful",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.10526315789473684
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.12280701754385964
+      },
+      "caption": "空気も海も|一緒に回る"
+    },
+    {
+      "id": "kai12v3_08",
+      "scene": "japanese_street",
+      "cameraPreset": "wide_street",
+      "characterAction": "walk",
+      "env": {
+        "timeOfDay": "day",
+        "showHole": false
+      },
+      "hideHud": true,
+      "vi_note": "Tokyo gần xuân phân. Để dễ tính, coi ngày và đêm dài bằng nhau.",
+      "ja_narration": "舞台は春分のころの東京。細かい差を省いて、昼と夜をちょうど半分ずつにしてみましょう。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.12280701754385964
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.14035087719298245
+      },
+      "emotion": "excited",
+      "caption": "東京・春分ごろ|日の出",
+      "chapter": "東京の朝から日没まで"
+    },
+    {
+      "id": "kai12v3_09",
+      "scene": "stage_studio",
+      "cameraPreset": "studio_front",
+      "characterAction": "point_explain",
+      "hideHud": true,
+      "vi_note": "Trong mô hình này, ban ngày giảm từ 12 còn 6 giờ, ban đêm cũng 6 giờ.",
+      "ja_narration": "今なら昼が約十二時間。こちらでは、日の出から日没までが約六時間。夜も約六時間です。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.14035087719298245
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.15789473684210525
+      },
+      "emotion": "confident",
+      "visual": {
+        "type": "split_compare",
+        "title": "春分ごろの東京",
+        "leftTitle": "昼",
+        "leftSub": "約6時間",
+        "rightTitle": "夜",
+        "rightSub": "約6時間"
+      }
+    },
+    {
+      "id": "kai12v3_10",
+      "scene": "japanese_street",
+      "cameraPreset": "side_low",
+      "characterAction": "check_watch",
+      "env": {
+        "timeOfDay": "day",
+        "showHole": false
+      },
+      "emotion": "thoughtful",
+      "hideHud": true,
+      "vi_note": "Bấm đồng hồ khi mặt trời mọc. Các mốc sau là thời gian đã trôi qua.",
+      "ja_narration": "日の出をスタートにして、ストップウォッチを押します。ここからは、何時間たったかで追いかけてください。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.15789473684210525
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.17543859649122806
+      },
+      "caption": "計測開始|＋0時間",
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ],
+      "prop": "watch"
+    },
+    {
+      "scene": "konbini",
+      "cameraPreset": "front_medium",
+      "id": "kai12v3_11",
+      "ja_narration": "一時間後。コンビニで朝ごはんです。お湯を入れて三分のカップ麺は、やっぱり三分。",
+      "vi_note": "Một giờ sau, ăn sáng ở cửa hàng tiện lợi. Mì ba phút vẫn phải chờ ba phút.",
+      "characterAction": "hold_object",
+      "emotion": "excited",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.17543859649122806
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.19298245614035087
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ],
+      "prop": "noodles",
+      "caption": "朝ごはん|＋1時間"
+    },
+    {
+      "scene": "konbini",
+      "cameraPreset": "front_close",
+      "id": "kai12v3_12",
+      "ja_narration": "一日が半分なら、一分半でいいかと思ったら……うわっ、まだ固い！",
+      "vi_note": "Kai tưởng chờ một phút rưỡi là được. Mì vẫn cứng!",
+      "characterAction": "hold_object",
+      "emotion": "shocked",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.19298245614035087
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.21052631578947367
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ],
+      "prop": "noodles",
+      "caption": "待ち時間を|半分にしたら？"
+    },
+    {
+      "scene": "shibuya_crossing",
+      "cameraPreset": "front_medium",
+      "id": "kai12v3_13",
+      "ja_narration": "三時間後。渋谷に着いたら、太陽はもう一番高いところ。朝からたった三時間で、お昼です。",
+      "vi_note": "Ba giờ sau đến Shibuya, mặt trời đã lên cao nhất trong ngày.",
+      "characterAction": "walk",
+      "emotion": "curious",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.21052631578947367
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.22807017543859648
+      },
+      "caption": "渋谷・正午|＋3時間",
+      "soundEffects": [
+        {
+          "name": "whoosh",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ]
+    },
+    {
+      "id": "kai12v3_14",
+      "scene": "japanese_street",
+      "cameraPreset": "front_medium",
+      "characterAction": "check_watch",
+      "env": {
+        "timeOfDay": "sunset",
+        "showHole": false
+      },
+      "emotion": "sweating",
+      "hideHud": true,
+      "vi_note": "Thêm ba giờ đã chiều tà. Cảm giác như dậy lúc 6 giờ sáng và trưa đã tối.",
+      "ja_narration": "さらに三時間で、もう夕暮れ。今の感覚なら、朝六時に起きて、お昼の十二時に日が沈むようなものです。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.22807017543859648
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.24561403508771928
+      },
+      "caption": "日没|＋6時間",
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ],
+      "prop": "watch"
+    },
+    {
+      "id": "kai12v3_15",
+      "scene": "japanese_street",
+      "cameraPreset": "front_medium",
+      "characterAction": "check_watch",
+      "env": {
+        "timeOfDay": "night",
+        "showHole": false,
+        "nightBackdrop": false
+      },
+      "emotion": "sleepy",
+      "hideHud": true,
+      "vi_note": "Bắt đầu lúc mặt trời lặn. Đặt báo thức sau 8 giờ rồi đi ngủ.",
+      "ja_narration": "日没と同時にスタート。八時間後に鳴るようにセットして、おやすみなさい。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.24561403508771928
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.2631578947368421
+      },
+      "caption": "目覚まし|8時間後"
+    },
+    {
+      "id": "kai12v3_16",
+      "scene": "japanese_street",
+      "cameraPreset": "wide_street",
+      "characterAction": "idle",
+      "env": {
+        "timeOfDay": "day",
+        "showHole": false
+      },
+      "hideHud": true,
+      "vi_note": "Hết sáu giờ, bình minh tiếp theo đến khi Kai vẫn ngủ.",
+      "ja_narration": "まず、六時間がたちました。もう次の日の出です。ところが、ぼくはまだ夢の中。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.2631578947368421
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.2807017543859649
+      },
+      "emotion": "sleepy"
+    },
+    {
+      "scene": "japanese_home",
+      "cameraPreset": "front_medium",
+      "id": "kai12v3_17",
+      "ja_narration": "あと二時間たって、やっとアラームが鳴りました。えっ、もうお昼まであと一時間しかないの？",
+      "vi_note": "Hai tiếng sau chuông mới reo. Chỉ một tiếng nữa đã tới trưa!",
+      "characterAction": "panic_head",
+      "emotion": "panic",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.2807017543859649
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.2982456140350877
+      },
+      "caption": "正午まで|あと1時間",
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.0,
+          "volume": 0.19
+        },
+        {
+          "name": "pop",
+          "at": 0.14,
+          "volume": 0.19
+        },
+        {
+          "name": "pop",
+          "at": 0.28,
+          "volume": 0.19
+        },
+        {
+          "name": "pop",
+          "at": 0.7000000000000001,
+          "volume": 0.19
+        },
+        {
+          "name": "pop",
+          "at": 0.8400000000000001,
+          "volume": 0.19
+        },
+        {
+          "name": "pop",
+          "at": 0.9800000000000001,
+          "volume": 0.19
+        }
+      ]
+    },
+    {
+      "id": "kai12v3_18",
+      "scene": "stage_studio",
+      "cameraPreset": "studio_front",
+      "characterAction": "point_explain",
+      "hideHud": true,
+      "vi_note": "Đáp án là hai giờ sau bình minh, tức đã ngủ hết một phần ba ban ngày.",
+      "ja_narration": "答えは、日の出から二時間後。明るい時間の三分の一を、寝て過ごしたことになります。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.2982456140350877
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.3157894736842105
+      },
+      "emotion": "excited",
+      "visual": {
+        "type": "fact_card",
+        "title": "日の出から",
+        "highlightText": "2時間後",
+        "subText": "日没から8時間で起床"
+      },
+      "soundEffects": [
+        {
+          "name": "sparkle",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ]
+    },
+    {
+      "id": "kai12v3_19",
+      "scene": "japanese_street",
+      "cameraPreset": "front_close",
+      "characterAction": "thinking",
+      "env": {
+        "timeOfDay": "day",
+        "showHole": false
+      },
+      "emotion": "thoughtful",
+      "hideHud": true,
+      "vi_note": "Mùa hè Tokyo có ngày dài hơn mùa đông vì trục Trái Đất vẫn nghiêng.",
+      "ja_narration": "ただし、東京の夏は昼が長く、冬は短いですよね。自転が速くなっても、地軸の傾きはそのままです。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.3157894736842105
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.3333333333333333
+      },
+      "caption": "夏と冬で|どう変わる？"
+    },
+    {
+      "id": "kai12v3_20",
+      "scene": "arctic_pole",
+      "cameraPreset": "pole_axis",
+      "characterAction": "shiver",
+      "env": {
+        "showAxis": false
+      },
+      "hideHud": true,
+      "vi_note": "Mùa hè ở Bắc Cực có lúc mặt trời không lặn. Sáu giờ không áp dụng cho mọi nơi.",
+      "ja_narration": "北極の夏のように、太陽が沈まない場所もあります。どこでも六時間で夜になるわけではありません。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.3333333333333333
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.3508771929824561
+      },
+      "emotion": "neutral",
+      "caption": "北極の夏|白夜"
+    },
+    {
+      "scene": "japanese_home",
+      "cameraPreset": "front_close",
+      "id": "kai12v3_21",
+      "ja_narration": "じゃあ、寝る時間も半分にして、四時間ずつ眠ればいい？　ここで、もう一つの時計が登場します。",
+      "vi_note": "Vậy chia giấc ngủ thành các đoạn bốn giờ? Còn một chiếc đồng hồ khác.",
+      "characterAction": "thinking",
+      "emotion": "thoughtful",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.3508771929824561
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.3684210526315789
+      },
+      "caption": "睡眠も半分？|4時間ずつ？",
+      "chapter": "体内時計はどうなる？"
+    },
+    {
+      "id": "kai12v3_22",
+      "scene": "stage_studio",
+      "cameraPreset": "studio_front",
+      "characterAction": "point_explain",
+      "hideHud": true,
+      "vi_note": "Cơ thể có nhịp sinh học khoảng 24 giờ.",
+      "ja_narration": "体の中には、およそ二十四時間のリズムを刻む仕組みがあります。体内時計と呼ばれるものです。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.3684210526315789
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.38596491228070173
+      },
+      "emotion": "curious",
+      "visual": {
+        "type": "split_compare",
+        "title": "二つの時計",
+        "leftTitle": "体内時計",
+        "leftSub": "約24時間",
+        "rightTitle": "昼と夜の周期",
+        "rightSub": "約12時間"
+      }
+    },
+    {
+      "id": "kai12v3_23",
+      "scene": "japanese_street",
+      "cameraPreset": "front_medium",
+      "characterAction": "idle_wave",
+      "env": {
+        "timeOfDay": "day",
+        "showHole": false
+      },
+      "hideHud": true,
+      "vi_note": "Ánh sáng giúp đồng bộ đồng hồ sinh học. Trời tối chưa chắc đã buồn ngủ ngay.",
+      "ja_narration": "目に入る光は、体内時計の時刻を合わせる手がかりの一つ。でも、空が暗くなればすぐ眠くなる、とは限りません。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.38596491228070173
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.40350877192982454
+      },
+      "emotion": "neutral",
+      "caption": "時刻の手がかり|朝の光"
+    },
+    {
+      "id": "kai12v3_24",
+      "scene": "japanese_street",
+      "cameraPreset": "front_medium",
+      "characterAction": "check_watch",
+      "env": {
+        "timeOfDay": "night",
+        "showHole": false,
+        "nightBackdrop": false
+      },
+      "emotion": "sleepy",
+      "hideHud": true,
+      "vi_note": "Kai chọn hai ngày địa phương cho một chu kỳ sinh hoạt 24 giờ.",
+      "ja_narration": "そこで、ぼくなら現地の二日分を、生活のひとまとまりにします。十二時間を二回で、二十四時間です。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.40350877192982454
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.42105263157894735
+      },
+      "caption": "現地の2日間|12時間 × 2",
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ],
+      "prop": "watch"
+    },
+    {
+      "scene": "japanese_home",
+      "cameraPreset": "front_medium",
+      "id": "kai12v3_25",
+      "ja_narration": "朝が二回来ても、朝ごはんは一回。じゃあ、スマホのカレンダーには、一年で何日並ぶんでしょう？",
+      "vi_note": "Hai buổi sáng nhưng chỉ ăn sáng một lần. Lịch trong điện thoại có bao nhiêu ngày?",
+      "characterAction": "hold_object",
+      "emotion": "curious",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.42105263157894735
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.43859649122807015
+      },
+      "caption": "1年は|何日になる？",
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.18,
+          "volume": 0.24
+        }
+      ],
+      "prop": "phone",
+      "chapter": "1年が約730日に"
+    },
+    {
+      "id": "kai12v3_26",
+      "scene": "earth_globe",
+      "cameraPreset": "globe_wide",
+      "characterAction": "idle",
+      "globe": {
+        "arrows": false,
+        "path": false
+      },
+      "hideHud": true,
+      "vi_note": "Một vòng quanh Mặt Trời kéo dài gần 365 ngày 6 giờ hiện nay.",
+      "ja_narration": "地球が太陽を一周するのにかかる時間は、今の一日で数えると、およそ三百六十五日と六時間です。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.43859649122807015
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.45614035087719296
+      },
+      "emotion": "neutral",
+      "caption": "太陽をひと回り|約365日と6時間"
+    },
+    {
+      "id": "kai12v3_27",
+      "scene": "stage_studio",
+      "cameraPreset": "studio_front",
+      "characterAction": "point_explain",
+      "hideHud": true,
+      "vi_note": "Chia cùng thời gian đó thành các ngày 12 giờ được khoảng 730 ngày.",
+      "ja_narration": "その時間を、十二時間ずつに区切ってみると、およそ七百三十日。カレンダーの枚数は、ほぼ二倍です。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.45614035087719296
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.47368421052631576
+      },
+      "emotion": "excited",
+      "visual": {
+        "type": "fact_card",
+        "title": "1年の日数",
+        "highlightText": "約730日",
+        "subText": "約365.25 × 24 ÷ 12"
+      },
+      "soundEffects": [
+        {
+          "name": "sparkle",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ]
+    },
+    {
+      "scene": "shibuya_crossing",
+      "cameraPreset": "front_medium",
+      "id": "kai12v3_28",
+      "ja_narration": "やった！　じゃあ、誕生日ケーキも二倍……って、ちょっと待って。",
+      "vi_note": "Vậy Kai có gấp đôi bánh sinh nhật sao? Khoan đã.",
+      "characterAction": "laugh",
+      "emotion": "laughing",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.47368421052631576
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.49122807017543857
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ],
+      "caption": "誕生日も|年に2回？"
+    },
+    {
+      "scene": "science_lab",
+      "cameraPreset": "front_medium",
+      "id": "kai12v3_29",
+      "ja_narration": "太陽のまわりを一周したら一歳、という数え方なら、次の誕生日までに待つ時間は、今と変わりません。",
+      "vi_note": "Nếu tính tuổi theo vòng quanh Mặt Trời, thời gian chờ sinh nhật không đổi.",
+      "characterAction": "thinking",
+      "emotion": "thoughtful",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.49122807017543857
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.5087719298245614
+      },
+      "caption": "太陽を1周|＋1歳"
+    },
+    {
+      "scene": "konbini",
+      "cameraPreset": "front_medium",
+      "id": "kai12v3_30",
+      "ja_narration": "増えたのは日付だけかあ。じゃあ、三百六十五日目には、半分のお祝いをすることにします。",
+      "vi_note": "Chỉ có số ngày tăng. Kai quyết định làm tiệc nửa năm vào ngày thứ 365.",
+      "characterAction": "eat_drink",
+      "emotion": "confident",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.5087719298245614
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.5263157894736842
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.18,
+          "volume": 0.24
+        }
+      ],
+      "prop": "cup",
+      "caption": "半年のお祝い|365日目"
+    },
+    {
+      "id": "kai12v3_31",
+      "scene": "earth_globe",
+      "cameraPreset": "globe_focus",
+      "characterAction": "idle",
+      "globe": {
+        "focus": [
+          35.7,
+          139.7
+        ],
+        "arrows": true,
+        "marker": {
+          "at": [
+            35.7,
+            139.7
+          ]
+        },
+        "path": false
+      },
+      "hideHud": true,
+      "vi_note": "Vì Trái Đất tự quay nên Kai ở Tokyo di chuyển khoảng 2.700 km/h quanh trục.",
+      "ja_narration": "ところで、さっき渋谷を歩いていたぼく。実は、地球の自転だけで、時速およそ二千七百キロで移動していました。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.5263157894736842
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.543859649122807
+      },
+      "emotion": "curious",
+      "caption": "東京の速さ|約2,700 km/h",
+      "chapter": "赤道の速さと新幹線",
+      "soundEffects": [
+        {
+          "name": "whoosh",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ]
+    },
+    {
+      "id": "kai12v3_32",
+      "scene": "earth_globe",
+      "cameraPreset": "globe_wide",
+      "characterAction": "idle",
+      "globe": {
+        "arrows": true,
+        "path": false
+      },
+      "hideHud": true,
+      "vi_note": "Ở xích đạo, đi vòng khoảng 40.000 km trong gần 12 giờ.",
+      "ja_narration": "もっと速いのは赤道です。一周およそ四万キロの道のりを、たった十二時間ほどで回ります。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.543859649122807
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.5614035087719298
+      },
+      "emotion": "excited",
+      "caption": "赤道を1周|約40,000 km"
+    },
+    {
+      "id": "kai12v3_33",
+      "scene": "stage_studio",
+      "cameraPreset": "studio_front",
+      "characterAction": "point_explain",
+      "hideHud": true,
+      "vi_note": "Vận tốc xích đạo tăng từ khoảng 1.670 lên 3.340 km/h.",
+      "ja_narration": "今は時速およそ千六百七十キロ。二倍になると、時速およそ三千三百四十キロです。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.5614035087719298
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.5789473684210527
+      },
+      "emotion": "shocked",
+      "visual": {
+        "type": "bar_compare",
+        "title": "赤道の速さ",
+        "items": [
+          {
+            "label": "現在",
+            "value": 1670,
+            "unit": "km/h",
+            "color": "#44c7ce"
+          },
+          {
+            "label": "自転2倍",
+            "value": 3340,
+            "unit": "km/h",
+            "color": "#ffad43"
+          }
+        ]
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ]
+    },
+    {
+      "scene": "shinkansen",
+      "cameraPreset": "front_medium",
+      "id": "kai12v3_34",
+      "ja_narration": "そんなに速いのに、どうしてぼくは後ろに吹き飛ばされないの？　走っている新幹線で考えてみましょう。",
+      "vi_note": "Tại sao Kai không bị hất ra sau? Thử hình dung một tàu cao tốc đang chạy.",
+      "characterAction": "hold_object",
+      "emotion": "curious",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.5789473684210527
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.5964912280701754
+      },
+      "soundEffects": [
+        {
+          "name": "whoosh",
+          "at": 0.18,
+          "volume": 0.24
+        }
+      ],
+      "prop": "ball",
+      "caption": "なぜ後ろに|飛ばされない？"
+    },
+    {
+      "scene": "shinkansen",
+      "cameraPreset": "front_close",
+      "id": "kai12v3_35",
+      "ja_narration": "揺れずに、まっすぐ一定の速さで走る車内。手の中のボールも、すでに列車と同じ速さで進んでいます。",
+      "vi_note": "Trong toa tàu chuyển động thẳng đều, quả bóng đã đi cùng vận tốc với tàu.",
+      "characterAction": "hold_object",
+      "emotion": "confident",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.5964912280701754
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.6140350877192983
+      },
+      "prop": "ball",
+      "caption": "ボールも|同じ速さ"
+    },
+    {
+      "scene": "shinkansen",
+      "cameraPreset": "front_medium",
+      "id": "kai12v3_36",
+      "ja_narration": "だから真上に軽く投げても、ボールは後ろの座席まで飛んでいかず、ほぼ手元に戻ってきます。",
+      "vi_note": "Tung nhẹ bóng lên thì bóng rơi lại gần bàn tay thay vì bay về ghế sau.",
+      "characterAction": "hold_object",
+      "emotion": "excited",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.6140350877192983
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.631578947368421
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ],
+      "prop": "ball",
+      "caption": "真上に投げると|どこに落ちる？"
+    },
+    {
+      "scene": "shibuya_crossing",
+      "cameraPreset": "front_medium",
+      "id": "kai12v3_37",
+      "ja_narration": "地球でも、地面とぼくと周りの空気が一緒に回っています。地面の速さが、そのまま向かい風になるわけではありません。",
+      "vi_note": "Mặt đất, người và không khí cùng quay. Tốc độ quay không phải tốc độ gió ngược.",
+      "characterAction": "walk",
+      "emotion": "neutral",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.631578947368421
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.6491228070175439
+      },
+      "caption": "地面と空気も|一緒に回る"
+    },
+    {
+      "id": "kai12v3_38",
+      "scene": "science_lab",
+      "cameraPreset": "front_medium",
+      "characterAction": "thinking",
+      "emotion": "excited",
+      "hideHud": true,
+      "vi_note": "Bây giờ thử cân Kai ở xích đạo và Bắc Cực xem sao.",
+      "ja_narration": "じゃあ、体重計に乗ったら？　赤道と北極で、同じぼくを量ってみます。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.6491228070175439
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.6666666666666666
+      },
+      "chapter": "赤道で体重計に乗ると？",
+      "caption": "赤道と北極|どっちが軽い？",
+      "soundEffects": [
+        {
+          "name": "whoosh",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ]
+    },
+    {
+      "id": "kai12v3_39",
+      "scene": "earth_cutaway",
+      "cameraPreset": "cut_side",
+      "characterAction": "idle",
+      "cutaway": {
+        "overlay": "rotation",
+        "labelAt": "center",
+        "hideMarker": true
+      },
+      "hideHud": true,
+      "vi_note": "Trái Đất chuyển động quay. Trong hệ quy chiếu quay, lực ly tâm hướng ra xa trục.",
+      "ja_narration": "列車のたとえと違うのは、地球は回っていること。赤道では、回転の軸から外向きに、遠心力が働きます。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.6666666666666666
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.6842105263157895
+      },
+      "emotion": "curious",
+      "caption": "赤道で外向きに|遠心力"
+    },
+    {
+      "scene": "science_lab",
+      "cameraPreset": "front_medium",
+      "id": "kai12v3_40",
+      "ja_narration": "同じ場所で、回転の速さを二倍にします。遠心力も二倍でしょうか。それとも、四倍でしょうか？",
+      "vi_note": "Cùng vị trí, quay nhanh gấp đôi thì lực ly tâm gấp hai hay bốn?",
+      "characterAction": "thinking",
+      "emotion": "curious",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.6842105263157895
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.7017543859649122
+      },
+      "caption": "自転が2倍|遠心力は？"
+    },
+    {
+      "id": "kai12v3_41",
+      "scene": "earth_cutaway",
+      "cameraPreset": "cut_side",
+      "characterAction": "idle",
+      "cutaway": {
+        "overlay": "rotation",
+        "labelAt": "center",
+        "hideMarker": true
+      },
+      "hideHud": true,
+      "vi_note": "Đáp án gấp bốn vì tỷ lệ với bình phương vận tốc góc khi khoảng cách tới trục không đổi.",
+      "ja_narration": "正解は四倍。軸からの距離が同じなら、遠心力は回転の速さの二乗に比例するからです。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.7017543859649122
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.7192982456140351
+      },
+      "emotion": "excited",
+      "caption": "2 × 2|4倍！",
+      "soundEffects": [
+        {
+          "name": "sparkle",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ]
+    },
+    {
+      "id": "kai12v3_42",
+      "scene": "stage_studio",
+      "cameraPreset": "studio_front",
+      "characterAction": "point_explain",
+      "hideHud": true,
+      "vi_note": "Giữ nguyên hình dạng Trái Đất và chỉ tính chênh lệch ly tâm. Cân 60 kg ở xích đạo nay chỉ khoảng 59,4 kg.",
+      "ja_narration": "地球の形は変えず、遠心力の差だけを計算します。赤道で今、体重計が六十キロを示すなら、約59.4キロです。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.7192982456140351
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.7368421052631579
+      },
+      "emotion": "confident",
+      "visual": {
+        "type": "bar_compare",
+        "title": "赤道の体重計",
+        "items": [
+          {
+            "label": "現在",
+            "value": 60,
+            "unit": "kg",
+            "color": "#44c7ce"
+          },
+          {
+            "label": "自転2倍",
+            "value": 59.4,
+            "unit": "kg",
+            "color": "#ffad43"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "science_lab",
+      "cameraPreset": "front_medium",
+      "id": "kai12v3_43",
+      "ja_narration": "一歩も走ってないのに、六百グラムも減った！　でも、変わったのは体重計の数字。ぼくの質量は同じです。",
+      "vi_note": "Giảm khoảng 600 g trên cân, còn khối lượng Kai không đổi.",
+      "characterAction": "laugh",
+      "emotion": "laughing",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.7368421052631579
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.7543859649122807
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ],
+      "caption": "質量は同じ|体重計の表示は？"
+    },
+    {
+      "id": "kai12v3_44",
+      "scene": "arctic_pole",
+      "cameraPreset": "pole_axis",
+      "characterAction": "shiver",
+      "env": {
+        "showAxis": true
+      },
+      "hideHud": true,
+      "vi_note": "Ở cực, khoảng cách đến trục bằng không nên không có thay đổi ly tâm này.",
+      "ja_narration": "一方、北極は自転の軸の上。軸からの距離がゼロなので、自転が速くなっても、この効果はありません。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.7543859649122807
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.7719298245614035
+      },
+      "emotion": "sweating",
+      "caption": "自転軸まで|0 m"
+    },
+    {
+      "id": "kai12v3_45",
+      "scene": "earth_globe",
+      "cameraPreset": "globe_wide",
+      "characterAction": "idle",
+      "globe": {
+        "arrows": false,
+        "path": false
+      },
+      "hideHud": true,
+      "vi_note": "Thực tế hình dạng và phân bố nước biển có thể thay đổi. Con số trên chỉ tách riêng tác động của chuyển động quay.",
+      "ja_narration": "実際には、地球の形や海の分布も変わりえます。さっきの数字は、回転だけの効果を取り出した目安です。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.7719298245614035
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.7894736842105263
+      },
+      "emotion": "neutral",
+      "caption": "形と海の分布|どう変わる？"
+    },
+    {
+      "scene": "science_lab",
+      "cameraPreset": "front_medium",
+      "id": "kai12v3_46",
+      "ja_narration": "さて、ここまでの十二時間は想像の話。でも、今より一日が短かった地球は、本当にありました。",
+      "vi_note": "Ngày 12 giờ là giả định, nhưng Trái Đất từng có ngày ngắn hơn hiện nay.",
+      "characterAction": "check_watch",
+      "emotion": "thoughtful",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.7894736842105263
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.8070175438596491
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ],
+      "prop": "watch",
+      "chapter": "約14億年前の一日",
+      "caption": "昔の地球は|1日が短い？"
+    },
+    {
+      "id": "kai12v3_47",
+      "scene": "science_lab",
+      "cameraPreset": "front_medium",
+      "characterAction": "point_explain",
+      "hideHud": true,
+      "vi_note": "Đá trầm tích cổ có thể lưu dấu những chu kỳ khí hậu.",
+      "ja_narration": "手がかりは、古い岩の層です。気候の変化が、しま模様のような繰り返しを残すことがあります。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.8070175438596491
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.8245614035087719
+      },
+      "emotion": "curious",
+      "caption": "地層の記録|周期を探す",
+      "note": "地層の周期を示す模式図"
+    },
+    {
+      "id": "kai12v3_48",
+      "scene": "stage_studio",
+      "cameraPreset": "studio_front",
+      "characterAction": "point_explain",
+      "hideHud": true,
+      "vi_note": "Nhóm nghiên cứu kết hợp chu kỳ địa tầng ở Trung Quốc khoảng 1,4 tỷ năm trước với mô hình Trái Đất và Mặt Trăng.",
+      "ja_narration": "研究者たちは、中国にあるおよそ十四億年前の地層の周期を、地球と月の動きを表すモデルと組み合わせました。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.8245614035087719
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.8421052631578947
+      },
+      "emotion": "neutral",
+      "visual": {
+        "type": "fact_card",
+        "title": "中国の地層",
+        "highlightText": "約14億年前",
+        "subText": "地層の周期 × 地球と月のモデル"
+      }
+    },
+    {
+      "id": "kai12v3_49",
+      "scene": "stage_studio",
+      "cameraPreset": "studio_front",
+      "characterAction": "point_explain",
+      "hideHud": true,
+      "vi_note": "Kết quả ước tính một ngày khi ấy dài khoảng 18 giờ, ngắn hơn hiện nay khoảng 6 giờ.",
+      "ja_narration": "そこから推定された当時の一日は、およそ十八時間。今より六時間ほど短い一日です。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.8421052631578947
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.8596491228070176
+      },
+      "emotion": "excited",
+      "visual": {
+        "type": "bar_compare",
+        "title": "1日の長さ",
+        "items": [
+          {
+            "label": "現在",
+            "value": 24,
+            "unit": "時間",
+            "color": "#44c7ce"
+          },
+          {
+            "label": "約14億年前",
+            "value": 18,
+            "unit": "時間",
+            "color": "#ffad43"
+          }
+        ]
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ]
+    },
+    {
+      "id": "kai12v3_50",
+      "scene": "earth_moon_space",
+      "cameraPreset": "em_moon",
+      "characterAction": "idle",
+      "route": {
+        "showNames": true
+      },
+      "hideHud": true,
+      "vi_note": "Vì sao ngày dài dần? Mặt Trăng có vai trò trong câu chuyện này.",
+      "ja_narration": "では、なぜ一日は長くなったのか。ここで、夜空に浮かぶ月が関係してきます。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.8596491228070176
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.8771929824561403
+      },
+      "emotion": "curious",
+      "caption": "地球の自転と|月の引力",
+      "soundEffects": [
+        {
+          "name": "whoosh",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ]
+    },
+    {
+      "id": "kai12v3_51",
+      "scene": "earth_moon_space",
+      "cameraPreset": "em_earth",
+      "characterAction": "idle",
+      "route": {
+        "tide": true
+      },
+      "hideHud": true,
+      "vi_note": "Lực hút của Mặt Trăng góp phần tạo thủy triều. Ma sát làm một phần năng lượng chuyển thành nhiệt.",
+      "ja_narration": "月の引力によって、海には潮の満ち引きが起こります。海水が動くとき、摩擦などでエネルギーの一部が熱に変わります。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.8771929824561403
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.8947368421052632
+      },
+      "emotion": "thoughtful",
+      "caption": "海面が上下|潮の満ち引き"
+    },
+    {
+      "id": "kai12v3_52",
+      "scene": "earth_moon_space",
+      "cameraPreset": "em_wide",
+      "characterAction": "idle",
+      "route": {
+        "tide": true,
+        "showNames": true
+      },
+      "hideHud": true,
+      "vi_note": "Mômen động lượng chuyển dần từ sự tự quay sang quỹ đạo Mặt Trăng. Về dài hạn Trái Đất quay chậm lại.",
+      "ja_narration": "地球の自転から月の公転へ、回転の勢いが少しずつ移っていきます。地球の自転は長い目で見ると、ゆっくりになります。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.8947368421052632
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.9122807017543859
+      },
+      "emotion": "neutral",
+      "caption": "地球の自転から|月の公転へ"
+    },
+    {
+      "id": "kai12v3_53",
+      "scene": "japanese_street",
+      "cameraPreset": "front_medium",
+      "characterAction": "check_watch",
+      "env": {
+        "timeOfDay": "sunset",
+        "showHole": false
+      },
+      "emotion": "curious",
+      "hideHud": true,
+      "vi_note": "Quay lại lúc hoàng hôn. Ngủ tám giờ thì dậy sau bình minh hai giờ, còn một giờ tới trưa.",
+      "ja_narration": "それでは最初の夕暮れに戻りましょう。八時間後に起きると、もう日の出から二時間。お昼まであと一時間でしたね。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.9122807017543859
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.9298245614035088
+      },
+      "caption": "日没から8時間|正午まで1時間",
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ],
+      "prop": "watch",
+      "chapter": "カイが目を覚ましたのは"
+    },
+    {
+      "id": "kai12v3_54",
+      "scene": "stage_studio",
+      "cameraPreset": "studio_front",
+      "characterAction": "point_explain",
+      "emotion": "excited",
+      "brandOverlay": {
+        "type": "outro_recap",
+        "channelName": "もしも検証ラボ",
+        "headline": "1日約12時間・1年約730日",
+        "subline": "時間の長さは同じ。変わるのは日付の数！"
+      },
+      "hideHud": true,
+      "vi_note": "Ngày dài 12 giờ thì một năm khoảng 730 ngày. Sinh nhật không đến sớm hơn.",
+      "ja_narration": "一日が十二時間なら、一年はおよそ七百三十日。日付はどんどん進んでも、誕生日までの時間は変わりません。",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.9298245614035088
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.9473684210526315
+      }
+    },
+    {
+      "scene": "konbini",
+      "cameraPreset": "front_close",
+      "id": "kai12v3_55",
+      "ja_narration": "そして、カップ麺はきっちり三分。うん、今度はちゃんとおいしい！",
+      "vi_note": "Còn mì thì vẫn đợi đúng ba phút. Lần này ngon rồi!",
+      "characterAction": "hold_object",
+      "emotion": "laughing",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.9473684210526315
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.9649122807017544
+      },
+      "soundEffects": [
+        {
+          "name": "sparkle",
+          "at": 0.05,
+          "volume": 0.15
+        }
+      ],
+      "prop": "noodles",
+      "caption": "今度はきっちり|3分待つ！"
+    },
+    {
+      "scene": "japanese_home",
+      "cameraPreset": "front_close",
+      "id": "kai12v3_56",
+      "ja_narration": "今の二十四時間に、朝が二回来るとしたら、あなたは両方の朝に起きますか？　それとも、一回は寝て過ごしますか？",
+      "vi_note": "Nếu có hai bình minh trong 24 giờ, bạn sẽ dậy cả hai lần hay ngủ qua một lần?",
+      "characterAction": "idle_wave",
+      "emotion": "curious",
+      "hideHud": true,
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.9649122807017544
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.9824561403508771
+      },
+      "caption": "2回の朝|どっちで起きる？"
+    },
+    {
+      "id": "kai12v3_57",
+      "scene": "stage_studio",
+      "cameraPreset": "studio_front",
+      "characterAction": "idle_wave",
+      "emotion": "excited",
+      "brandOverlay": {
+        "type": "outro_cta",
+        "channelName": "もしも検証ラボ",
+        "subline": "高評価・チャンネル登録・通知オンが励みになります！"
+      },
+      "hideHud": true,
+      "vi_note": "Hãy bình luận và đăng ký kênh để cùng Kai làm thêm thí nghiệm!",
+      "ja_narration": "ぜひコメントで教えてください。カイと一緒にまた実験したい方は、チャンネル登録もよろしくお願いします！",
+      "hudStart": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 0.9824561403508771
+      },
+      "hudEnd": {
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0,
+        "progress": 1.0
+      }
+    }
+  ],
+  "youtube": {
+    "titles": [
+      "1日が12時間に！8時間寝たらもうすぐ昼？",
+      "地球の自転が2倍なら、1年は約730日？",
+      "1日12時間の東京で暮らしたら、朝が2回来た"
+    ],
+    "description": "夕日を見ながら眠って、8時間後に目を覚ましたら、もうお昼まであと1時間！？\n地球の自転が今の約2倍になった世界で、カイが東京の一日を体験します。\n\n1年が約730日になったら、誕生日も2倍？　赤道では体重計の数字がどう変わる？　最後は、地層に残された昔の地球の手がかりをたどります。\n\n朝が2回来たら、あなたは両方とも起きますか？　コメントで教えてください！\n\n▼ 今回の条件\n地球の公転周期は変えず、自転が速い状態にすでになじんだ世界を想定した思考実験です。春分ごろの東京を例に、昼と夜を各6時間と近似しています。体重計の値は地球の形を固定し、遠心力の差だけから求めた概算です。映像は説明用のイメージです。\n\n▼ 参考資料\nNASA｜地球の自転と公転\nhttps://science.nasa.gov/earth/facts/\nNIH｜体内時計と光\nhttps://www.nhlbi.nih.gov/health/sleep/sleep-wake-cycle\nウィスコンシン大学マディソン校｜約14億年前の一日の長さ\nhttps://news.wisc.edu/thank-the-moon-for-earths-lengthening-day/\n\n#もしも検証ラボ #地球の自転 #もしも #科学雑学 #3Dアニメ",
+    "tags": [
+      "もしも検証ラボ",
+      "地球の自転",
+      "1日12時間",
+      "自転速度",
+      "地球",
+      "遠心力",
+      "体内時計",
+      "科学雑学",
+      "思考実験",
+      "カイ",
+      "3Dアニメ",
+      "春分",
+      "月",
+      "地学"
+    ]
+  }
+}

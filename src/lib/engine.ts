@@ -1,4 +1,5 @@
 import {NightStreet,useNight} from "./NightStreet";
+import {experimentShot,positionShot} from "./DayExperiment";
 import {sets,pose,direct,Gear} from "./stage2";
 import * as THREE from "three";
 import type { AspectRatio, CharacterId, CharacterLike, Episode, SceneId, ScenePrefab, Timeline } from "./types";
@@ -68,8 +69,9 @@ export class StudioEngine {
   characters: Record<CharacterId, CharacterLike> = { nv1: new CharacterPrefab(), nv2: new CharacterPrefab2() };
   characterId: CharacterId = "nv2";
   get character(): CharacterLike { return this.characters[this.characterId]; }
-  private night=new NightStreet();
+  private night = new NightStreet();
   private gear=new Gear();
+  private fill = new THREE.DirectionalLight(0xffe8cd, 1);
   prefabs: Record<SceneId, ScenePrefab>;
   compositor: Compositor;
   /** xong khi ảnh bản đồ Trái Đất đã tải (hoặc hết thời gian chờ) */
@@ -90,6 +92,8 @@ export class StudioEngine {
 
   constructor(public out: HTMLCanvasElement, width = 1920, aspect: AspectRatio = "16:9") {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+    this.fill.position.set(-3, 3, 4);
+    this.scene.add(this.fill);
     this.renderer.setPixelRatio(1);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -97,7 +101,8 @@ export class StudioEngine {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.localClippingEnabled = true;
-    this.scene.add(this.night.lights);this.night.lights.visible=false;
+    this.scene.add(this.night.lights);
+    this.night.lights.visible = false;
     this.ready = Promise.all([earthAssets().ready,this.night.ready]).then(()=>undefined);
     // ảnh vệ tinh tải xong → vẽ lại khung hình gần nhất
     this.ready.then(() => { if (this.last) this.renderAt(...this.last); });
@@ -148,7 +153,8 @@ export class StudioEngine {
     const [w, h] = aspect === "9:16" ? [short, long] : [long, short];
     this.aspect = aspect; this.compositor.portrait = aspect === "9:16";
     this.out.width = w; this.out.height = h;
-    this.renderer.setSize(w, h, false);
+    const factor = long === 1920 ? 1.25 : 1;
+    this.renderer.setSize(Math.round(w*factor), Math.round(h*factor), false);
     this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
   }
 
@@ -195,8 +201,22 @@ export class StudioEngine {
     }
     this.camera.zoom=1;
     active.update(ctx, ch, this.camera);
-    const night = !!this.night.texture && this.characterId==="nv2" && useNight(beat);
-    if(night)this.night.prepare(this.scene,this.camera,active.root,ch.root,rig,ctx,this.portrait);
+    const light = beat.env?.timeOfDay;
+    this.fill.visible = beat.scene==="japanese_street" && (light==="sunset" || light==="night");
+    this.fill.intensity = light==="night" ? 1.15 : .88;
+    this.fill.color.setHex(light==="night" ? 0xb7d5ff : 0xffdfba);
+    if(beat.id==="kai12v3_20"){
+      this.scene.background=this.sky("day");
+      this.scene.fog=null;
+    }
+    const night = !!this.night.texture && this.characterId === "nv2" && useNight(beat)
+      && (!experimentShot(beat.id) || beat.env?.nightBackdrop === true);
+    if (night) {
+      this.fill.visible = false;
+      this.night.prepare(this.scene,this.camera,active.root,ch.root,rig,ctx,this.portrait);
+    } else {
+      positionShot(ctx,ch.root,this.camera,this.portrait,this.gear.group);
+    }
     direct(this.camera,ch.root,ctx);
     const fx = this.scene.getObjectByName("weather_env_fx");
     if (fx) fx.position.set(ch.root.position.x, 0, ch.root.position.z);
@@ -224,7 +244,14 @@ export class StudioEngine {
       const v = l.pos.clone().project(this.camera);
       return v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 ? [{ x: (v.x + 1) / 2, y: (1 - v.y) / 2, text: l.text }] : [];
     });
-    try {this.renderer.render(this.scene, this.camera);} finally {if(night)this.night.reset(rig)}
+    const exposure=this.renderer.toneMappingExposure;
+    if(experimentShot(beat.id)===3)this.renderer.toneMappingExposure=.28+.36*ctx.lp;
+    try {
+      this.renderer.render(this.scene, this.camera);
+    } finally {
+      this.renderer.toneMappingExposure = exposure;
+      if (night) this.night.reset(rig);
+    }
     if (this.camera.fov !== baseFov) { this.camera.fov = baseFov; this.camera.updateProjectionMatrix(); }
     const showLayer = beat.scene === "underground_tunnel" || (beat.scene === "earth_cutaway" && ctx.hud.depthKm > 0.5);
     this.compositor.draw(this.renderer.domElement, ctx, {
@@ -241,7 +268,8 @@ export class StudioEngine {
   }
 
   dispose(): void {
-    this.night.dispose();this.gear.dispose();
+    this.night.dispose();
+    this.gear.dispose();
     Object.values(this.prefabs).forEach(p => p.dispose());
     Object.values(this.characters).forEach(c => c.dispose());
     this.env.dispose(); this.skies.forEach(t => t.dispose());
