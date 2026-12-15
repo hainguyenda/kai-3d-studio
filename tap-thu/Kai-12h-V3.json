@@ -534,13 +534,11 @@
     },
     {
       "id": "kai12v3_15",
-      "scene": "japanese_street",
+      "scene": "japanese_home",
       "cameraPreset": "front_medium",
-      "characterAction": "check_watch",
+      "characterAction": "idle",
       "env": {
-        "timeOfDay": "night",
-        "showHole": false,
-        "nightBackdrop": false
+        "timeOfDay": "night"
       },
       "emotion": "sleepy",
       "hideHud": true,
