@@ -15,7 +15,7 @@ export interface PlaybackAudio {
 
 export interface PlaybackOptions extends RenderOptions {
   record: boolean;
-  fps: 30 | 60;
+  fps: 12 | 30 | 60;
   from?: number;
   onTime?: (t: number) => void;
 }
@@ -203,6 +203,7 @@ async function exportOffline(engine: StudioEngine, ep: Episode, tl: Timeline, au
     }
     if (cancelled) { venc.close(); aenc.close(); resolveDone(null); return; }
     await venc.flush(); await aenc.flush();
+    venc.close(); aenc.close();
     if (err) throw err;
     muxer.finalize();
     o.onTime?.(tl.total);
