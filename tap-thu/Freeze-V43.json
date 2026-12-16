@@ -1,0 +1,429 @@
+{
+  "title": "もしも、街の時間が止まったら？",
+  "title_vi": "Nếu thời gian trong thành phố ngừng trôi?",
+  "aspect": "16:9",
+  "beats": [
+    {
+      "id": "pause_1",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "curious",
+      "hideHud": true,
+      "previewSeconds": 4,
+      "ja_narration": "この時計、街の時間を止められるんだって。",
+      "vi_note": "Nghe nói chiếc đồng hồ này có thể dừng thời gian cả thành phố.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "science_lab",
+        "natural": true,
+        "focus": 2,
+        "start": 0,
+        "life": {
+          "clock": 0,
+          "rate": 1,
+          "dog": false
+        },
+        "actions": [
+          {
+            "at": 0,
+            "pose": "wave"
+          },
+          {
+            "at": 0.32,
+            "pose": "watch"
+          },
+          {
+            "at": 0.76,
+            "pose": "look"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": -23,
+            "radius": 4.4,
+            "height": 1.5,
+            "aim": 1.12
+          },
+          {
+            "at": 1,
+            "angle": 6,
+            "radius": 2.65,
+            "height": 1.55,
+            "aim": 1.37
+          }
+        ]
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "pause_2",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "curious",
+      "hideHud": true,
+      "previewSeconds": 4,
+      "ja_narration": "あの車が横断歩道に来たら、押すよ。",
+      "vi_note": "Khi chiếc xe tới vạch qua đường, mình sẽ bấm nhé.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "town",
+        "natural": true,
+        "focus": 2,
+        "start": 6.4,
+        "life": {
+          "clock": 5.4,
+          "rate": 1,
+          "dog": false
+        },
+        "actions": [
+          {
+            "at": 0,
+            "pose": "scan"
+          },
+          {
+            "at": 0.62,
+            "pose": "watch"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 152,
+            "radius": 5.4,
+            "height": 2.3,
+            "aim": 1.12
+          },
+          {
+            "at": 1,
+            "angle": 173,
+            "radius": 3.6,
+            "height": 1.95,
+            "aim": 1.17
+          }
+        ]
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "pause_3",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "curious",
+      "hideHud": true,
+      "previewSeconds": 4,
+      "ja_narration": "止まった！　僕だけ動けるの？",
+      "vi_note": "Dừng rồi! Chỉ mình mình cử động được sao?",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "town",
+        "natural": true,
+        "focus": 2,
+        "start": 6.4,
+        "life": {
+          "clock": 9.4,
+          "rate": 0,
+          "dog": false
+        },
+        "actions": [
+          {
+            "at": 0,
+            "pose": "startle"
+          },
+          {
+            "at": 0.29,
+            "pose": "scan"
+          },
+          {
+            "at": 0.74,
+            "pose": "wave"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 173,
+            "radius": 3.6,
+            "height": 1.95,
+            "aim": 1.17
+          },
+          {
+            "at": 1,
+            "angle": 125,
+            "radius": 4.8,
+            "height": 1.55,
+            "aim": 1.12
+          }
+        ]
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "pause_4",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "curious",
+      "hideHud": true,
+      "previewSeconds": 4,
+      "ja_narration": "でも、僕の腕時計は動いてる。",
+      "vi_note": "Nhưng đồng hồ trên tay mình vẫn chạy.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "town",
+        "natural": true,
+        "focus": 2,
+        "start": 6.4,
+        "life": {
+          "clock": 9.4,
+          "rate": 0,
+          "dog": false
+        },
+        "actions": [
+          {
+            "at": 0,
+            "pose": "scan"
+          },
+          {
+            "at": 0.27,
+            "pose": "watch"
+          },
+          {
+            "at": 0.85,
+            "pose": "stand"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 30,
+            "radius": 3.8,
+            "height": 1.3,
+            "aim": 1.2
+          },
+          {
+            "at": 1,
+            "angle": -8,
+            "radius": 2.3,
+            "height": 1.5,
+            "aim": 1.4
+          }
+        ]
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "pause_5",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "curious",
+      "hideHud": true,
+      "previewSeconds": 4,
+      "ja_narration": "もう一度押すと……ほら、動き出した！",
+      "vi_note": "Bấm lần nữa… nhìn kìa, mọi thứ chuyển động trở lại!",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "town",
+        "natural": true,
+        "focus": 2,
+        "start": 6.4,
+        "life": {
+          "clock": 9.4,
+          "rate": 1,
+          "dog": false
+        },
+        "actions": [
+          {
+            "at": 0,
+            "pose": "watch"
+          },
+          {
+            "at": 0.25,
+            "pose": "look"
+          },
+          {
+            "at": 0.55,
+            "pose": "cheer"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 150,
+            "radius": 4,
+            "height": 1.65,
+            "aim": 1.2
+          },
+          {
+            "at": 1,
+            "angle": 179,
+            "radius": 7,
+            "height": 3.4,
+            "aim": 1.22
+          }
+        ]
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "pause_6",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "curious",
+      "hideHud": true,
+      "previewSeconds": 4,
+      "ja_narration": "じゃあ、時間を早送りしたらどうなる？",
+      "vi_note": "Thế còn tua nhanh thời gian thì sao?",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "future_city",
+        "natural": true,
+        "focus": 2,
+        "start": 0,
+        "life": {
+          "clock": 0,
+          "rate": 2,
+          "dog": false
+        },
+        "actions": [
+          {
+            "at": 0,
+            "pose": "look"
+          },
+          {
+            "at": 0.45,
+            "pose": "scan"
+          },
+          {
+            "at": 0.8,
+            "pose": "startle"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 0,
+            "radius": 5.4,
+            "height": 1,
+            "aim": 1.46
+          },
+          {
+            "at": 1,
+            "angle": 19,
+            "radius": 3.6,
+            "height": 1.25,
+            "aim": 1.26
+          }
+        ]
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import {worlds} from './director'
+export const stages={town:'Phố lúc chạng vạng',skyway:'Cầu không gian',...worlds}
 // All cue times are fractions of spoken beat duration, so dubbing preserves cuts.
 export const actions={wave:'Vẫy chào',greet:'Chào cún',scan:'Nhìn hai phía',stand:'Đứng thở',walk:'Bước đi',run:'Chạy',watch:'Nhìn đồng hồ',look:'Ngước nhìn',brace:'Lấy đà',tired:'Đuối sức',startle:'Giật mình',kneel:'Khuỵu gối',cheer:'Ăn mừng'}
 export type Action=keyof typeof actions
@@ -6,8 +8,8 @@ export interface Motion {
   natural?:boolean
   focus?:number
   wrist?:[number,number]
-  set:'skyway'|'town'
-  life?:{clock:number,lift?:boolean,crowd?:number,dog?:boolean,vehicles?:boolean,wind?:boolean}
+  set:keyof typeof stages
+  life?:{rate?:number,clock:number,lift?:boolean,crowd?:number,dog?:boolean,vehicles?:boolean,wind?:boolean}
   start:number
   actions:{at:number,pose:Action}[]
   camera:CameraKey[]
@@ -17,7 +19,8 @@ export interface Motion {
   to?:number
 }
 export function checkMotion(m:Motion){
- if(!m||!['town','skyway'].includes(m.set)||!Number.isFinite(m.start)||Math.abs(m.start)>10000)return 'V4 · điểm xuất phát'
+ if(!m||typeof m.set!=='string'||!Object.prototype.hasOwnProperty.call(stages,m.set)||!Number.isFinite(m.start)||Math.abs(m.start)>10000)return 'V4 · điểm xuất phát'
+ if(m.life?.rate!==undefined&&![0,.25,.5,1,2].includes(m.life.rate))return 'V4.3 · tốc độ nền'
  if(m.life!==undefined&&(!m.life||!Number.isFinite(m.life.clock)||!Number.isInteger(m.life.crowd??16)||(m.life.crowd??16)<0||(m.life.crowd??16)>16||[m.life.vehicles,m.life.wind,m.life.dog,m.life.lift].some(v=>v!==undefined&&typeof v!=='boolean')))return "V4.2 · kiểm tra bối cảnh"
  if(m.natural!=null&&typeof m.natural!=="boolean")return "V4.1 · chuyển động"
  if(m.focus!=null&&(!Number.isFinite(m.focus)||m.focus<0||m.focus>10))return "V4.1 · độ mờ"

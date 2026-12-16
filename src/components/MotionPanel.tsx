@@ -1,8 +1,8 @@
-import {actions,checkMotion,type Motion,type Action} from '@/lib/motion'
+import {stages,actions,checkMotion,type Motion,type Action} from '@/lib/motion'
 import {useState} from 'react'
 
-type Props={motion:Motion,save:(v:Motion)=>void,jump:(q:number)=>void,disabled:boolean,progress:number}
-export default function MotionPanel({motion:m,save,jump,disabled,progress}:Props){
+type Props={library:boolean,motion:Motion,save:(v:Motion)=>void,jump:(q:number)=>void,disabled:boolean,progress:number}
+export default function MotionPanel({library,motion:m,save,jump,disabled,progress}:Props){
  const [warning,report]=useState('')
  function edit(f:(v:Motion)=>void){
   const v=structuredClone(m);f(v)
@@ -22,16 +22,23 @@ export default function MotionPanel({motion:m,save,jump,disabled,progress}:Props
   })
  }
  return <fieldset disabled={disabled} className="panel space-y-3 text-xs">
-  <div className="flex justify-between"><b className="text-orange-400">CHUYỂN ĐỘNG · {m.set==="town"?"PHỐ LÚC CHẠNG VẠNG":"CẦU KHÔNG GIAN"}</b><span>{Math.round(progress*100)}% cảnh</span></div>
+  <div className="flex justify-between"><b className="text-orange-400">CHUYỂN ĐỘNG · {stages[m.set].toUpperCase()}</b><span>{Math.round(progress*100)}% cảnh</span></div>
   <div className="flex flex-wrap items-center gap-2">
   <label className="flex items-center gap-2">Bối cảnh
    <select aria-label="Bối cảnh chuyển động" className="input w-auto" value={m.set} onChange={e=>edit(v=>{
     v.set=e.target.value as Motion['set']
+    if(library){
+     v.start=0;delete v.life;delete v.build
+    }
     if(v.set==="town"&&!v.life)v.life={clock:0,crowd:16}
-   })}><option value="town">Phố lúc chạng vạng</option><option value="skyway">Cầu không gian</option></select>
+   })}>{Object.entries(stages).filter(([key])=>library||key==="town"||key==="skyway").map(([key,name])=><option key={key} value={key}>{name}</option>)}</select>
   </label>
+  {library&&<label>Vị trí Kai <input className="input w-20" type="number" step={.1} value={m.start} onChange={e=>edit(v=>{v.start=+e.target.value})}/></label>}
+  {library&&["town","shinkansen","human_body","dinosaur_world","future_city"].includes(m.set)&&<label>Tốc độ nền <select className="input w-auto" value={m.life?.rate??1} onChange={e=>edit(v=>{v.life={clock:0,...v.life,rate:+e.target.value}})}>
+    {[0,.25,.5,1,2].map(r=><option key={r} value={r}>{r?r+"×":"Đứng hình"}</option>)}</select></label>}
   {m.set==="town"&&<label>Giây bắt đầu trong phố <input className="input w-20" type="number" min={0} max={60} step={.1} value={m.life?.clock??0} onChange={e=>edit(v=>{v.life={...v.life,clock:Number(e.target.value)}})}/></label>}
   {m.set==="town"&&<label><input type="checkbox" checked={!!m.life?.lift} onChange={e=>edit(v=>{v.life={clock:0,...v.life,lift:e.target.checked}})}/> Bệ nâng</label>}
+  {library&&m.set!=="town"&&m.set!=="skyway"&&<span className="text-studio-muted">Sân khấu nhỏ · Kai dừng ở mép sàn, góc máy sau lưng chuyển về phía trước.</span>}
   {m.natural&&<div className="flex w-full flex-wrap gap-3 items-center mb-2">
     <label className="flex items-center gap-2">Mờ nền <input className="accent-orange-400" type="range" min="0" max="10" value={m.focus??4} onChange={e=>edit(v=>{v.focus=Number(e.target.value)})}/>{m.focus??4}/10</label>
     {m.actions.some(k=>k.pose==='watch')&&<label className="flex gap-1"><input type="checkbox" checked={!!m.wrist} onChange={e=>edit(v=>{

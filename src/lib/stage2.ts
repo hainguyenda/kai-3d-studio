@@ -291,7 +291,7 @@ export class Gear {
   }
 }
 type World = keyof typeof worlds;
-class SetPiece implements ScenePrefab {
+export class SetPiece implements ScenePrefab {
   root = new T.Group();
   movers: T.Object3D[] = [];
   private shadow!: T.Mesh;
@@ -562,6 +562,11 @@ class SetPiece implements ScenePrefab {
       }
       this.shadow.visible=shot!==3;
     }
+    this.animateBackground(t);
+    this.placeActor(ctx,ch,c);
+  }
+  animateBackground(t:number, independent=false){
+    if(independent)this.shadow.visible=false;
     this.movers.forEach((o, i) => {
       if (this.id === "human_body") {
         o.position.z = ((i * 5.4 + t * 1.7) % 19) - 16;
@@ -572,6 +577,10 @@ class SetPiece implements ScenePrefab {
         o.position.x =
           ((i * (this.id === "shinkansen" ? 1 : 2.65) + t * 3) % 19) - 9.5;
     });
+  }
+  private placeActor(ctx: FrameCtx, ch: CharacterLike, c: T.PerspectiveCamera) {
+    const {beat,lp,t}=ctx;
+    const shot=experimentShot(beat.id);
     ch.root.position.set(0, 0, 0);
     ch.root.rotation.set(0, 0, 0);
     ch.root.scale.setScalar(1);

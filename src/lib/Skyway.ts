@@ -27,7 +27,9 @@ function glow(parent:T.Object3D,map:T.Texture,color:string,x:number,y:number,z:n
  const o=new T.Sprite(new T.SpriteMaterial({map,color,transparent:true,opacity,depthWrite:false,blending:T.AdditiveBlending}))
  o.position.set(x,y,z);o.scale.setScalar(size);parent.add(o);return o
 }
+import {SetPiece} from './stage2'
 export class Skyway{
+ private rooms=new Map<string,{scene:T.Scene,piece:SetPiece}>()
  scene=new T.Scene()
  cam=new T.PerspectiveCamera(42,16/9,.025,1800)
  kai=new CharacterPrefab2()
@@ -188,14 +190,33 @@ export class Skyway{
  render(renderer:T.WebGLRenderer,ctx:FrameCtx,portrait:boolean,voice?:number){
   const {beat,lp:q,t}=ctx,m=beat.motion!,duration=beat.previewSeconds||4
   const city=m.set==='town'
-  const clock=(m.life?.clock??0)+q*duration
+  const actorClock=(m.life?.clock??0)+q*duration
+  const clock=(m.life?.clock??0)+q*duration*(m.life?.rate??1)
   if(city)this.town??=new Town(this.lunarMap)
-  const world=city?this.town!.scene:this.scene
+  let world=city?this.town!.scene:this.scene
+  const fixed=m.set!=='town'&&m.set!=='skyway'
+  if(m.set!=='town'&&m.set!=='skyway'){
+   let room=this.rooms.get(m.set)
+   if(!room){
+    const scene=new T.Scene(),piece=new SetPiece(m.set)
+    piece.apply(scene);scene.add(piece.root)
+    this.rooms.set(m.set,room={scene,piece})
+   }
+   room.piece.animateBackground(clock,true)
+   world=room.scene
+  }
+  this.shadow.visible=m.set!=='human_body'
+  this.bag.visible=!fixed
   if(this.kai.root.parent!==world)world.add(this.kai.root,this.shadow)
   const natural=!!m.natural, motion=dynamics(m,q,duration)
-  const {weight:w,pose,d}=natural?motion:performanceAt(m,q,duration)
+  const {weight:w,pose,d:travel}=natural?motion:performanceAt(m,q,duration)
+  // Ease the last stride to rest on compact sets. Integrate the same ramp for foot phase.
+  const path=fixed?Math.max(-1,Math.min(1.8,m.start))+travel-m.start:travel
+  const end=fixed?smooth((path-1.6)/.8):0
+  const u=clamp((path-1.6)/.8)
+  const d=fixed?Math.min(2.4,path)-.8*u*u*u*(1-u/2):travel
   const {body,head,legs,arms,curl,hem}=this.kai.joints
-  const walk=w('walk'),run=w('run'),moving=walk+run,watch=w('watch'),look=w('look'),tired=w('tired'),shock=w('startle'),down=w('kneel'),cheer=w('cheer'),brace=w('brace')
+  const walk=w('walk')*(1-end),run=w('run')*(1-end),moving=walk+run,watch=w('watch'),look=w('look'),tired=w('tired'),shock=w('startle'),down=w('kneel'),cheer=w('cheer'),brace=w('brace')
   const wave=w('wave'),greet=w('greet')*(m.life?.dog===false?0:1),scan=w('scan')
   if(city)this.town!.update(clock,d,m)
   const phase=d/1.12,beatWave=sin(phase*PI*2),breath=sin(t*(3+1.25*tired))
@@ -222,14 +243,14 @@ export class Skyway{
   }
   body.position.y-=.18*greet
   head.rotation.x+=.26*greet
-  head.rotation.y+=greet*.76+scan*.82*sin(clock*3.1)-.31*wave
+  head.rotation.y+=greet*.76+scan*.82*sin(actorClock*3.1)-.31*wave
   head.rotation.z+=.12*greet
   // Solve both shins against contact positions on the bridge.
   for(let i=0;i<2;i++){
    const s=i?1:-1,u=((phase+i*.5)%1+1)%1,swing=clamp((u-.5)*2)
    const lift=sin(PI*swing)*(.135*walk+.27*run)
    const stride=.28-1.12*u+1.12*smooth(swing)
-   const z=stride*(natural?1:moving)+.24*down+.08*brace
+   const z=stride*(natural?1-end:moving)+.24*down+.08*brace
    const h=.74*cos(pitch)+body.position.y-.1-lift
    const knee=Math.acos(clamp(Math.hypot(z-.74*sin(pitch),h)/.665))
    legs[i].rotation.set(-Math.atan2(z-.74*sin(pitch),h)-knee-pitch,0,0)
@@ -244,9 +265,9 @@ export class Skyway{
     this.elbows[i].rotation.x+=s*.18*beatWave*moving
    }
   }
-  arms[1].rotation.z+=wave*(2.27+.31*sin(10*clock))+.72*greet
+  arms[1].rotation.z+=wave*(2.27+.31*sin(10*actorClock))+.72*greet
   arms[1].rotation.x-=.47*greet+.1*wave
-  this.elbows[1].rotation.z=wave*.4*sin(clock*10-.5)
+  this.elbows[1].rotation.z=wave*.4*sin(actorClock*10-.5)
   const gaze=natural?dynamics(m,clamp(q+.11/duration),duration).weight:undefined
   const expression=pose==='startle'?'shocked':pose==='kneel'?'dizzy':pose==='tired'?'sweating':pose==='cheer'?'excited':
    natural&&pose==='watch'?'curious':natural&&pose==='run'?'excited':natural&&pose==='look'?'neutral':beat.emotion||'neutral'
@@ -290,7 +311,13 @@ export class Skyway{
       batch.setMatrixAt(batch.count++,this.matrix.multiplyMatrices(panel.matrix,part.matrix))
   }
   for(const {batch} of this.batches)batch.instanceMatrix.needsUpdate=true
-  const c=this.cam,a=natural?tracking(m.camera,q):lens(m.camera,q),dist=a.radius*(portrait?1.36:1)
+  const c=this.cam,a=natural?tracking(m.camera,q):lens(m.camera,q),dist=(fixed?Math.min(6,a.radius):a.radius)*(portrait?1.36:1)
+  // Avoid shooting through a wall on imported rear tracking shots.
+  if(fixed){
+   a.angle=Math.max(-1.05,Math.min(1.05,Math.asin(sin(a.angle))))
+   a.aim=Math.min(1.8,a.aim)
+   a.pan=Math.min(1,Math.max(-1,a.pan))
+  }
   c.position.set(sin(a.angle)*dist,a.height,d+cos(a.angle)*dist)
   c.up.set(0,1,0)
   c.lookAt(cos(a.angle)*a.pan,a.aim,d-sin(a.angle)*a.pan)
@@ -314,6 +341,7 @@ export class Skyway{
  }
  dispose(){
   this.scene.add(this.kai.root,this.shadow)
+  this.rooms.forEach(r=>r.piece.dispose());this.rooms.clear()
   this.town?.dispose()
   this.focus?.dispose()
   this.batches.forEach(({batch})=>batch.dispose())
