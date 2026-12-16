@@ -23,19 +23,20 @@ export default function Review49({ep,tl,save,seek}:{ep:Episode,tl:Timeline,save:
   try{const ref=JSON.parse(await file.text());validate(ref);setPast((ref as Episode).beats.map(b=>signature(b).key));say('Đối chiếu với '+ref.title)}
   catch{say('Không đọc được tập đối chiếu. Chọn JSON kịch bản.')}
  }
- return <div className="rounded-xl p-3 mb-3 space-y-2" style={{background:'linear-gradient(115deg,#0e3135,#171b2c)'}}>
+ return <div className="mt-3 border-t border-studio-line pt-3 space-y-1.5">
  <div className="flex flex-wrap items-center gap-2">
- <strong className="text-cyan-200">KỸ THUẬT · {report.score}/100</strong>
- <span className="text-xs mr-auto">15 giây đầu · {report.views} kiểu góc quay</span>
+ <strong className="text-cyan-200">Chất lượng kỹ thuật · {report.score}/100</strong>
+ <span className="text-xs mr-auto">{report.notes.length} lưu ý</span>
  <button className="btn" onClick={()=>run(false)}>Đạo diễn cả tập</button>
  <button className="btn-ghost" onClick={()=>run(true)}>Giảm lặp</button>
- <button className="btn-ghost" disabled={!canUndo} onClick={()=>{if(undo){save(undo.before);setUndo(undefined);say('Đã khôi phục cả tập.')}}}>Hoàn tác cả tập</button>
- <label className="btn-ghost cursor-pointer">So với tập cũ<input type="file" hidden accept=".json" onChange={e=>{const f=e.target.files?.[0];if(f)void compare(f);e.target.value=''}}/></label>
- {past.length>0&&<button onClick={()=>{setPast([]);say('')}}>Bỏ đối chiếu</button>}
+ {canUndo&&<button className="btn-ghost" onClick={()=>{if(undo){save(undo.before);setUndo(undefined);say('Đã khôi phục cả tập.')}}}>Hoàn tác</button>}
+ <details className="text-xs"><summary className="cursor-pointer text-studio-muted">Đối chiếu tập cũ</summary><label className="btn-ghost cursor-pointer inline-block mt-2">Nhập JSON tập cũ<input type="file" hidden accept=".json" onChange={e=>{const f=e.target.files?.[0];if(f)void compare(f);e.target.value=''}}/></label>
+ {past.length>0&&<button className="btn-ghost ml-1" onClick={()=>{setPast([]);say('')}}>Bỏ đối chiếu</button>}</details>
  </div>
- <div className="text-xs text-orange-200" role="status">{message}</div>
- <details className="text-xs"><summary className="cursor-pointer">Xem {report.notes.length} lưu ý và cách dựng từng cảnh</summary>
+ {message&&<div className="text-xs text-orange-200" role="status">{message}</div>}
+ <details className="text-xs"><summary className="cursor-pointer">Chi tiết chất lượng từng cảnh</summary>
  <p className="py-2 text-studio-muted">Điểm dựa trên mức lặp, nhịp, đạo cụ và lời đọc. Chỉ dẫn JSON được ưu tiên trước từ khóa Việt–Nhật. Bấm một dòng để xem cảnh.</p>
  <div className="max-h-52 overflow-auto">{ep.beats.map((b,i)=><button key={b.id} className="block w-full text-left py-1" onClick={()=>seek(i)}>#{i+1} · {b.lock49?'Đã khóa':b.motion?recipes[intent(b)][0]+' · '+rigs[b.motion.cinema?.rig??'base']:'Cảnh cũ · giữ nguyên'} <span className="text-orange-300">{report.notes.filter(x=>x.i===i).map(x=>x.label).join(' · ')}</span></button>)}</div>
  </details></div>
 }
+

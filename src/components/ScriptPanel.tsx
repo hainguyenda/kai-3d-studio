@@ -50,9 +50,10 @@ interface Props {
   onGenerate(beat: Beat): void;
   onListen(beat: Beat): void;
   onSeekBeat(index: number): void;
+  onEditBeat?(index: number): void;
 }
 
-export default function ScriptPanel({ episode, timeline, audios, busyBeat, onChange, onGenerate, onListen, onSeekBeat }: Props) {
+export default function ScriptPanel({ episode, timeline, audios, busyBeat, onChange, onGenerate, onListen, onSeekBeat, onEditBeat }: Props) {
   const [mode, setMode] = useState<"cards" | "json">("cards");
   const [json, setJson] = useState("");
   const [err, setErr] = useState("");
@@ -169,7 +170,7 @@ export default function ScriptPanel({ episode, timeline, audios, busyBeat, onCha
                 {b.motion?<div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
                   <span className="text-cyan-300">{b.motion.actions.map(k=>motionActions[k.pose]).join(" → ")}</span>
                   <span>{b.motion.camera.length} mốc máy quay</span>
-                  <button className="btn-ghost" onClick={()=>onSeekBeat(i)}>Chỉnh dưới khung xem</button>
+                  <button className="btn-ghost" onClick={()=> (onEditBeat ?? onSeekBeat)(i)}>Chỉnh cảnh</button>
                 </div>:<>                <div className="mt-2 grid grid-cols-2 gap-2 md:grid-cols-4">
                   <label><span className="label">Cảnh</span>
                     <select className="input" value={b.scene} onChange={e => setBeat(i, { scene: e.target.value as SceneId })}>{SCENES.map(s => <option key={s.id} value={s.id}>{s.vi}</option>)}</select></label>
@@ -261,3 +262,4 @@ export function review(ep:Episode,tl:Timeline){
  })
  return issues
 }
+

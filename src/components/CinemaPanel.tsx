@@ -1,16 +1,14 @@
 import {rigs,looks,pulls,neutral,type Cinema} from '@/lib/cinema'
 
-type Props={value?:Cinema,save:(v?:Cinema)=>void,disabled:boolean,original:boolean,compare:(on:boolean)=>void,jump:(q:number)=>void}
-export default function CinemaPanel({value,save,disabled,original,compare,jump}:Props){
+type Props={value?:Cinema,save:(v?:Cinema)=>void,disabled:boolean,jump:(q:number)=>void}
+export default function CinemaPanel({value,save,disabled,jump}:Props){
  const v=value??neutral
- function patch(p:Partial<Cinema>){compare(false);save({...v,...p})}
+ function patch(p:Partial<Cinema>){save({...v,...p})}
  const timed=v.rig==='punch'||v.pull==='near'||v.pull==='far'
  return <fieldset disabled={disabled} className="rounded-xl border border-studio-line p-3 space-y-2 text-xs" style={{background:'linear-gradient(110deg,#102531,#141621)'}}>
   <div className="flex items-center gap-2 flex-wrap">
-   <b className="text-cyan-300 mr-auto">MÁY QUAY · V4.6</b>
-   <button aria-pressed={original} className={original?'btn':'btn-ghost'} onClick={()=>compare(true)}>A · Gốc</button>
-   <button aria-pressed={!original} className={!original?'btn':'btn-ghost'} onClick={()=>compare(false)}>B · Điện ảnh</button>
-   <button className="btn-ghost" disabled={!value} onClick={()=>{compare(false);save()}}>Gỡ hiệu ứng</button>
+   <b className="text-cyan-300 mr-auto">MÁY QUAY</b>
+   <button className="btn-ghost" disabled={!value} onClick={()=>save()}>Gỡ hiệu ứng</button>
   </div>
   <div className="grid grid-cols-3 gap-2">
    {([['rig','Đường máy',rigs],['pull','Lấy nét',pulls],['look','Tông màu',looks]] as const).map(([key,title,options])=>
@@ -27,7 +25,8 @@ export default function CinemaPanel({value,save,disabled,original,compare,jump}:
   </div>
   <div className="flex items-center gap-3 text-studio-muted">
    {timed&&<button className="text-cyan-300" onClick={()=>jump(v.cue/100)}>Tới mốc nhấn</button>}
-   <span>{original?'Đang xem bản gốc toàn tập. Khi xuất video, app luôn dùng bản B.':value?'Hiệu ứng lưu theo cảnh. Mốc nhấn điều khiển chuyển nét và nhấn phản ứng.':'Chọn đường máy hoặc tông màu để tạo bản B.'}</span>
+   <span>{value?'Hiệu ứng lưu theo cảnh. Mốc nhấn điều khiển chuyển nét và nhấn phản ứng.':'Chọn đường máy hoặc tông màu để thêm hiệu ứng.'}</span>
   </div>
  </fieldset>
 }
+

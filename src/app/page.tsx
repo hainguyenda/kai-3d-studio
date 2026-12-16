@@ -10,7 +10,6 @@ import type { StudioEngine } from "@/lib/engine";
 import { startPlayback, type PlaybackHandle } from "@/lib/exporter";
 import {bedroomEpisode} from "@/lib/DayExperiment";
 import day12 from "../../tap-thu/Kai-12h-V3.json";
-import demoV2 from "../../tap-thu/kai_v2_demo.json";
 import {archive,restore} from "@/lib/project";
 import ScriptPanel,{validate,review} from "@/components/ScriptPanel";
 import VoicePanel from "@/components/VoicePanel";
@@ -26,11 +25,9 @@ import lunar from "../../tap-thu/Moon-V4.json";
 import MotionPanel from "@/components/MotionPanel";
 import lunar41 from "../../tap-thu/Moon-V41.json";
 import lunar42 from "../../tap-thu/Moon-V42.json";
-import freeze from "../../tap-thu/Freeze-V43.json";
 import SceneLibrary from "@/components/SceneLibrary";
 import {stages} from "@/lib/motion";
 import lunar45 from "../../tap-thu/Moon-V45.json";
-import cast45 from "../../tap-thu/Cast-V45.json";
 import {tools45,partners,type Motion} from "@/lib/motion";
 import lunar46 from "../../tap-thu/Moon-V46.json";
 import CinemaPanel from "@/components/CinemaPanel";
@@ -68,8 +65,8 @@ export default function StudioPage() {
   const lastTimeUpdate = useRef(0);
 
   const [episode, setEpisode] = useState<Episode>(DEMO_EPISODE);
-  const [original,compare]=useState(false)
-  const previewEpisode=useMemo(()=>isV46&&original?{...episode,beats:episode.beats.map(b=>b.motion?{...b,motion:{...b.motion,cinema:undefined}}:b)}:episode,[original,episode])
+  const previewEpisode=episode;
+  const advancedRef=useRef<HTMLDetailsElement>(null);
   const [voice, setVoice] = useState<VoiceSettings>(DEFAULT_VOICE);
   const [audios, setAudios] = useState<Record<string, BeatAudio>>({});
   const [fullTrack, setFullTrack] = useState<{ buffer: AudioBuffer; bounds: number[] } | null>(null);
@@ -257,7 +254,6 @@ export default function StudioPage() {
   const onBgm = async (f?: File) => { if (!f) { setBgm(null); return; } try { setBgm(await decodeAudio(await f.arrayBuffer())); } catch { setVoiceMsg({ text: "Không đọc được nhạc nền", kind: "err" }); } };
 
   const onEpisodeChange = (input: Episode) => {
-    compare(false)
     const ep = bedroomEpisode(input);
     // giọng cũ không còn khớp nếu đổi lời đọc
     setAudios(a => {
@@ -311,9 +307,9 @@ export default function StudioPage() {
     seekTimer.current = setTimeout(() => { void onPlay(t); }, 150);
   };
   const onSeekBeat = (i: number) => seekTo((timeline.starts[i] ?? 0) + 0.6);
+  const onEditBeat = (i: number) => {onSeekBeat(i); if(advancedRef.current){advancedRef.current.open=true;advancedRef.current.scrollIntoView({block:"nearest",behavior:"smooth"});}};
 
   const onExport = async (trial=false,segment=false) => {
-    compare(false)
     try {validate(episode)}catch(e){setExportStatus(String(e));return}
     const start=segment?Math.max(0,timeline.starts.filter(t=>t<=time).length-1):0
     const from=segment?timeline.starts[start]:0
@@ -414,62 +410,48 @@ export default function StudioPage() {
   }
   return (
     <main className="mx-auto max-w-[1500px] px-4 py-5">
-      <header className="mb-4 flex flex-wrap items-end gap-3">
-        <h1 className="text-2xl font-black">Kai 3D Studio <span className="text-orange-400">{hydrated&&isV49?"4.9 · Đạo diễn tự động":hydrated&&isV47?"4.7 · Thư viện thế giới":hydrated&&isV46?"4.6 · Máy quay điện ảnh":hydrated&&isV45?"4.5 · Diễn xuất":hydrated&&isV43?"4.3 · Thư viện cảnh":hydrated&&isV42?"4.2 · Phố chuyển động":hydrated&&isV41?"4.1 · Bản thử":hydrated&&isV4?"4.0 · Bản thử":"3.0"}</span></h1>
-        <p className="text-sm text-studio-muted">{hydrated&&isV47?"18 bối cảnh · "+episode.title_vi:hydrated&&isV43?"10 bối cảnh · "+episode.title_vi:hydrated&&isV42?"Đi bộ lên Mặt Trăng · Từ cửa nhà đến vũ trụ":hydrated&&isV4?"Đi bộ lên Mặt Trăng · Xem thử 540p · Kai V4 · Chỉnh chuyển động dưới khung hình":"Kịch bản song ngữ → giọng Nhật tự động → hình 3D + HUD + phụ đề → MP4 1080p ngang 16:9 hoặc dọc 9:16 (Shorts / Reels / TikTok)"}</p>
-        <div className="ml-auto flex flex-wrap items-center gap-2">
-          {hydrated&&!isV49&&<a href="/" className="btn">Studio 4.9</a>}
-          <a href="/legacy" target="_blank" rel="noopener" className="btn-ghost">Dự án cũ V3</a>
-          <a href="/v3" target="_blank" rel="noopener" className="btn-ghost">Mẫu V3 · Một ngày 12 tiếng</a>
-        </div>
-        <button className="btn-ghost text-xs" disabled={!hydrated || playing || exporting || !!genProgress || !!busyBeat || working}
-          onClick={() => {
-            if (!confirm("Nạp lại kịch bản mẫu? Hãy lưu .kai trước để giữ chỉnh sửa và giọng đã tạo.")) return;
-            onEpisodeChange(structuredClone(initialScript));
-            setTime(1.2);
-            setVideo(null);
-          }}>{hydrated&&touring?"Đặt lại 8 cảnh":hydrated&&isV43?"Mẫu Mặt Trăng":"Nạp lại tập mẫu"}</button>
+      <header className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <h1 className="text-2xl font-black">Kai 3D Studio <span className="text-orange-400">{hydrated&&isV49?"4.9":hydrated&&isV47?"4.7":hydrated&&isV46?"4.6":hydrated&&isV45?"4.5":hydrated&&isV43?"4.3":hydrated&&isV42?"4.2":hydrated&&isV41?"4.1":hydrated&&isV4?"4.0":"3.0"}</span></h1>
+        <p className="text-sm text-studio-muted min-w-0 truncate">{episode.title_vi||episode.title}</p>
       </header>
       <fieldset disabled={working||exporting||playing||!!genProgress||!!busyBeat} className="mb-4 rounded-xl border border-studio-line bg-black/20 p-3 text-sm">
-        {hydrated&&isV49&&<Review49 ep={episode} tl={timeline} save={e=>{onEpisodeChange(e);setVideo(null)}} seek={onSeekBeat}/>}
         <div className="flex flex-wrap items-center gap-2">
-          {hydrated&&isV47&&<a className="btn" style={{background:"#79e7d6",color:"#0a1926"}} href={touring?window.location.pathname:window.location.pathname+"?tour=1"} target="_blank" rel="noopener">{touring?"↗ Về dự án chính":"▶ Thử 8 cảnh V4.7"}</a>}
           <button className="btn" onClick={saveProject}>Lưu dự án .kai</button>
           <label className="btn-ghost cursor-pointer">Mở .kai<input hidden type="file" accept=".kai" onChange={e=>{const f=e.target.files?.[0];if(f)void openProject(f);e.target.value=""}}/></label>
           <button className="btn-ghost" disabled={!ready} onClick={storyboard}>Bảng phân cảnh</button>
-          <button className="btn-ghost" disabled={!ready} onClick={()=>onExport(true)}>Xuất thử 15s</button>
+          <button className="btn-ghost" disabled={!ready} onClick={()=>onExport(true)}>Xuất đoạn 15s</button>
           <button className="btn-ghost" disabled={!ready} onClick={()=>onExport(false,true)}>Xuất cảnh hiện tại</button>
-          {hydrated&&isV45&&<button className="btn-ghost" style={{color:"#87ecdf"}} onClick={()=>{
-            if(!confirm("Mở 6 cảnh diễn thử V4.5? Hãy lưu .kai trước để giữ kịch bản và giọng hiện tại."))return
-            onEpisodeChange(structuredClone(cast45) as Episode);setTime(1.2);setVideo(null)
-          }}>Thử 6 cảnh V4.5</button>}
-          {hydrated&&isV43&&<button className="btn-ghost" onClick={()=>{
-            if(!confirm("Nạp 6 cảnh thử thời gian ngừng trôi? Hãy lưu .kai trước để giữ kịch bản và giọng hiện tại. Kho cảnh vẫn được giữ."))return
-            onEpisodeChange(structuredClone(freeze) as Episode);setTime(1.2);setVideo(null)
-          }}>Mẫu ngừng thời gian</button>}
-          <button className="btn-ghost" onClick={()=>{if(confirm("Thay kịch bản hiện tại bằng bản mẫu 8 cảnh? Hãy lưu .kai trước nếu đang dựng.")){onEpisodeChange(structuredClone(demoV2) as Episode);setTime(.8)}}}>Mẫu V2</button>
-          <span className="ml-auto text-studio-muted">{episode.beats.length} cảnh · {Math.round(timeline.total)}s · {missing?missing+" đoạn thiếu giọng":"Đủ giọng"}</span>
+          <span className="ml-auto text-studio-muted text-xs">{episode.beats.length} cảnh · {Math.round(timeline.total)}s · {missing?missing+" đoạn thiếu giọng":"Đủ giọng"}</span>
         </div>
-        {hydrated&&isV43&&<SceneLibrary extended={isV47} enhanced={isV45} beat={activeFrame.beat} index={sceneIndex} duration={timeline.durs[sceneIndex]}
-          save={beat=>{onEpisodeChange({...episode,beats:episode.beats.map((b,i)=>i===sceneIndex?beat:b)});setVideo(null)}}/>}
+        {hydrated&&isV49&&<Review49 ep={episode} tl={timeline} save={e=>{onEpisodeChange(e);setVideo(null)}} seek={onSeekBeat}/>}
         {notice&&<p role="status" className="mt-2">{notice}</p>}
         <details className="mt-2 text-xs text-orange-200"><summary className="cursor-pointer">Rà soát trước khi xuất · {warnings.length} lưu ý</summary>{warnings.map((w,i)=><p key={i}>{w}</p>)}</details>
         {frames.length>0&&<div className="mt-2 flex gap-2 overflow-x-auto">{frames.map((src,i)=><button className="shrink-0" key={i} onClick={()=>onSeekBeat(i)}><img alt={"Cảnh "+(i+1)} src={src}/>#{i+1}</button>)}</div>}
       </fieldset>
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         <div className="space-y-4">
-          <ScriptPanel episode={episode} timeline={timeline} audios={audios} busyBeat={busyBeat} onChange={onEpisodeChange} onGenerate={onGenerate} onListen={onListen} onSeekBeat={onSeekBeat} />
+          <ScriptPanel episode={episode} timeline={timeline} audios={audios} busyBeat={busyBeat} onChange={onEpisodeChange} onGenerate={onGenerate} onListen={onListen} onSeekBeat={onSeekBeat} onEditBeat={onEditBeat} />
         </div>
         <div className="space-y-4">
-          {hydrated&&isV4&&<div className="flex flex-wrap items-center gap-1">
+          {hydrated&&isV4&&<div className="flex flex-wrap items-center gap-2 text-xs">
             <button disabled={!ready||exporting||playing} className="btn" onClick={()=>{setTime(0);void onPlay(0)}}>▶ Từ đầu</button>
-            {episode.beats.map((b,i)=><button key={b.id} disabled={!ready||exporting} title={b.vi_note} className={sceneIndex===i?"btn":"btn-ghost"} onClick={()=>onSeekBeat(i)}>{i+1}</button>)}
+            <button disabled={!ready||exporting||playing} className="btn-ghost" onClick={()=>{const t=timeline.starts[sceneIndex];setTime(t);void onPlay(t)}}>▶ Từ cảnh này</button>
+            <div className="flex items-center gap-1 ml-auto">
+              <button aria-label="Cảnh trước" disabled={!ready||exporting||sceneIndex===0} className="btn-ghost" onClick={()=>onSeekBeat(sceneIndex-1)}>‹</button>
+              <select aria-label="Chọn cảnh" className="input w-auto" disabled={!ready||exporting} value={sceneIndex} onChange={e=>onSeekBeat(Number(e.target.value))}>{episode.beats.map((b,i)=><option key={b.id} value={i}>Cảnh {i+1} / {episode.beats.length}</option>)}</select>
+              <button aria-label="Cảnh kế tiếp" disabled={!ready||exporting||sceneIndex===episode.beats.length-1} className="btn-ghost" onClick={()=>onSeekBeat(sceneIndex+1)}>›</button>
+            </div>
           </div>}
-          {hydrated&&touring&&<div className="grid grid-cols-2 sm:grid-cols-4 gap-1 text-xs">
-           {episode.beats.map((b,i)=><button key={b.id} className={sceneIndex===i?"btn":"btn-ghost"} disabled={!ready||exporting} onClick={()=>seekTo(timeline.starts[i]+timeline.durs[i]*.42)}>{b.motion?stages[b.motion.set]:i+1}</button>)}
-          </div>}
+          <PreviewPanel motion={!!film} canvasRef={canvasRef} ready={ready} loadingText={loadingText} playing={playing} time={time} total={timeline.total}
+            showHud={showHud} showSubs={showSubs} onPlay={() => void onPlay()} onPause={onPause} onSeek={seekTo} onHud={setShowHud} onSubs={setShowSubs} beatLabel={beatLabel}
+            character={character} onCharacter={setCharacter} aspect={aspect} onAspect={onAspect} disabled={exporting} />
+          <details ref={advancedRef} className="panel space-y-3">
+            <summary className="cursor-pointer text-sm font-semibold text-studio-muted">Chỉnh cảnh {sceneIndex+1} · Bối cảnh, hành động và máy quay</summary>
+            <div className="space-y-3">
+        {hydrated&&isV43&&<SceneLibrary extended={isV47} enhanced={isV45} beat={activeFrame.beat} index={sceneIndex} duration={timeline.durs[sceneIndex]}
+          save={beat=>{onEpisodeChange({...episode,beats:episode.beats.map((b,i)=>i===sceneIndex?beat:b)});setVideo(null)}}/>}
           {hydrated&&isV46&&film&&<CinemaPanel value={film.cinema} save={cinema=>direct({cinema})}
-            disabled={playing||exporting||working} original={original} compare={compare}
+            disabled={playing||exporting||working}
             jump={q=>seekTo(timeline.starts[sceneIndex]+Math.min(q*timeline.durs[sceneIndex],timeline.durs[sceneIndex]-.00001))}/>}
           {hydrated&&isV42&&film&&<fieldset disabled={playing||exporting||working} className="flex flex-wrap gap-3 items-center rounded-lg bg-black/25 p-2 text-xs">
             <strong className="text-orange-300">{stages[film.set]}</strong>
@@ -478,7 +460,6 @@ export default function StudioPage() {
             {(["dog","vehicles","wind"] as const).map((key,i)=>key==="dog"&&film.partner==="dog"?null:<label key={key} className="flex items-center gap-1">
               <input className="accent-orange-400" type="checkbox" checked={film.life?.[key]!==false} onChange={e=>changeTown({[key]:e.target.checked})}/>{["Pochi","Xe và tàu","Gió"][i]}</label>)}
             </>}
-            <button className="btn-ghost ml-auto" disabled={!ready} onClick={()=>{const t=timeline.starts[sceneIndex];setTime(t);void onPlay(t)}}>▶ Từ cảnh này</button>
           </fieldset>}
           {hydrated&&isV41&&!isV42&&film&&<div className="flex flex-wrap items-center gap-2 rounded-xl border border-studio-line bg-black/25 p-2 text-xs">
             <span className="px-1 text-studio-muted">Chuyển động toàn tập</span>
@@ -486,9 +467,6 @@ export default function StudioPage() {
               onClick={()=>onEpisodeChange({...episode,beats:episode.beats.map(b=>b.motion?{...b,motion:{...b.motion,natural:on}}:b)})}>{on?"V4.1 · Tự nhiên":"V4 · Gốc"}</button>)}
             <button className="btn-ghost ml-auto" disabled={!ready||exporting||playing} onClick={()=>{const t=timeline.starts[sceneIndex];setTime(t);void onPlay(t)}}>▶ Từ cảnh này</button>
           </div>}
-          <PreviewPanel motion={!!film} canvasRef={canvasRef} ready={ready} loadingText={loadingText} playing={playing} time={time} total={timeline.total}
-            showHud={showHud} showSubs={showSubs} onPlay={() => void onPlay()} onPause={onPause} onSeek={seekTo} onHud={setShowHud} onSubs={setShowSubs} beatLabel={beatLabel}
-            character={character} onCharacter={setCharacter} aspect={aspect} onAspect={onAspect} disabled={exporting} />
           {hydrated&&isV45&&film&&<fieldset disabled={playing||exporting||working} className="flex flex-wrap gap-2 items-center rounded-lg bg-black/25 p-2 text-xs">
             <strong className="text-cyan-300">CẢNH {sceneIndex+1}</strong>
             <label>Đạo cụ <select className="input" style={{width:"auto"}} value={film.prop??"none"} onChange={e=>direct({prop:e.target.value as Motion["prop"]})}>{Object.entries(tools45).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
@@ -499,14 +477,16 @@ export default function StudioPage() {
             <div className="w-full text-studio-muted">{film.actions.some(a=>a.pose==="toss")&&(!film.prop||film.prop==="none")?"Chọn đạo cụ để Kai tung và bắt.":"Trọng lực tác động đến bật nhảy và tung đồ vật. Chọn động tác dưới khung xem."}</div>
           </fieldset>}
           {hydrated&&isV4&&<button disabled={playing||exporting||working} className="btn-ghost text-xs" onClick={()=>{
-            if(film&&!confirm("Gỡ chuyển động V4 ở cảnh đang xem và dùng thiết lập gốc?"))return;
+            if(film&&!confirm("Gỡ chuyển động ở cảnh đang xem và dùng thiết lập gốc?"))return;
             const beats=episode.beats.slice()
             beats[sceneIndex]={...activeFrame.beat,previewSeconds:activeFrame.beat.previewSeconds??timeline.durs[sceneIndex],motion:film?undefined:{set:"skyway",natural:isV41,start:0,actions:[{at:0,pose:"walk"},{at:.65,pose:"look"}],camera:[{at:0,angle:95,radius:4,height:1,aim:1},{at:1,angle:179,radius:6,height:2,aim:1.5}]}}
             onEpisodeChange({...episode,beats})
-          }}>{isV42&&film?"Gỡ chuyển động của cảnh này":film?"Gỡ chuyển động V4 của cảnh này":"Dùng cầu không gian V4 cho cảnh này"}</button>}
+          }}>{isV42&&film?"Gỡ chuyển động của cảnh này":film?"Gỡ chuyển động của cảnh này":"Dùng chuyển động cho cảnh này"}</button>}
           {film&&<MotionPanel library={isV43} key={activeFrame.beat.id} motion={film} disabled={playing||exporting||working}
              progress={activeFrame.lp} jump={q=>seekTo(timeline.starts[sceneIndex]+Math.min(q*timeline.durs[sceneIndex],timeline.durs[sceneIndex]-.00001))}
              save={motion=>onEpisodeChange({...episode,beats:episode.beats.map((b,i)=>i===sceneIndex?{...b,motion}:b)})}/>}
+            </div>
+          </details>
           <div className="grid gap-4 lg:grid-cols-2">
             <VoicePanel voice={voice} onVoice={setVoice} progress={genProgress} message={voiceMsg} onGenerateAll={onGenerateAll} onUpload={onUpload}
               onClear={onClear} onBgm={onBgm} bgmVolume={bgmVolume} onBgmVolume={setBgmVolume} hasFullTrack={!!fullTrack}
@@ -518,6 +498,10 @@ export default function StudioPage() {
           </div>
         </div>
       </div>
+      <footer className="mt-8 border-t border-studio-line py-3 text-xs text-studio-muted flex gap-4">
+        {hydrated&&!isV49?<a href="/" className="hover:text-white">Quay về Studio 4.9</a>:<a href="/legacy" target="_blank" rel="noopener" className="hover:text-white">Mở dự án cũ V3</a>}
+      </footer>
     </main>
   );
 }
+

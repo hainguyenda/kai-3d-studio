@@ -53,7 +53,7 @@ export default function PreviewPanel({ motion, canvasRef, ready, loadingText, pl
         {playing ? <button className="btn" onClick={onPause}>⏸ Dừng</button> : <button className="btn" disabled={!ready} onClick={onPlay}>▶ Phát</button>}
         <span className="font-mono text-sm text-studio-muted">{fmt(time)} / {fmt(total)}</span>
         <span className="text-xs text-studio-muted">{beatLabel}</span>
-        {motion?<span className="ml-auto text-xs text-cyan-300">Kai · V4</span>:<label className="ml-auto flex items-center gap-1 text-sm">Nhân vật
+        {motion?<span className="ml-auto text-xs text-cyan-300">Kai</span>:<label className="ml-auto flex items-center gap-1 text-sm">Nhân vật
           <select className="input w-auto py-1 text-sm" value={character} onChange={e => onCharacter(e.target.value as CharacterId)}>
             <option value="nv2">Kai-kun (mặc định)</option>
             <option value="nv1">NV1 – cũ</option>
@@ -65,3 +65,4 @@ export default function PreviewPanel({ motion, canvasRef, ready, loadingText, pl
     </section>
   );
 }
+
