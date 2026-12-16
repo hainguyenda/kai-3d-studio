@@ -3,7 +3,8 @@ import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeomet
 import {CharacterPrefab2} from './scenes/CharacterPrefab2'
 import {moonGlobeTexture} from './scenes/NewScenes'
 import {earthAssets} from './earthAssets'
-import {lens,performanceAt,smooth,clamp} from './motion'
+import {FocusPass} from './focus'
+import {tracking,dynamics,type Motion,lens,performanceAt,smooth,clamp} from './motion'
 import type {FrameCtx} from './types'
 
 const {PI,sin,cos}=Math
@@ -42,6 +43,29 @@ export class Skyway{
  moon=new T.Group()
  starfield=new T.Group()
  private maps:T.Texture[]=[]
+ private focus?:FocusPass
+ private watch=new T.Group()
+ private plainWatch=new T.Group()
+ private dial=texture(512,()=>{})
+ private lastDial=''
+ private updateWatch(m:Motion,q:number){
+  const progress=m.readout==='progress',distance=m.readout==='distance'
+  const number=progress?(smooth(q/.34)*.031).toFixed(3):distance?Math.round(smooth(q/.48)*120).toString():'0'
+  const label=progress?'PROGRESS':distance?'DISTANCE':'STEPS'
+  const key=label+number
+  if(this.lastDial===key)return
+  this.lastDial=key
+  const g=(this.dial.image as HTMLCanvasElement).getContext('2d')!
+  g.fillStyle='#041129';g.fillRect(0,0,512,512)
+  g.strokeStyle='#223557';g.lineWidth=20;g.beginPath();g.arc(256,254,225,0,2*PI);g.stroke()
+  g.strokeStyle=progress?'#ffc14e':'#3fe4dd';g.lineCap='round'
+  g.beginPath();g.arc(256,254,225,-PI*.5,PI*.95);g.stroke()
+  g.textAlign='center';g.fillStyle='#98cde7';g.font='bold 41px sans-serif';g.fillText(label,256,155)
+  g.fillStyle='white';g.font='900 138px sans-serif';g.fillText(number,256,305,390)
+  g.font='bold 54px sans-serif';g.fillStyle=progress?'#ffbf47':'#54efda'
+  g.fillText(progress?'%':distance?'km':'START',256,395)
+  this.dial.needsUpdate=true
+ }
  constructor(){
   const scene=this.scene,{legs,arms,body}=this.kai.joints
   scene.add(this.kai.root,this.deck,this.globe,this.moon,this.starfield)
@@ -61,8 +85,15 @@ export class Skyway{
    const sleeve=new T.Mesh(new T.CapsuleGeometry(.081,.116,6,16),upper.material)
    sleeve.position.y=-.093;elbow.add(sleeve);this.elbows.push(elbow)
   }
-  box(this.elbows[0],[0,-.155,.066],[.16,.129,.058],'#132136')
-  box(this.elbows[0],[0,-.155,.098],[.113,.078,.013],'#74fff9')
+  this.elbows[0].add(this.watch,this.plainWatch)
+  box(this.plainWatch,[0,-.155,.066],[.16,.129,.058],'#132136')
+  box(this.plainWatch,[0,-.155,.098],[.113,.078,.013],'#74fff9')
+  this.watch.position.set(0,-.153,-.101)
+  this.watch.rotation.set(0,PI,0)
+  box(this.watch,[0,0,-.019],[.188,.172,.056],'#293952',.027)
+  box(this.watch,[.096,.028,-.02],[.015,.04,.03],'#ff8035',.006)
+  const display=new T.Mesh(new T.PlaneGeometry(.153,.15),new T.MeshBasicMaterial({map:this.dial,toneMapped:false}))
+  display.position.z=.011;this.watch.add(display);this.maps.push(this.dial)
   body.add(this.bag);this.bag.position.set(0,1.09,-.304)
   box(this.bag,[0,0,0],[.62,.71,.29],'#bd3f23',.105)
   box(this.bag,[0,-.112,-.15],[.5,.315,.14],'#fa692e',.055)
@@ -153,32 +184,73 @@ export class Skyway{
  }
  render(renderer:T.WebGLRenderer,ctx:FrameCtx,portrait:boolean,voice?:number){
   const {beat,lp:q,t}=ctx,m=beat.motion!,duration=beat.previewSeconds||4
-  const {weight:w,pose,d}=performanceAt(m,q,duration)
-  const {body,head,legs,arms}=this.kai.joints
+  const natural=!!m.natural, motion=dynamics(m,q,duration)
+  const {weight:w,pose,d}=natural?motion:performanceAt(m,q,duration)
+  const {body,head,legs,arms,curl,hem}=this.kai.joints
   const walk=w('walk'),run=w('run'),moving=walk+run,watch=w('watch'),look=w('look'),tired=w('tired'),shock=w('startle'),down=w('kneel'),cheer=w('cheer'),brace=w('brace')
-  const phase=d/1.12,beatWave=sin(phase*PI*2),breath=sin(t*3)
+  const phase=d/1.12,beatWave=sin(phase*PI*2),breath=sin(t*(3+1.25*tired))
+  const impulse=natural?motion.pulse:0,lean=natural?motion.acceleration*.014:0
   const dip=.047*moving+.038*beatWave**2*moving+.15*brace+.085*tired+.36*down+.02*watch
   this.kai.root.position.set(0,0,d)
   body.position.set(.021*beatWave*moving,.019-dip+.005*breath,0)
-  const pitch=.095*run+.12*tired+.12*down-.082*shock+.12*brace
+  const pitch=.095*run+.12*tired+.12*down-.082*shock+.12*brace+lean-impulse*.085
   body.rotation.set(pitch,0,0)
   head.rotation.set(-.39*look+.39*watch+.3*tired+.36*down-.15*shock+.032*breath,.28*watch+.09*sin(t*1.2),beatWave*moving*.038-.16*shock)
   this.bag.rotation.x=.08+.09*moving*cos(4*PI*phase)
-  // Solve hips and knees from foot targets. During support the foot stays fixed in world space.
+  if(natural){
+   const sway=cos(phase*2*PI), bounce=cos(4*PI*phase-.85)
+   this.bag.position.set(.018*moving*sway,1.09+.031*moving*bounce-.045*impulse,-.314-.024*run)
+   this.bag.rotation.set(.065+.086*moving*bounce-lean-impulse*.12,0,.054*moving*sway+.07*impulse)
+   hem.rotation.z=.032*moving*sway;hem.scale.x=1+.019*breath+.014*moving*bounce
+   head.rotation.x+=.052*moving*bounce-.09*impulse-lean*.35
+   head.rotation.y=-.21*watch+.16*tired+.105*moving*sway+.075*sin(t*1.6)
+   head.rotation.z-=.08*impulse
+   body.position.y=.022-.059*moving-.054*moving*cos(phase*4*PI)-.17*brace-.13*tired-.39*down-.028*watch+.009*breath+.028*impulse
+   body.position.x=.026*beatWave*moving-.036*watch
+  }else{
+   this.bag.position.set(0,1.09,-.304);this.bag.rotation.z=0;hem.rotation.z=0;hem.scale.x=1
+  }
+  // Solve both shins against contact positions on the bridge.
   for(let i=0;i<2;i++){
-   const s=i?1:-1,u=(phase+i*.5)%1+(phase+i*.5<0?1:0),swing=clamp((u-.5)*2)
+   const s=i?1:-1,u=((phase+i*.5)%1+1)%1,swing=clamp((u-.5)*2)
    const lift=sin(PI*swing)*(.135*walk+.27*run)
-   const z=(.28-1.12*u+1.12*smooth(swing))*moving+.24*down+.08*brace
+   const stride=.28-1.12*u+1.12*smooth(swing)
+   const z=stride*(natural?1:moving)+.24*down+.08*brace
    const h=.74*cos(pitch)+body.position.y-.1-lift
    const knee=Math.acos(clamp(Math.hypot(z-.74*sin(pitch),h)/.665))
    legs[i].rotation.set(-Math.atan2(z-.74*sin(pitch),h)-knee-pitch,0,0)
    this.knees[i].rotation.x=knee*2
-   this.ankles[i].rotation.x=-legs[i].rotation.x-2*knee-pitch+lift*1.3
+   this.ankles[i].rotation.x=-legs[i].rotation.x-2*knee-pitch+lift*(natural?1.07:1.3)
    const arm=arms[i]
    arm.rotation.set(-s*cos(phase*2*PI)*moving*(.48+.2*run)-.28*brace-.41*down-.25*tired-(i?.12:1.19)*watch-.5*shock,0,s*(.11+.09*moving+1.95*shock+2.5*cheer+.25*brace))
    this.elbows[i].rotation.set(-.16-.35*walk-.91*run-(i?.15:1.08)*watch-.31*shock-.3*down,0,!i?.7*watch:0)
+   if(natural){
+    arm.rotation.x+=.095*moving*s*beatWave+.07*tired*breath-.07*impulse
+    arm.rotation.z+=s*(impulse*.23+.055*sin(4*t+i)*cheer)
+    this.elbows[i].rotation.x+=s*.18*beatWave*moving
+   }
   }
-  this.kai.setFace({t,lt:ctx.lt,lp:q,emotion:pose==='startle'?'shocked':pose==='kneel'?'dizzy':pose==='tired'?'sweating':pose==='cheer'?'excited':beat.emotion||'neutral',voiceLevel:voice,speaking:!!beat.ja_narration&&q<.96})
+  const gaze=natural?dynamics(m,clamp(q+.11/duration),duration).weight:undefined
+  const expression=pose==='startle'?'shocked':pose==='kneel'?'dizzy':pose==='tired'?'sweating':pose==='cheer'?'excited':
+   natural&&pose==='watch'?'curious':natural&&pose==='run'?'excited':natural&&pose==='look'?'neutral':beat.emotion||'neutral'
+  this.kai.setFace({t,lt:ctx.lt,lp:q,emotion:expression,voiceLevel:voice,speaking:!!beat.ja_narration&&q<.96},
+   gaze?[-7*gaze('watch')+4*beatWave*moving,13*gaze('watch')-10*gaze('look')+6*tired]:undefined)
+  curl.rotation.x=natural?-.3*run+.17*moving*sin(phase*4*PI-1)+.38*impulse:0
+  curl.rotation.z+=.09*impulse
+  this.watch.visible=natural
+  this.plainWatch.visible=!natural
+  if(natural){
+   this.updateWatch(m,q)
+   // Project line of sight onto the plane perpendicular to the forearm.
+   const wrist=this.elbows[0]
+   const eye=wrist.worldToLocal(head.localToWorld(new T.Vector3(0,.29,.24)))
+   const normal=new T.Vector3(eye.x,0,eye.z).normalize()
+   this.watch.position.set(0,-.153,0).addScaledVector(normal,.101)
+   this.watch.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),normal)
+   const top=new T.Vector3(0,1,0).applyQuaternion(wrist.getWorldQuaternion(new T.Quaternion()).invert())
+   top.applyQuaternion(this.watch.quaternion.clone().invert())
+   this.watch.rotateZ(Math.atan2(-top.x,top.y))
+  }
   this.shadow.position.set(.1,.006,d-.07)
   this.globe.rotation.y=4.3+.008*t
   this.moon.rotation.y=.9+t*.002
@@ -201,13 +273,30 @@ export class Skyway{
       batch.setMatrixAt(batch.count++,this.matrix.multiplyMatrices(panel.matrix,part.matrix))
   }
   for(const {batch} of this.batches)batch.instanceMatrix.needsUpdate=true
-  const c=this.cam,a=lens(m.camera,q),dist=a.radius*(portrait?1.36:1)
+  const c=this.cam,a=natural?tracking(m.camera,q):lens(m.camera,q),dist=a.radius*(portrait?1.36:1)
   c.position.set(sin(a.angle)*dist,a.height,d+cos(a.angle)*dist)
+  c.up.set(0,1,0)
   c.lookAt(cos(a.angle)*a.pan,a.aim,d-sin(a.angle)*a.pan)
-  c.aspect=portrait?9/16:16/9;c.fov=a.fov*(portrait?1.15:1);c.updateProjectionMatrix()
-  renderer.render(this.scene,c)
+  c.aspect=portrait?9/16:16/9;c.fov=a.fov*(portrait?1.15:1)
+  const insert=natural&&m.wrist&&q>=m.wrist[0]&&q<m.wrist[1]
+  let focusDistance=Math.hypot(dist,a.height-a.aim)
+  if(insert&&m.wrist){
+   this.watch.updateWorldMatrix(true,false)
+   const pos=this.watch.getWorldPosition(new T.Vector3()),rot=this.watch.getWorldQuaternion(new T.Quaternion())
+   const fraction=smooth((q-m.wrist[0])/(m.wrist[1]-m.wrist[0]))
+   focusDistance=(.43-.094*fraction)*(portrait?1.4:1)
+   c.position.copy(new T.Vector3(-.068+.11*fraction,.025,focusDistance).applyQuaternion(rot)).add(pos)
+   c.up.set(0,1,0).applyQuaternion(rot);c.lookAt(pos);c.fov=36
+  }
+  c.updateProjectionMatrix()
+  const amount=natural?(m.focus??4)*(insert?1:1-smooth((dist-3)/5)):0
+  if(natural&&(m.focus??4)>0&&renderer.extensions.has("EXT_color_buffer_float")){
+    this.focus??=new FocusPass()
+    this.focus.draw(renderer,this.scene,c,focusDistance,amount)
+  }else renderer.render(this.scene,c)
  }
  dispose(){
+  this.focus?.dispose()
   this.batches.forEach(({batch})=>batch.dispose())
   this.kai.root.removeFromParent();this.kai.dispose()
   this.scene.traverse(o=>{const obj=o as T.Mesh;obj.geometry?.dispose();if(obj.material&&!Array.isArray(obj.material))obj.material.dispose()})

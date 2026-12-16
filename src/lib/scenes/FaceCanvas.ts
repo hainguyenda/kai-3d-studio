@@ -20,6 +20,7 @@ const toPx = (a: number, e: number): [number, number] => [
 ];
 
 export interface FaceState {
+  gaze?:[number,number];
   t: number;
   /** 0 mở … 1 nhắm */
   blink: number;
@@ -53,7 +54,7 @@ export class FaceCanvas {
 
   draw(s: FaceState): void {
     // chỉ vẽ lại khi có thay đổi nhìn thấy được
-    const key = `${s.blink.toFixed(2)}|${s.mouth.toFixed(2)}|${s.emotion}|${s.emotion === "sweating" ? (s.t % 1.6).toFixed(2) : ""}`;
+    const key = `${s.gaze?.map(n=>n.toFixed(1)).join()}|${s.blink.toFixed(2)}|${s.mouth.toFixed(2)}|${s.emotion}|${s.emotion === "sweating" ? (s.t % 1.6).toFixed(2) : ""}`;
     if (key === this.last) return;
     this.last = key;
     const g = this.g;
@@ -85,6 +86,7 @@ export class FaceCanvas {
       // lòng trắng
       g.fillStyle = "#fbf8f2"; g.fillRect(cx - 80, cy - 80, 160, 160);
       // mống mắt nâu hổ phách + đồng tử
+      g.save();g.translate(s.gaze?.[0]??0,s.gaze?.[1]??0);
       const ir = 28 * (shocked ? 0.9 : 1), icy = cy + 3;
       const ig = g.createRadialGradient(cx, icy - 6, 2, cx, icy, ir);
       ig.addColorStop(0, "#a8652b"); ig.addColorStop(0.6, "#6e3d1a"); ig.addColorStop(1, "#3a2010");
@@ -94,6 +96,7 @@ export class FaceCanvas {
       g.fillStyle = "#ffffff";
       this.ell(cx - 10, icy - 12, excited ? 11 : 9.5, excited ? 11 : 9.5); g.fill();
       this.ell(cx + 9, icy + 10, 4.5, 4.5); g.fill();
+      g.restore();
       // mi trên chớp mắt (màu da phủ từ trên xuống)
       const lid = clamp(s.emotion==="sleepy" ? .38+.62*s.blink : s.blink) * ry * 2.1 + (sweating ? ry * 0.18 : 0);
       if (lid > 0.5) {

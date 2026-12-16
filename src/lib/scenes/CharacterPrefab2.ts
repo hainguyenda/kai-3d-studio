@@ -16,7 +16,7 @@ const HEAD_R = 0.31, HEAD_Y = 0.31;
  */
 export class CharacterPrefab2 implements CharacterLike {
   root = new THREE.Group();
-  get joints(){return {body:this.body,head:this.head,legs:[this.legL,this.legR],arms:[this.armL,this.armR]}}
+  get joints(){return {curl:this.ahoge,hem:this.hem,body:this.body,head:this.head,legs:[this.legL,this.legR],arms:[this.armL,this.armR]}}
   private body = new THREE.Group();
   private head = new THREE.Group();
   private armL = new THREE.Group();
@@ -26,6 +26,7 @@ export class CharacterPrefab2 implements CharacterLike {
   private helmet = new THREE.Group();
   private browL: THREE.Mesh;
   private browR: THREE.Mesh;
+  private hem!:THREE.Mesh;
   private ahoge: THREE.Mesh;
   private face: FaceCanvas;
   private materials: THREE.Material[] = [];
@@ -69,7 +70,7 @@ export class CharacterPrefab2 implements CharacterLike {
     };
     lathe([[0.0, 0.76], [0.2, 0.765], [0.262, 0.8], [0.285, 0.88], [0.29, 1.07]], C.cream);
     lathe([[0.292, 1.06], [0.29, 1.2], [0.265, 1.29], [0.2, 1.355], [0.11, 1.385], [0.0, 1.39]], C.sage);
-    const hem = add(this.body, mesh(new THREE.TorusGeometry(0.262, 0.032, 10, 32), C.cream)); hem.rotation.x = Math.PI / 2; hem.position.y = 0.8; hem.scale.set(1, 0.8, 1);
+    const hem = add(this.body, mesh(new THREE.TorusGeometry(0.262, 0.032, 10, 32), C.cream)); hem.rotation.x = Math.PI / 2; this.hem=hem;hem.position.y = 0.8; hem.scale.set(1, 0.8, 1);
     const seam = add(this.body, mesh(new THREE.TorusGeometry(0.292, 0.012, 8, 40), C.zip)); seam.rotation.x = Math.PI / 2; seam.position.y = 1.065; seam.scale.set(1, 0.8, 1);
     const zipper = add(this.body, mesh(new THREE.BoxGeometry(0.018, 0.56, 0.012), C.zip)); zipper.position.set(0, 1.08, 0.232); zipper.rotation.x = -0.05;
     const pull = add(this.body, mesh(new THREE.BoxGeometry(0.03, 0.05, 0.012), C.silver)); pull.position.set(0, 1.3, 0.228);
@@ -192,7 +193,7 @@ export class CharacterPrefab2 implements CharacterLike {
     return d >= 0 && d <= 0.16 ? Math.sin((Math.PI * d) / 0.16) : 0;
   }
 
-  setFace(f: FaceInput): void {
+  setFace(f: FaceInput,gaze?:[number,number]): void {
     // độ mở miệng: giọng thật (AnalyserNode) hoặc nhịp âm tiết khi chưa có tiếng
     let target = 0;
     if (f.speaking) {
@@ -204,7 +205,7 @@ export class CharacterPrefab2 implements CharacterLike {
     this.mouth = lerp(this.mouth, target, clamp(dt * 18));
     const e: Emotion = f.emotion;
     const shocked = e === "shocked";
-    this.face.draw({ t: f.t, blink: shocked ? 0 : this.blinkAt(f.t), mouth: this.mouth, emotion: e });
+    this.face.draw({ gaze,t: f.t, blink: shocked ? 0 : this.blinkAt(f.t), mouth: this.mouth, emotion: e });
 
     // lông mày theo cảm xúc: [độ cao thêm, góc nghiêng] cho trái/phải (trái = phía người xem bên trái)
     const B: Record<Emotion, [number, number, number, number]> = {

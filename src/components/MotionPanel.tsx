@@ -6,6 +6,7 @@ export default function MotionPanel({motion:m,save,jump,disabled,progress}:Props
  const [warning,report]=useState('')
  function edit(f:(v:Motion)=>void){
   const v=structuredClone(m);f(v)
+  if(!v.actions.some(k=>k.pose==='watch'))delete v.wrist
   const problem=checkMotion(v);report(problem||'')
   if(!problem)save(v)
  }
@@ -21,8 +22,17 @@ export default function MotionPanel({motion:m,save,jump,disabled,progress}:Props
   })
  }
  return <fieldset disabled={disabled} className="panel space-y-3 text-xs">
-  <div className="flex justify-between"><b className="text-orange-400">CHUYỂN ĐỘNG V4 · CẦU KHÔNG GIAN</b><span>{Math.round(progress*100)}% cảnh</span></div>
+  <div className="flex justify-between"><b className="text-orange-400">CHUYỂN ĐỘNG {m.natural?"V4.1":"V4"} · CẦU KHÔNG GIAN</b><span>{Math.round(progress*100)}% cảnh</span></div>
   <div className="flex flex-wrap items-center gap-2">
+  {m.natural&&<div className="flex w-full flex-wrap gap-3 items-center mb-2">
+    <label className="flex items-center gap-2">Mờ nền <input className="accent-orange-400" type="range" min="0" max="10" value={m.focus??4} onChange={e=>edit(v=>{v.focus=Number(e.target.value)})}/>{m.focus??4}/10</label>
+    {m.actions.some(k=>k.pose==='watch')&&<label className="flex gap-1"><input type="checkbox" checked={!!m.wrist} onChange={e=>edit(v=>{
+      if(!e.target.checked){delete v.wrist;return}
+      const i=v.actions.findIndex(a=>a.pose==='watch'),a=v.actions[i].at,b=v.actions[i+1]?.at??1
+      v.wrist=[a+.28*(b-a),a+.92*(b-a)]
+    })}/> Cận đồng hồ</label>}
+    {m.wrist&&<button className="text-cyan-300" onClick={()=>jump((m.wrist![0]+m.wrist![1])*.5)}>Xem mặt đồng hồ</button>}
+  </div>}
   {m.actions.map((k,i)=><div className="flex rounded-md bg-slate-800 p-1" key={i}>
    <button className="px-1 text-cyan-300" onClick={()=>jump(k.at)}>{Math.round(k.at*100)}%</button>
    <select aria-label={'Động tác '+(i+1)} className="bg-slate-800 text-sm px-1 py-1" style={{height:32,minWidth:100}} value={k.pose} onChange={e=>edit(v=>{v.actions[i].pose=e.target.value as Action})}>{Object.entries(actions).map(([id,title])=><option className="bg-slate-900" key={id} value={id}>{title}</option>)}</select>

@@ -3,6 +3,9 @@ export const actions={stand:'Đứng thở',walk:'Bước đi',run:'Chạy',watc
 export type Action=keyof typeof actions
 export type CameraKey={at:number,angle:number,radius:number,height:number,aim:number,pan?:number,fov?:number,cut?:boolean}
 export interface Motion {
+  natural?:boolean
+  focus?:number
+  wrist?:[number,number]
   set:'skyway'
   start:number
   actions:{at:number,pose:Action}[]
@@ -14,6 +17,9 @@ export interface Motion {
 }
 export function checkMotion(m:Motion){
  if(!m||m.set!=='skyway'||!Number.isFinite(m.start)||Math.abs(m.start)>10000)return 'V4 · điểm xuất phát'
+ if(m.natural!=null&&typeof m.natural!=="boolean")return "V4.1 · chuyển động"
+ if(m.focus!=null&&(!Number.isFinite(m.focus)||m.focus<0||m.focus>10))return "V4.1 · độ mờ"
+ if(m.wrist!=null&&(!Array.isArray(m.wrist)||m.wrist.length!==2||!m.wrist.every(Number.isFinite)||m.wrist[0]<0||m.wrist[1]>1||m.wrist[0]>=m.wrist[1]))return "V4.1 · cận đồng hồ"
  for(const keys of [m.actions,m.camera]){
   if(!Array.isArray(keys)||!keys.length||keys.length>80||keys[0]?.at!==0||keys.some((v,i)=>!v||!Number.isFinite(v.at)||v.at>1||(i>0&&v.at<=keys[i-1].at)))return 'V4 · mốc phải tăng dần từ 0 đến 1'
  }
@@ -46,8 +52,8 @@ export function performanceAt(m:Motion,q:number,duration:number){
 }
 export function meter(g:CanvasRenderingContext2D,m:Motion,q:number){
  const kind=m.readout
- if(!kind)return
- const n=mix(m.from??0,m.to??0,smooth(q/(kind==='progress'?.46:kind==='distance'?.56:.8)))
+ if(!kind||(m.natural&&m.wrist&&q>=m.wrist[0]&&q<m.wrist[1]))return
+ const n=mix(m.from??0,m.to??0,smooth(q/(kind==='progress'?.34:kind==='distance'?.48:.8)))
  const labels={steps:'歩数計',goal:'月までの距離',clock:'経過時間',distance:'歩いた距離',progress:'月までの達成率'}
  const number={steps:'0 歩',goal:'384,400 km',clock:Math.floor(n)+' 時間 '+String(Math.floor(n*60)%60).padStart(2,'0')+' 分',distance:Math.round(n)+' km',progress:n.toFixed(3)+' %'}[kind]
  const p=g.canvas.width<g.canvas.height
@@ -61,4 +67,51 @@ export function meter(g:CanvasRenderingContext2D,m:Motion,q:number){
  g.font='900 62px sans-serif';g.fillStyle=kind==='progress'?'#ffbf54':'white';g.fillText(number,30,133,width-46)
  if(kind==='progress'){g.font='bold 31px sans-serif';g.fillStyle='#d6eafb';g.fillText('120 km  /  384,400 km',34,187)}
  g.restore()
+}
+// Symmetric speed ramps preserve travel and make random seeking deterministic.
+export function dynamics(m:Motion,q:number,duration:number){
+ const speed=(p:Action)=>p==='walk'?1.18:p==='run'?2.35:0
+ const keys=m.actions
+ let d=m.start,velocity=speed(keys[0].pose),acceleration=0
+ d+=velocity*q*duration
+ const weights:Partial<Record<Action,number>>={[keys[0].pose]:1}
+ let pose=keys[0].pose,pulse=0
+ for(let i=1;i<keys.length;i++){
+  const a=keys[i-1],b=keys[i],next=keys[i+1]?.at??1
+  const half=Math.max(.00001,Math.min(.265,(b.at-a.at)*duration*.49,(next-b.at)*duration*.49))
+  const dt=(q-b.at)*duration
+  if(dt < -half)break
+  const x=clamp((dt+half)/(2*half)),v=speed(b.pose)-speed(a.pose),s=smooth(x)
+  d+=v*(dt>=half?dt:2*half*x*x*x*(1-.5*x))
+  velocity+=v*s
+  acceleration+=v*3*x*(1-x)/half
+  weights[a.pose]=(weights[a.pose]??0)-s
+  weights[b.pose]=(weights[b.pose]??0)+s
+  if(dt>=0){
+   pose=b.pose
+   pulse=Math.sin(dt*15)*Math.exp(-dt*5)*(b.pose==='startle'?1:b.pose==='kneel'?-.7:.25)
+  }
+ }
+ return {d,velocity,acceleration,pulse,pose,weight:(a:Action)=>weights[a]??0}
+}
+
+// Shape-preserving Hermite interpolation. No tangent is shared across a cut.
+export function tracking(keys:CameraKey[],q:number){
+ let i=0
+ while(keys[i+1]?.at<=q+.000001)i++
+ const a=keys[i],b=keys[i+1]
+ if(!b||b.cut)return lens(keys,q)
+ const interval=b.at-a.at,u=clamp((q-a.at)/interval)
+ function value(key:'angle'|'radius'|'height'|'aim'|'fov'|'pan'){
+  const read=(k:CameraKey)=>k[key]??(key==='fov'?40:0)
+  const slope=(l:CameraKey,r:CameraKey)=>(read(r)-read(l))/(r.at-l.at)
+  const tangent=(j:number)=>{
+   const p=keys[j-1],k=keys[j],n=keys[j+1]
+   if(!p||!n||k.cut||n.cut)return 0
+   const left=slope(p,k),right=slope(k,n)
+   return left*right<=0?0:2*left*right/(left+right)
+  }
+  return mix(read(a),read(b),smooth(u))+interval*u*(1-u)*((1-u)*tangent(i)-u*tangent(i+1))
+ }
+ return {angle:value('angle')*Math.PI/180,radius:value('radius'),height:value('height'),aim:value('aim'),pan:value('pan'),fov:value('fov')}
 }
