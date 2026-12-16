@@ -1,3 +1,4 @@
+import {validCinema,type Cinema} from './cinema'
 import {worlds} from './director'
 export const stages={town:'Phố lúc chạng vạng',skyway:'Cầu không gian',...worlds}
 // All cue times are fractions of spoken beat duration, so dubbing preserves cuts.
@@ -7,6 +8,7 @@ export const actions={jump:'Bật nhảy',toss:'Tung và bắt',show:'Đưa lên
 export type Action=keyof typeof actions
 export type CameraKey={at:number,angle:number,radius:number,height:number,aim:number,pan?:number,fov?:number,cut?:boolean}
 export interface Motion {
+  cinema?:Cinema
   prop?:keyof typeof tools45
   partner?:keyof typeof partners
   gravity?:number
@@ -26,6 +28,7 @@ export interface Motion {
 }
 export function checkMotion(m:Motion){
  if(!m||typeof m.set!=='string'||!Object.prototype.hasOwnProperty.call(stages,m.set)||!Number.isFinite(m.start)||Math.abs(m.start)>10000)return 'V4 · điểm xuất phát'
+ if(m.cinema!==undefined&&!validCinema(m.cinema))return 'V4.6 · thông số máy quay'
  if((m.prop!==undefined&&!Object.keys(tools45).includes(m.prop))||(m.partner!==undefined&&!Object.keys(partners).includes(m.partner))||(m.gravity!==undefined&&![1.62,3.71,9.81].includes(m.gravity))||(m.side!==undefined&&m.side!==1&&m.side!==-1))return 'V4.5 · đạo cụ, bạn đồng hành hoặc trọng lực'
  if(m.life?.rate!==undefined&&![0,.25,.5,1,2].includes(m.life.rate))return 'V4.3 · tốc độ nền'
  if(m.life!==undefined&&(!m.life||!Number.isFinite(m.life.clock)||!Number.isInteger(m.life.crowd??16)||(m.life.crowd??16)<0||(m.life.crowd??16)>16||[m.life.vehicles,m.life.wind,m.life.dog,m.life.lift].some(v=>v!==undefined&&typeof v!=='boolean')))return "V4.2 · kiểm tra bối cảnh"

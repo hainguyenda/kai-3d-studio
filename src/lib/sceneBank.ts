@@ -1,3 +1,4 @@
+import {copyCinema} from './cinema'
 import {checkMotion,stages,type Motion, type Action} from './motion'
 export type Template={name:string,motion:Motion}
 export type Scope='cast'|'all'|'set'|'actions'|'camera'
@@ -24,7 +25,7 @@ defaults.push({name:'Đứng hình giữa phố',motion:{...preset('town',['star
 export function portable(m:Motion):Motion{
  if(checkMotion(m))throw Error('Mẫu chuyển động không hợp lệ')
  const {set,start,natural,focus,build,life,wrist}=m
- return {set,start,natural,focus,gravity:m.gravity,prop:m.prop,partner:m.partner,side:m.side,build:!!build,wrist:wrist?[wrist[0],wrist[1]]:undefined,
+ return {set,start,natural,focus,cinema:copyCinema(m.cinema),gravity:m.gravity,prop:m.prop,partner:m.partner,side:m.side,build:!!build,wrist:wrist?[wrist[0],wrist[1]]:undefined,
  life:life?{clock:life.clock,rate:life.rate,lift:life.lift,wind:life.wind,crowd:life.crowd,dog:life.dog,vehicles:life.vehicles}:undefined,
  actions:m.actions.map(({at,pose})=>({at,pose})),
  camera:m.camera.map(({at,angle,height,aim,radius,fov,pan,cut})=>({at,angle,height,aim,radius,fov,pan,cut:!!cut}))}
@@ -34,7 +35,7 @@ export function transfer(target:Motion,source:Motion,scope:Scope):Motion{
  if(scope==='all')return {...target,...s}
  if(scope==='set')return {...target,set:s.set,start:s.start,life:s.life,build:s.build}
  if(scope==='cast')return {...target,prop:s.prop,partner:s.partner,side:s.side,gravity:s.gravity}
- if(scope==='camera')return {...target,camera:s.camera,focus:s.focus}
+ if(scope==='camera')return {...target,camera:s.camera,focus:s.focus,cinema:s.cinema}
  return {...target,actions:s.actions,wrist:s.wrist,natural:s.natural}
 }
 export function readBank(raw:string):Template[]{

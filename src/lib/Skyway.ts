@@ -1,3 +1,4 @@
+import {cameraMove} from './cinema'
 import {Town} from './Town'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
@@ -339,7 +340,7 @@ export class Skyway{
       batch.setMatrixAt(batch.count++,this.matrix.multiplyMatrices(panel.matrix,part.matrix))
   }
   for(const {batch} of this.batches)batch.instanceMatrix.needsUpdate=true
-  const c=this.cam,a=natural?tracking(m.camera,q):lens(m.camera,q),dist=(fixed?Math.min(6,a.radius):a.radius)*(portrait?1.36:1)
+  const c=this.cam,a=cameraMove(natural?tracking(m.camera,q):lens(m.camera,q),m.cinema,q,duration,portrait,fixed),dist=(fixed?Math.min(6,a.radius):a.radius)*(portrait?1.36:1)
   // Avoid shooting through a wall on imported rear tracking shots.
   if(fixed){
    a.angle=Math.max(-1.05,Math.min(1.05,Math.asin(sin(a.angle))))
@@ -360,9 +361,16 @@ export class Skyway{
    c.position.copy(new T.Vector3(-.068+.11*fraction,.025,focusDistance).applyQuaternion(rot)).add(pos)
    c.up.set(0,1,0).applyQuaternion(rot);c.lookAt(pos);c.fov=36
   }
+  if(!insert&&m.cinema){
+   if(a.roll)c.rotateZ(a.roll)
+   // Interpolate in diopters, so the rack lingers briefly on the subject.
+   focusDistance/=1-a.rack*.88
+  }
   c.updateProjectionMatrix()
-  const amount=natural?(m.focus??4)*(insert?1:1-smooth((dist-3)/5)):0
-  if(natural&&(m.focus??4)>0&&renderer.extensions.has("EXT_color_buffer_float")){
+  const pull=m.cinema?.pull, rack=!insert&&(pull==='near'||pull==='far')
+  const strength=pull==='off'?0:rack?Math.max(7,m.focus??0):(natural||m.cinema?m.focus??4:0)
+  const amount=strength*(insert||rack?1:1-smooth((dist-3)/5))
+  if(strength>0&&renderer.extensions.has("EXT_color_buffer_float")){
     this.focus??=new FocusPass()
     this.focus.draw(renderer,world,c,focusDistance,amount)
   }else renderer.render(world,c)
