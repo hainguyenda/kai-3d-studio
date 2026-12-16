@@ -79,6 +79,7 @@ export interface OceanOptions {
 }
 
 export interface Beat extends Direction, NewBeatFields {
+  motion?: import("./motion").Motion;
   id: string;
   scene: SceneId;
   cameraPreset: CameraPreset;

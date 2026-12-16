@@ -1,4 +1,5 @@
 "use client";
+import {checkMotion,actions as motionActions} from "@/lib/motion";
 import {options,worlds,moves,props,motions,sounds} from "@/lib/director";
 import { useState } from "react";
 import type { Beat, CameraPreset, CharacterAction, Emotion, Episode, HudState, SceneId, Timeline } from "@/lib/types";
@@ -163,7 +164,11 @@ export default function ScriptPanel({ episode, timeline, audios, busyBeat, onCha
                     <textarea className="input ja h-20" value={b.ja_narration} onChange={e => setBeat(i, { ja_narration: e.target.value })} />
                   </div>
                 </div>
-                <div className="mt-2 grid grid-cols-2 gap-2 md:grid-cols-4">
+                {b.motion?<div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                  <span className="text-cyan-300">{b.motion.actions.map(k=>motionActions[k.pose]).join(" → ")}</span>
+                  <span>{b.motion.camera.length} mốc máy quay</span>
+                  <button className="btn-ghost" onClick={()=>onSeekBeat(i)}>Chỉnh dưới khung xem</button>
+                </div>:<>                <div className="mt-2 grid grid-cols-2 gap-2 md:grid-cols-4">
                   <label><span className="label">Cảnh</span>
                     <select className="input" value={b.scene} onChange={e => setBeat(i, { scene: e.target.value as SceneId })}>{SCENES.map(s => <option key={s.id} value={s.id}>{s.vi}</option>)}</select></label>
                   {b.scene==="japanese_street"&&<label className="label">Phố Nhật ban đêm<select className="input" value={b.env?.timeOfDay!=="night"?"other":b.env?.nightBackdrop===false||b.env.showHole!==false||!["front_medium","front_close","wide_street"].includes(b.cameraPreset)||b.platform||b.spacesuit?"classic":"cinema"} onChange={e=>{const cinema=e.target.value==="cinema";setBeat(i,{env:{...b.env,timeOfDay:e.target.value==="other"?"day":"night",nightBackdrop:cinema,...(cinema?{showHole:false}:{})},...(cinema?{cameraPreset:"front_medium",platform:false,spacesuit:false}:{})})}}>
@@ -199,7 +204,7 @@ export default function ScriptPanel({ episode, timeline, audios, busyBeat, onCha
                       ))}
                     </div>
                   ))}
-                </details>
+                </details></>}
               </div>
             );
           })}
@@ -220,6 +225,7 @@ export function validate(ep:Episode){
  b.id??='beat_'+String(i+1).padStart(2,'0')
  if(typeof b.id!=='string'||!b.id.trim()||b.id in {}||b.id==='__full_track__'||seen.has(b.id))fail('ID trùng hoặc sai')
  seen.add(b.id)
+ if(b.motion!==undefined){const err=checkMotion(b.motion);if(err)fail(err);if(!Number.isFinite(b.previewSeconds)||b.previewSeconds!<=0||b.previewSeconds!>600)fail("V4 · thời lượng")}
  if(!SCENES.some(x=>x.id===b.scene))fail('scene '+b.scene)
  if(!CAMERA_PRESETS.includes(b.cameraPreset))fail('cameraPreset '+b.cameraPreset)
  if(!ACTIONS.some(x=>x.id===b.characterAction))fail('characterAction '+b.characterAction)
@@ -243,9 +249,9 @@ export function review(ep:Episode,tl:Timeline){
  const prefixes='front wide side hole|tunnel core|globe|cut|ocean|studio|ny|storm|tsunami|pole|orbit|climate|pendulum|moon|em|sea|glass|infra|strata|elev|solar|mt|ty|ow|flood|wi|st|gt|kola|grav|onsen|sun'.split('|')
  ep.beats.forEach((b,i)=>{
  const n=SCENES.findIndex(s=>s.id===b.scene)-Object.keys(worlds).length
- if(!(prefixes[n]??prefixes[0]).split(' ').includes(b.cameraPreset.split('_')[0]))issues.push('#'+(i+1)+' kiểm tra góc '+b.cameraPreset+' với '+b.scene)
+ if(!b.motion&&!(prefixes[n]??prefixes[0]).split(' ').includes(b.cameraPreset.split('_')[0]))issues.push('#'+(i+1)+' kiểm tra góc '+b.cameraPreset+' với '+b.scene)
  if(b.ja_narration.length>(ep.aspect==='9:16'?52:90))issues.push('#'+(i+1)+' lời dài, cân nhắc tách câu')
- if(i>=4&&ep.beats.slice(i-4,i).every(v=>v.cameraPreset===b.cameraPreset&&v.scene===b.scene))issues.push('#'+(i+1)+' lặp góc máy')
+ if(i>=4&&ep.beats.slice(i-4,i).every(v=>v.motion||b.motion?!!v.motion&&!!b.motion&&JSON.stringify(v.motion.camera)===JSON.stringify(b.motion.camera):v.cameraPreset===b.cameraPreset&&v.scene===b.scene))issues.push('#'+(i+1)+' lặp góc máy')
  if(b.soundEffects?.some(e=>e.at>=tl.durs[i]))issues.push('#'+(i+1)+' âm thanh vượt thời lượng cảnh')
  })
  return issues

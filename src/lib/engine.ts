@@ -1,3 +1,4 @@
+import {Skyway} from "./Skyway";
 import {NightStreet,useNight} from "./NightStreet";
 import {experimentShot,positionShot} from "./DayExperiment";
 import {sets,pose,direct,Gear} from "./stage2";
@@ -70,6 +71,7 @@ export class StudioEngine {
   characterId: CharacterId = "nv2";
   get character(): CharacterLike { return this.characters[this.characterId]; }
   private night = new NightStreet();
+  private skyway?:Skyway;
   private gear=new Gear();
   private fill = new THREE.DirectionalLight(0xffe8cd, 1);
   prefabs: Record<SceneId, ScenePrefab>;
@@ -166,6 +168,12 @@ export class StudioEngine {
     if (want !== this.aspect) this.setResolution(Math.max(this.out.width, this.out.height), want);
     this.last = [ep, tl, t, opts];
     const { ctx, fade } = frameAt(ep, tl, t), beat = ctx.beat, active = this.prefabs[beat.scene] ?? this.prefabs.japanese_street;
+    if(beat.motion){
+      this.skyway??=new Skyway();
+      this.skyway.render(this.renderer,ctx,this.portrait,opts.voiceLevel);
+      this.compositor.draw(this.renderer.domElement,ctx,{showHud:opts.showHud,showSubs:opts.showSubs,fade,image:this.image(beat.imageOverlay?.src),imageMode:beat.imageOverlay?.mode});
+      return;
+    }
     for (const p of Object.values(this.prefabs)) p.root.visible = p === active;
     for (const [id, c] of Object.entries(this.characters)) c.root.visible = id === this.characterId;
     const ch = this.character;
@@ -270,6 +278,7 @@ export class StudioEngine {
 
   dispose(): void {
     this.night.dispose();
+    this.skyway?.dispose();
     this.gear.dispose();
     Object.values(this.prefabs).forEach(p => p.dispose());
     Object.values(this.characters).forEach(c => c.dispose());

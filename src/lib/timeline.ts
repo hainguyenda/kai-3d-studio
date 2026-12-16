@@ -41,8 +41,8 @@ export function frameAt(ep: Episode, tl: Timeline, tRaw: number): Frame {
   let fade = 0;
   if (t < LEAD) fade = 1 - t / LEAD;
   const prev = ep.beats[i - 1], next = ep.beats[i + 1];
-  if (!experimentShot(beat.id) && prev && prev.scene !== beat.scene) fade = Math.max(fade, 1 - lt / 0.35);
-  if (!experimentShot(beat.id) && next && next.scene !== beat.scene) fade = Math.max(fade, 1 - (dur - lt) / 0.25);
+  if (!beat.motion && !experimentShot(beat.id) && prev && prev.scene !== beat.scene) fade = Math.max(fade, 1 - lt / 0.35);
+  if (!beat.motion && !experimentShot(beat.id) && next && next.scene !== beat.scene) fade = Math.max(fade, 1 - (dur - lt) / 0.25);
   const end = tl.starts[n - 1] + tl.durs[n - 1];
   if (t > end) fade = Math.max(fade, (t - end) / (tl.total - end));
   return { ctx: { t, beat, index: i, lt, lp, hud, hudSeconds }, fade: clamp(fade) };

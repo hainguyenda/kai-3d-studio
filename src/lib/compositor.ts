@@ -1,3 +1,4 @@
+import {meter} from "./motion";
 import {experimentShot,drawExperiment} from "./DayExperiment";
 import type { FrameCtx } from "./types";
 import { clamp, easeOut, formatDepth, formatHudTime, formatSpeed } from "./math";
@@ -69,6 +70,7 @@ export class Compositor {
     const s = this.s;
     const P9 = this.portrait, mode = o.imageMode ?? "fullscreen_kenburns";
     this.cardBottom = 0;
+    if(ctx.beat.motion && o.showHud)meter(g,ctx.beat.motion,ctx.lp)
     if (o.image) {
       if (P9 && mode === "pip_right") this.portraitCard(1920 - 960 - 90, 210, 960, 560, () => drawBeatImageOverlay(g, o.image!, mode, clamp(ctx.lp)));
       else { g.save(); g.scale(s, s); drawBeatImageOverlay(g, o.image, mode, clamp(ctx.lp), W / s, H / s); g.restore(); }

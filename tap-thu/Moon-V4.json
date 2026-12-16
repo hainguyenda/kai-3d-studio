@@ -1,0 +1,787 @@
+{
+  "title": "月まで徒歩で？ 24時間後のカイ",
+  "title_vi": "Đi bộ lên Mặt Trăng · 24 giờ đầu",
+  "aspect": "16:9",
+  "beats": [
+    {
+      "id": "lunar_1",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "curious",
+      "hideHud": true,
+      "previewSeconds": 3.6,
+      "ja_narration": "この靴で、月まで歩けるかな？",
+      "vi_note": "Đôi giày này đi tới Mặt Trăng nổi không?",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "skyway",
+        "start": 0,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "walk"
+          },
+          {
+            "at": 0.55,
+            "pose": "stand"
+          },
+          {
+            "at": 0.72,
+            "pose": "look"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 48,
+            "radius": 1.25,
+            "height": 0.23,
+            "aim": 0.27,
+            "pan": 0,
+            "fov": 38
+          },
+          {
+            "at": 0.42,
+            "angle": 24,
+            "radius": 1.46,
+            "height": 0.35,
+            "aim": 0.34
+          },
+          {
+            "at": 1,
+            "angle": 6,
+            "radius": 2.94,
+            "height": 1.36,
+            "aim": 1.48,
+            "pan": 0.42,
+            "fov": 36
+          }
+        ]
+      },
+      "soundEffects": [
+        {
+          "name": "tick",
+          "at": 0.45,
+          "volume": 0.23
+        },
+        {
+          "name": "tick",
+          "at": 0.93,
+          "volume": 0.23
+        }
+      ]
+    },
+    {
+      "id": "lunar_2",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "confident",
+      "hideHud": true,
+      "previewSeconds": 3.7,
+      "ja_narration": "歩数計をゼロにして、準備完了！",
+      "vi_note": "Đưa máy đếm bước về 0. Sẵn sàng!",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "skyway",
+        "start": 2.3364,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "stand"
+          },
+          {
+            "at": 0.12,
+            "pose": "watch"
+          },
+          {
+            "at": 0.77,
+            "pose": "look"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": -48,
+            "radius": 2.57,
+            "height": 1.87,
+            "aim": 1.35
+          },
+          {
+            "at": 0.64,
+            "angle": -22,
+            "radius": 1.87,
+            "height": 1.76,
+            "aim": 1.48,
+            "pan": 0.27
+          },
+          {
+            "at": 1,
+            "angle": -18,
+            "radius": 2.17,
+            "height": 1.68,
+            "aim": 1.57,
+            "pan": 0.25
+          }
+        ],
+        "readout": "steps"
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 1.29,
+          "volume": 0.23
+        }
+      ]
+    },
+    {
+      "id": "lunar_3",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 5,
+      "ja_narration": "えっ、道まで出てきた！　あれが全部、月まで続いてるの？",
+      "vi_note": "Đường hiện ra rồi! Con đường này kéo dài tới tận Mặt Trăng sao?",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "skyway",
+        "start": 2.3364,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "look"
+          },
+          {
+            "at": 0.42,
+            "pose": "startle"
+          },
+          {
+            "at": 0.73,
+            "pose": "look"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 146,
+            "radius": 2.7,
+            "height": 1.46,
+            "aim": 1.69
+          },
+          {
+            "at": 0.45,
+            "angle": 174,
+            "radius": 4.8,
+            "height": 1.86,
+            "aim": 1.93,
+            "pan": -0.57,
+            "fov": 48
+          },
+          {
+            "at": 1,
+            "angle": 184,
+            "radius": 8.3,
+            "height": 3.37,
+            "aim": 2.5,
+            "pan": -0.48,
+            "fov": 52
+          }
+        ],
+        "build": true
+      },
+      "soundEffects": [
+        {
+          "name": "whoosh",
+          "at": 0.35,
+          "volume": 0.23
+        },
+        {
+          "name": "sparkle",
+          "at": 2.6,
+          "volume": 0.23
+        }
+      ]
+    },
+    {
+      "id": "lunar_4",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "confident",
+      "hideHud": true,
+      "previewSeconds": 4.3,
+      "ja_narration": "ゴールまで、三十八万四千四百キロ。よーい、スタート！",
+      "vi_note": "Đích đến cách 384.400 km. Chuẩn bị, chạy!",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "skyway",
+        "start": 2.3364,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "look"
+          },
+          {
+            "at": 0.39,
+            "pose": "brace"
+          },
+          {
+            "at": 0.68,
+            "pose": "run"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 183,
+            "radius": 6.45,
+            "height": 2.02,
+            "aim": 1.9,
+            "pan": -0.5
+          },
+          {
+            "at": 0.55,
+            "angle": 176,
+            "radius": 4.4,
+            "height": 1.48,
+            "aim": 1.41
+          },
+          {
+            "at": 0.56,
+            "angle": 54,
+            "radius": 3.36,
+            "height": 0.65,
+            "aim": 1,
+            "pan": 0,
+            "fov": 43,
+            "cut": true
+          },
+          {
+            "at": 1,
+            "angle": 98,
+            "radius": 3.95,
+            "height": 0.46,
+            "aim": 0.92,
+            "pan": -0.45
+          }
+        ],
+        "readout": "goal"
+      },
+      "soundEffects": [
+        {
+          "name": "boom",
+          "at": 2.93,
+          "volume": 0.23
+        }
+      ]
+    },
+    {
+      "id": "lunar_5",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 4.2,
+      "ja_narration": "最初の一時間は、時速五キロで順調です。",
+      "vi_note": "Giờ đầu đi đều với tốc độ 5 km/h.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "skyway",
+        "start": 5.57,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "run"
+          },
+          {
+            "at": 0.22,
+            "pose": "walk"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 104,
+            "radius": 4.18,
+            "height": 1.02,
+            "aim": 1,
+            "pan": -0.52
+          },
+          {
+            "at": 0.61,
+            "angle": 58,
+            "radius": 3.89,
+            "height": 1.45,
+            "aim": 1.14,
+            "pan": -0.62
+          },
+          {
+            "at": 1,
+            "angle": 20,
+            "radius": 3.45,
+            "height": 1.33,
+            "aim": 1.17,
+            "pan": -0.5
+          }
+        ],
+        "readout": "clock",
+        "from": 0,
+        "to": 1
+      }
+    },
+    {
+      "id": "lunar_6",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "curious",
+      "hideHud": true,
+      "previewSeconds": 4.7,
+      "ja_narration": "ところが、何時間歩いても、月が大きくならないんです。",
+      "vi_note": "Đi hàng giờ mà Mặt Trăng chẳng lớn hơn chút nào.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "skyway",
+        "start": 11.60708,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "walk"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 173,
+            "radius": 3.3,
+            "height": 1.7,
+            "aim": 1.65,
+            "pan": -0.3
+          },
+          {
+            "at": 0.65,
+            "angle": 193,
+            "radius": 15,
+            "height": 6.5,
+            "aim": 1.4,
+            "pan": 0,
+            "fov": 47
+          },
+          {
+            "at": 1,
+            "angle": 201,
+            "radius": 28,
+            "height": 11,
+            "aim": 1.6,
+            "pan": 0,
+            "fov": 52
+          }
+        ],
+        "readout": "clock",
+        "from": 1,
+        "to": 23
+      },
+      "soundEffects": [
+        {
+          "name": "whoosh",
+          "at": 1.37,
+          "volume": 0.23
+        }
+      ]
+    },
+    {
+      "id": "lunar_7",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "sweating",
+      "hideHud": true,
+      "previewSeconds": 4,
+      "ja_narration": "ついに二十四時間。もう、足が棒です。",
+      "vi_note": "Đủ 24 giờ. Chân mình cứng đờ rồi.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "skyway",
+        "start": 17.15308,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "walk"
+          },
+          {
+            "at": 0.56,
+            "pose": "tired"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": -102,
+            "radius": 2.04,
+            "height": 0.42,
+            "aim": 0.54,
+            "pan": 0.25
+          },
+          {
+            "at": 0.41,
+            "angle": -83,
+            "radius": 2.67,
+            "height": 0.8,
+            "aim": 0.84
+          },
+          {
+            "at": 0.42,
+            "angle": -16,
+            "radius": 3.62,
+            "height": 1.55,
+            "aim": 1.12,
+            "pan": -0.63,
+            "fov": 41,
+            "cut": true
+          },
+          {
+            "at": 1,
+            "angle": 4,
+            "radius": 2.73,
+            "height": 1.7,
+            "aim": 1.34,
+            "pan": -0.49
+          }
+        ],
+        "readout": "clock",
+        "from": 23,
+        "to": 24
+      }
+    },
+    {
+      "id": "lunar_8",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 4.3,
+      "ja_narration": "休まず歩いた距離は百二十キロ。結構進んだよね？",
+      "vi_note": "Đi liên tục được 120 km. Chắc cũng khá xa rồi nhỉ?",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "skyway",
+        "start": 19.79628,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "tired"
+          },
+          {
+            "at": 0.17,
+            "pose": "watch"
+          },
+          {
+            "at": 0.65,
+            "pose": "cheer"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 28,
+            "radius": 3.16,
+            "height": 1.75,
+            "aim": 1.13,
+            "pan": -0.65
+          },
+          {
+            "at": 0.57,
+            "angle": 1,
+            "radius": 2.23,
+            "height": 1.85,
+            "aim": 1.51,
+            "pan": -0.48
+          },
+          {
+            "at": 1,
+            "angle": -12,
+            "radius": 3.8,
+            "height": 1.38,
+            "aim": 1.2,
+            "pan": -0.68
+          }
+        ],
+        "readout": "distance",
+        "from": 0,
+        "to": 120
+      },
+      "soundEffects": [
+        {
+          "name": "sparkle",
+          "at": 2.68,
+          "volume": 0.23
+        }
+      ]
+    },
+    {
+      "id": "lunar_9",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "shocked",
+      "hideHud": true,
+      "previewSeconds": 4.8,
+      "ja_narration": "えっ、たったの、零点零三一パーセント！？",
+      "vi_note": "Hả, mới được 0,031% thôi sao!?",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "skyway",
+        "start": 19.79628,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "watch"
+          },
+          {
+            "at": 0.42,
+            "pose": "startle"
+          },
+          {
+            "at": 0.79,
+            "pose": "kneel"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 17,
+            "radius": 3.87,
+            "height": 1.56,
+            "aim": 1.16,
+            "pan": -0.74
+          },
+          {
+            "at": 0.42,
+            "angle": 8,
+            "radius": 3.5,
+            "height": 1.45,
+            "aim": 1.17,
+            "pan": -0.74
+          },
+          {
+            "at": 0.52,
+            "angle": 2,
+            "radius": 1.75,
+            "height": 1.68,
+            "aim": 1.7,
+            "pan": -0.45,
+            "fov": 37
+          },
+          {
+            "at": 0.72,
+            "angle": 2,
+            "radius": 1.75,
+            "height": 1.68,
+            "aim": 1.7,
+            "pan": -0.45,
+            "fov": 37
+          },
+          {
+            "at": 1,
+            "angle": -7,
+            "radius": 3.02,
+            "height": 1.12,
+            "aim": 0.92,
+            "pan": -0.66,
+            "fov": 43
+          }
+        ],
+        "readout": "progress",
+        "from": 0,
+        "to": 0.031
+      },
+      "soundEffects": [
+        {
+          "name": "scratch",
+          "at": 1.95,
+          "volume": 0.23
+        },
+        {
+          "name": "boing",
+          "at": 3.8,
+          "volume": 0.23
+        }
+      ]
+    },
+    {
+      "id": "lunar_10",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "curious",
+      "hideHud": true,
+      "previewSeconds": 4.2,
+      "ja_narration": "ちょっと待って。帰りも歩くんだっけ？",
+      "vi_note": "Khoan đã. Lúc về cũng phải đi bộ sao?",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "skyway",
+        "start": 19.79628,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "kneel"
+          },
+          {
+            "at": 0.54,
+            "pose": "look"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 165,
+            "radius": 4,
+            "height": 1.26,
+            "aim": 1.14,
+            "pan": -0.53
+          },
+          {
+            "at": 0.4,
+            "angle": 182,
+            "radius": 6,
+            "height": 1.56,
+            "aim": 1.4,
+            "pan": -0.36
+          },
+          {
+            "at": 1,
+            "angle": 189,
+            "radius": 16,
+            "height": 4.5,
+            "aim": 1.7,
+            "pan": 0,
+            "fov": 46
+          }
+        ]
+      },
+      "soundEffects": [
+        {
+          "name": "tick",
+          "at": 2.1,
+          "volume": 0.23
+        }
+      ]
+    }
+  ]
+}

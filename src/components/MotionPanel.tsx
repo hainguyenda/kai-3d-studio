@@ -1,0 +1,45 @@
+import {actions,checkMotion,type Motion,type Action} from '@/lib/motion'
+import {useState} from 'react'
+
+type Props={motion:Motion,save:(v:Motion)=>void,jump:(q:number)=>void,disabled:boolean,progress:number}
+export default function MotionPanel({motion:m,save,jump,disabled,progress}:Props){
+ const [warning,report]=useState('')
+ function edit(f:(v:Motion)=>void){
+  const v=structuredClone(m);f(v)
+  const problem=checkMotion(v);report(problem||'')
+  if(!problem)save(v)
+ }
+ const units=[['angle','Góc xoay',-360,360,1],['radius','Khoảng cách',.25,70,.05],['height','Độ cao',.1,32,.05],['aim','Tầm nhìn',0,15,.05],['pan','Lệch ngang',-5,5,.05],['fov','Góc rộng',15,90,1]] as const
+ const index=m.camera.reduce((r,c,i)=>c.at<=progress+.0001?i:r,0)
+ const lens=m.camera[index]
+ function insert(track:'actions'|'camera'){
+  edit(v=>{
+   const list=v[track],at=Math.round(progress*1000)/1000
+   if(list.some(k=>Math.abs(k.at-at)<.001))return
+   const next=list.findIndex(k=>k.at>at),i=next<0?list.length:next
+   if(track==='actions')v.actions.splice(i,0,{...v.actions[i-1],at});else v.camera.splice(i,0,{...v.camera[i-1],at,cut:false})
+  })
+ }
+ return <fieldset disabled={disabled} className="panel space-y-3 text-xs">
+  <div className="flex justify-between"><b className="text-orange-400">CHUYỂN ĐỘNG V4 · CẦU KHÔNG GIAN</b><span>{Math.round(progress*100)}% cảnh</span></div>
+  <div className="flex flex-wrap items-center gap-2">
+  {m.actions.map((k,i)=><div className="flex rounded-md bg-slate-800 p-1" key={i}>
+   <button className="px-1 text-cyan-300" onClick={()=>jump(k.at)}>{Math.round(k.at*100)}%</button>
+   <select aria-label={'Động tác '+(i+1)} className="bg-slate-800 text-sm px-1 py-1" style={{height:32,minWidth:100}} value={k.pose} onChange={e=>edit(v=>{v.actions[i].pose=e.target.value as Action})}>{Object.entries(actions).map(([id,title])=><option className="bg-slate-900" key={id} value={id}>{title}</option>)}</select>
+   {i>0&&<button className="px-1" aria-label="Xoá động tác" onClick={()=>edit(v=>v.actions.splice(i,1))}>×</button>}
+  </div>)}
+  <button className="btn-ghost text-xs" onClick={()=>insert('actions')}>+ Động tác</button></div>
+  <div className="flex flex-wrap items-center gap-2"><span>Máy quay</span>
+   {m.camera.map((k,i)=><button key={i} onClick={()=>jump(k.at)} className={i===index?'btn':'btn-ghost'}>{k.cut?'✂ ':''}{Math.round(k.at*100)}%</button>)}
+   <button className="btn-ghost" onClick={()=>insert('camera')}>+ Mốc</button>
+   {index>0&&<><label><input type="checkbox" checked={!!lens.cut} onChange={e=>edit(v=>{v.camera[index].cut=e.target.checked})}/> Cắt thẳng</label><button onClick={()=>edit(v=>v.camera.splice(index,1))}>Xoá mốc</button></>}
+  </div>
+  <div className="grid grid-cols-2 gap-x-5 gap-y-2 md:grid-cols-3">{units.map(([key,title,min,max,step])=>{
+   const value=lens[key]??(key==='fov'?40:0)
+   return <label key={key}>{title} <span className="float-right text-orange-300">{value}</span>
+   <input className="block w-full accent-orange-400" type="range" value={value} min={min} max={max} step={step} onChange={e=>edit(v=>{v.camera[index][key]=Number(e.target.value)})}/></label>
+  })}</div>
+  <p className="text-studio-muted">Kéo thanh thời gian, rồi thêm động tác hoặc mốc máy quay. Bấm vào phần trăm để xem vị trí đã đặt. Mốc tự co giãn theo giọng đọc.</p>
+  {warning&&<p role="alert">{warning}</p>}
+ </fieldset>
+}

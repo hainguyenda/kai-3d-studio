@@ -18,6 +18,7 @@ interface Props {
   onHud(v: boolean): void;
   onSubs(v: boolean): void;
   beatLabel: string;
+  motion?: boolean;
   character: CharacterId;
   onCharacter(id: CharacterId): void;
   aspect: AspectRatio;
@@ -27,7 +28,7 @@ interface Props {
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-export default function PreviewPanel({ canvasRef, ready, loadingText, playing, time, total, showHud, showSubs, onPlay, onPause, onSeek, onHud, onSubs, beatLabel, character, onCharacter, aspect, onAspect, disabled }: Props) {
+export default function PreviewPanel({ motion, canvasRef, ready, loadingText, playing, time, total, showHud, showSubs, onPlay, onPause, onSeek, onHud, onSubs, beatLabel, character, onCharacter, aspect, onAspect, disabled }: Props) {
   const [safe,setSafe]=useState(false);
   return (
     <section className="panel">
@@ -52,12 +53,12 @@ export default function PreviewPanel({ canvasRef, ready, loadingText, playing, t
         {playing ? <button className="btn" onClick={onPause}>⏸ Dừng</button> : <button className="btn" disabled={!ready} onClick={onPlay}>▶ Phát</button>}
         <span className="font-mono text-sm text-studio-muted">{fmt(time)} / {fmt(total)}</span>
         <span className="text-xs text-studio-muted">{beatLabel}</span>
-        <label className="ml-auto flex items-center gap-1 text-sm">Nhân vật
+        {motion?<span className="ml-auto text-xs text-cyan-300">Kai · V4</span>:<label className="ml-auto flex items-center gap-1 text-sm">Nhân vật
           <select className="input w-auto py-1 text-sm" value={character} onChange={e => onCharacter(e.target.value as CharacterId)}>
             <option value="nv2">Kai-kun (mặc định)</option>
             <option value="nv1">NV1 – cũ</option>
           </select>
-        </label>
+        </label>}
         <label className="flex items-center gap-1 text-sm"><input type="checkbox" checked={showHud} onChange={e => onHud(e.target.checked)} /> HUD</label>
         <label className="flex items-center gap-1 text-sm"><input type="checkbox" checked={showSubs} onChange={e => onSubs(e.target.checked)} /> Phụ đề</label>
       </div>

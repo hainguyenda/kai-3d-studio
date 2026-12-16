@@ -85,7 +85,7 @@ export function makeEarth(radius: number, disposables: { dispose(): void }[]): T
 }
 
 /** ảnh bề mặt Mặt Trăng tự sinh (biển tối + hố sáng) cho quả cầu nhìn từ xa */
-function moonGlobeTexture(): THREE.CanvasTexture {
+export function moonGlobeTexture(): THREE.CanvasTexture {
   const W = 1024, H = 512;
   return canvasTex(W, H, g => {
     const img = g.createImageData(W, H);

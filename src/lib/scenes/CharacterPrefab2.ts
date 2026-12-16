@@ -16,6 +16,7 @@ const HEAD_R = 0.31, HEAD_Y = 0.31;
  */
 export class CharacterPrefab2 implements CharacterLike {
   root = new THREE.Group();
+  get joints(){return {body:this.body,head:this.head,legs:[this.legL,this.legR],arms:[this.armL,this.armR]}}
   private body = new THREE.Group();
   private head = new THREE.Group();
   private armL = new THREE.Group();
