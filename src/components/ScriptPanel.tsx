@@ -1,4 +1,5 @@
 "use client";
+import {direct49,recipes} from "@/lib/direct49";
 import {expand47} from "@/lib/sceneBank";
 import {checkMotion,actions as motionActions} from "@/lib/motion";
 import {options,worlds,moves,props,motions,sounds} from "@/lib/director";
@@ -223,6 +224,8 @@ export function validate(ep:Episode){
  ep.beats.forEach((b,i)=>{
  const fail=(s:string)=>problems.push('#'+(i+1)+' '+s)
  if(!b||typeof b!=='object'){fail('beat không hợp lệ');return}
+ if(b.intent49!==undefined&&!Object.hasOwnProperty.call(recipes,b.intent49))fail("intent49")
+ if(b.lock49!==undefined&&typeof b.lock49!=="boolean")fail("lock49")
  b.id??='beat_'+String(i+1).padStart(2,'0')
  if(typeof b.id!=='string'||!b.id.trim()||b.id in {}||b.id==='__full_track__'||seen.has(b.id))fail('ID trùng hoặc sai')
  seen.add(b.id)
@@ -242,6 +245,7 @@ export function validate(ep:Episode){
  if(b.sfx&&(!Array.isArray(b.sfx)||b.sfx.some(v=>!v||typeof v.text!=="string")))fail('sfx')
  })
  if(problems.length)throw Error(problems.join(' • '))
+ if(ep.auto49===true){ep.beats=direct49(ep).beats;delete ep.auto49}
 }
 export function review(ep:Episode,tl:Timeline){
  const issues:string[]=[]

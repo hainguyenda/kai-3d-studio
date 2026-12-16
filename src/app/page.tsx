@@ -35,7 +35,9 @@ import {tools45,partners,type Motion} from "@/lib/motion";
 import lunar46 from "../../tap-thu/Moon-V46.json";
 import CinemaPanel from "@/components/CinemaPanel";
 import tour47 from "../../tap-thu/Worlds-V47.json";
-const isV47=typeof window!=="undefined" && window.location.pathname.replace(/\/$/,"")==="/v47";
+import Review49 from "@/components/Review49";
+const isV49=typeof window!=="undefined" && window.location.pathname.replace(/\/$/,"")==="/v49";
+const isV47=isV49||typeof window!=="undefined" && window.location.pathname.replace(/\/$/,"")==="/v47";
 const touring=isV47&&new URLSearchParams(window.location.search).get("tour")==="1"
 const isV46=isV47||typeof window!=="undefined" && window.location.pathname.replace(/\/$/,"")==="/v46";
 const isV45=isV46||typeof window!=="undefined" && window.location.pathname.replace(/\/$/,"")==="/v45";
@@ -44,7 +46,7 @@ const isV42=isV43||typeof window!=="undefined" && window.location.pathname.repla
 const isV41=isV42||typeof window!=="undefined" && window.location.pathname.replace(/\/$/,"")==="/v41";
 const isV4=isV41||typeof window!=="undefined" && window.location.pathname.replace(/\/$/,"")==="/v4";
 const previewSize=isV4?960:1920;
-const prefix = touring ? "kai.motion.v47.tour" : isV47 ? "kai.motion.v47" : isV46 ? "kai.motion.v46" : isV45 ? "kai.motion.v45" : isV43 ? "kai.motion.v43" : isV42 ? "kai.motion.v42" : isV41 ? "kai.motion.v41" : isV4 ? "kai.motion.v4" : isDay12 ? "kai.day12.v3" : "moshimo";
+const prefix = isV49 ? (touring?"kai.motion.v49.tour":"kai.motion.v49") : touring ? "kai.motion.v47.tour" : isV47 ? "kai.motion.v47" : isV46 ? "kai.motion.v46" : isV45 ? "kai.motion.v45" : isV43 ? "kai.motion.v43" : isV42 ? "kai.motion.v42" : isV41 ? "kai.motion.v41" : isV4 ? "kai.motion.v4" : isDay12 ? "kai.day12.v3" : "moshimo";
 const LS_EPISODE = prefix + ".episode.v1", LS_VOICE = prefix + ".voice.v1", LS_CHAR = prefix + ".character.v1";
 const initialScript = touring ? tour47 as Episode : isV46 ? lunar46 as Episode : isV45 ? lunar45 as Episode : isV42 ? lunar42 as Episode : isV41 ? lunar41 as Episode : isV4 ? lunar as Episode : isDay12 ? day12 as Episode : DEMO_EPISODE;
 const load = <T,>(key: string, fallback: T): T => {
@@ -411,7 +413,7 @@ export default function StudioPage() {
   return (
     <main className="mx-auto max-w-[1500px] px-4 py-5">
       <header className="mb-4 flex flex-wrap items-end gap-3">
-        <h1 className="text-2xl font-black">Kai 3D Studio <span className="text-orange-400">{hydrated&&isV47?"4.7 · Thư viện thế giới":hydrated&&isV46?"4.6 · Máy quay điện ảnh":hydrated&&isV45?"4.5 · Diễn xuất":hydrated&&isV43?"4.3 · Thư viện cảnh":hydrated&&isV42?"4.2 · Phố chuyển động":hydrated&&isV41?"4.1 · Bản thử":hydrated&&isV4?"4.0 · Bản thử":"3.0"}</span></h1>
+        <h1 className="text-2xl font-black">Kai 3D Studio <span className="text-orange-400">{hydrated&&isV49?"4.9 · Đạo diễn tự động":hydrated&&isV47?"4.7 · Thư viện thế giới":hydrated&&isV46?"4.6 · Máy quay điện ảnh":hydrated&&isV45?"4.5 · Diễn xuất":hydrated&&isV43?"4.3 · Thư viện cảnh":hydrated&&isV42?"4.2 · Phố chuyển động":hydrated&&isV41?"4.1 · Bản thử":hydrated&&isV4?"4.0 · Bản thử":"3.0"}</span></h1>
         <p className="text-sm text-studio-muted">{hydrated&&isV47?"18 bối cảnh · "+episode.title_vi:hydrated&&isV43?"10 bối cảnh · "+episode.title_vi:hydrated&&isV42?"Đi bộ lên Mặt Trăng · Từ cửa nhà đến vũ trụ":hydrated&&isV4?"Đi bộ lên Mặt Trăng · Xem thử 540p · Kai V4 · Chỉnh chuyển động dưới khung hình":"Kịch bản song ngữ → giọng Nhật tự động → hình 3D + HUD + phụ đề → MP4 1080p ngang 16:9 hoặc dọc 9:16 (Shorts / Reels / TikTok)"}</p>
         <a href={hydrated && isDay12 ? "/" : "/v3"} target="_blank" rel="noopener" className="btn ml-auto">
           {hydrated && isDay12 ? "Mở studio chính" : "V3 · Một ngày 12 tiếng"}
@@ -425,6 +427,7 @@ export default function StudioPage() {
           }}>{hydrated&&touring?"Đặt lại 8 cảnh":hydrated&&isV43?"Mẫu Mặt Trăng":"Nạp lại tập mẫu"}</button>
       </header>
       <fieldset disabled={working||exporting||playing||!!genProgress||!!busyBeat} className="mb-4 rounded-xl border border-studio-line bg-black/20 p-3 text-sm">
+        {hydrated&&isV49&&<Review49 ep={episode} tl={timeline} save={e=>{onEpisodeChange(e);setVideo(null)}} seek={onSeekBeat}/>}
         <div className="flex flex-wrap items-center gap-2">
           {hydrated&&isV47&&<a className="btn" style={{background:"#79e7d6",color:"#0a1926"}} href={touring?window.location.pathname:window.location.pathname+"?tour=1"} target="_blank" rel="noopener">{touring?"↗ Về dự án chính":"▶ Thử 8 cảnh V4.7"}</a>}
           <button className="btn" onClick={saveProject}>Lưu dự án .kai</button>

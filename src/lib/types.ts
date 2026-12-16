@@ -79,6 +79,7 @@ export interface OceanOptions {
 }
 
 export interface Beat extends Direction, NewBeatFields {
+  intent49?: import("./direct49").Intent; lock49?:boolean;
   motion?: import("./motion").Motion;
   id: string;
   scene: SceneId;
@@ -128,6 +129,7 @@ export const aspectOf = (ep: { aspect?: string }): AspectRatio =>
   String(ep.aspect ?? "").replace(/\s/g, "").replace("/", ":") === "9:16" ? "9:16" : "16:9";
 
 export interface Episode {
+  auto49?:boolean;
   title: string;
   /** "16:9" (mặc định) hoặc "9:16" cho video dọc */
   aspect?: AspectRatio;
