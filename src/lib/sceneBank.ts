@@ -1,6 +1,6 @@
 import {checkMotion,stages,type Motion, type Action} from './motion'
 export type Template={name:string,motion:Motion}
-export type Scope='all'|'set'|'actions'|'camera'
+export type Scope='cast'|'all'|'set'|'actions'|'camera'
 export function preset(set:Motion['set'],poses:Action[]=['stand','scan'],angle=18):Motion{
  return {set,start:0,natural:true,focus:2,actions:poses.map((pose,i)=>({pose,at:i/poses.length})),
   camera:[{at:0,angle:-angle,height:1.45,radius:4.7,aim:1.17},{at:1,angle,height:1.52,radius:3.3,aim:1.28}]}
@@ -24,7 +24,7 @@ defaults.push({name:'Đứng hình giữa phố',motion:{...preset('town',['star
 export function portable(m:Motion):Motion{
  if(checkMotion(m))throw Error('Mẫu chuyển động không hợp lệ')
  const {set,start,natural,focus,build,life,wrist}=m
- return {set,start,natural,focus,build:!!build,wrist:wrist?[wrist[0],wrist[1]]:undefined,
+ return {set,start,natural,focus,gravity:m.gravity,prop:m.prop,partner:m.partner,side:m.side,build:!!build,wrist:wrist?[wrist[0],wrist[1]]:undefined,
  life:life?{clock:life.clock,rate:life.rate,lift:life.lift,wind:life.wind,crowd:life.crowd,dog:life.dog,vehicles:life.vehicles}:undefined,
  actions:m.actions.map(({at,pose})=>({at,pose})),
  camera:m.camera.map(({at,angle,height,aim,radius,fov,pan,cut})=>({at,angle,height,aim,radius,fov,pan,cut:!!cut}))}
@@ -33,6 +33,7 @@ export function transfer(target:Motion,source:Motion,scope:Scope):Motion{
  const s=portable(source)
  if(scope==='all')return {...target,...s}
  if(scope==='set')return {...target,set:s.set,start:s.start,life:s.life,build:s.build}
+ if(scope==='cast')return {...target,prop:s.prop,partner:s.partner,side:s.side,gravity:s.gravity}
  if(scope==='camera')return {...target,camera:s.camera,focus:s.focus}
  return {...target,actions:s.actions,wrist:s.wrist,natural:s.natural}
 }
@@ -44,3 +45,16 @@ export function readBank(raw:string):Template[]{
   return {name:v.name.trim(),motion:portable(v.motion)}
  })
 }
+
+export const scenes45:Template[]=[
+ ['Tung bóng cùng Pochi','shibuya_crossing','toss','ball','dog',9.81],
+ ['Thử nhảy trên Mặt Trăng','skyway','jump','none','none',1.62],
+ ['Tra bản đồ cùng bạn','future_city','show','phone','friend',9.81],
+ ['Trao lời cảm ơn','japanese_home','bow','parcel','guide',9.81],
+ ['Chỉ đường đến ga','shinkansen','point','none','friend',9.81],
+ ['Kiểm tra bình nước','town','show','water','dog',9.81]
+].map(([name,set,pose,prop,partner,gravity])=>({name:String(name),motion:{
+ ...preset(set as Motion['set'],[pose as Action]),prop:prop as Motion['prop'],partner:partner as Motion['partner'],gravity:Number(gravity),side:-1 as const,
+ actions:[{at:0,pose:'stand' as const},{at:.14,pose:pose as Action},{at:.79,pose:pose==='jump'?'cheer' as const:pose==='bow'?'stand' as const:'scan' as const}],
+ camera:[{at:0,angle:-9,radius:4.65,height:1.45,aim:1.14,pan:-.16},{at:1,angle:13,radius:4.05,height:1.23,aim:1.12,pan:-.12}]
+}}))

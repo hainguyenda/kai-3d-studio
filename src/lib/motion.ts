@@ -1,10 +1,16 @@
 import {worlds} from './director'
 export const stages={town:'Phố lúc chạng vạng',skyway:'Cầu không gian',...worlds}
 // All cue times are fractions of spoken beat duration, so dubbing preserves cuts.
-export const actions={wave:'Vẫy chào',greet:'Chào cún',scan:'Nhìn hai phía',stand:'Đứng thở',walk:'Bước đi',run:'Chạy',watch:'Nhìn đồng hồ',look:'Ngước nhìn',brace:'Lấy đà',tired:'Đuối sức',startle:'Giật mình',kneel:'Khuỵu gối',cheer:'Ăn mừng'}
+export const tools45={none:'Tay không',ball:'Bóng cam',parcel:'Hộp quà',phone:'Điện thoại',water:'Bình nước'}
+export const partners={none:'Một mình',dog:'Pochi',friend:'Bạn đội mũ',guide:'Hướng dẫn viên'}
+export const actions={jump:'Bật nhảy',toss:'Tung và bắt',show:'Đưa lên xem',bow:'Cúi chào',point:'Chỉ hướng',wave:'Vẫy chào',greet:'Chào cún',scan:'Nhìn hai phía',stand:'Đứng thở',walk:'Bước đi',run:'Chạy',watch:'Nhìn đồng hồ',look:'Ngước nhìn',brace:'Lấy đà',tired:'Đuối sức',startle:'Giật mình',kneel:'Khuỵu gối',cheer:'Ăn mừng'}
 export type Action=keyof typeof actions
 export type CameraKey={at:number,angle:number,radius:number,height:number,aim:number,pan?:number,fov?:number,cut?:boolean}
 export interface Motion {
+  prop?:keyof typeof tools45
+  partner?:keyof typeof partners
+  gravity?:number
+  side?:1|-1
   natural?:boolean
   focus?:number
   wrist?:[number,number]
@@ -20,6 +26,7 @@ export interface Motion {
 }
 export function checkMotion(m:Motion){
  if(!m||typeof m.set!=='string'||!Object.prototype.hasOwnProperty.call(stages,m.set)||!Number.isFinite(m.start)||Math.abs(m.start)>10000)return 'V4 · điểm xuất phát'
+ if((m.prop!==undefined&&!Object.keys(tools45).includes(m.prop))||(m.partner!==undefined&&!Object.keys(partners).includes(m.partner))||(m.gravity!==undefined&&![1.62,3.71,9.81].includes(m.gravity))||(m.side!==undefined&&m.side!==1&&m.side!==-1))return 'V4.5 · đạo cụ, bạn đồng hành hoặc trọng lực'
  if(m.life?.rate!==undefined&&![0,.25,.5,1,2].includes(m.life.rate))return 'V4.3 · tốc độ nền'
  if(m.life!==undefined&&(!m.life||!Number.isFinite(m.life.clock)||!Number.isInteger(m.life.crowd??16)||(m.life.crowd??16)<0||(m.life.crowd??16)>16||[m.life.vehicles,m.life.wind,m.life.dog,m.life.lift].some(v=>v!==undefined&&typeof v!=='boolean')))return "V4.2 · kiểm tra bối cảnh"
  if(m.natural!=null&&typeof m.natural!=="boolean")return "V4.1 · chuyển động"
@@ -119,4 +126,18 @@ export function tracking(keys:CameraKey[],q:number){
   return mix(read(a),read(b),smooth(u))+interval*u*(1-u)*((1-u)*tangent(i)-u*tangent(i+1))
  }
  return {angle:value('angle')*Math.PI/180,radius:value('radius'),height:value('height'),aim:value('aim'),pan:value('pan'),fov:value('fov')}
+}
+
+// A cue reserves time for anticipation and landing. Cap launch speed on short cues.
+export function stunt(m:Motion,q:number,duration:number){
+ const i=m.actions.reduce((j,k,n)=>q>=k.at?n:j,0)
+ const a=m.actions[i],span=((m.actions[i+1]?.at??1)-a.at)*duration
+ const local=(q-a.at)*duration, toss=a.pose==='toss', jump=a.pose==='jump'
+ const g=m.gravity??9.81, peak=toss?.86:.46
+ const flight=Math.min(span*.64,Math.sqrt(8*peak/g))
+ const prep=Math.min(.39,span*.18),elapsed=local-prep
+ const air=Math.min(flight,Math.max(0,elapsed))
+ const y=(toss||jump)?.5*g*air*(flight-air):0
+ const bend=Math.sin(Math.PI*clamp(local/prep))+.8*Math.sin(Math.PI*clamp((elapsed-flight)/prep))
+ return {jump:jump?y:0,throwY:toss?y:0,bend:jump?bend:0,hand:toss?bend:0,spin:toss?air/flight*2*Math.PI:0}
 }

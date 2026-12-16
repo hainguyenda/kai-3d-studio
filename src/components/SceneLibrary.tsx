@@ -1,12 +1,13 @@
 import {useState} from 'react'
-import {defaults,portable,transfer,readBank,type Scope,type Template} from '@/lib/sceneBank'
+import {defaults as base,scenes45,portable,transfer,readBank,type Scope,type Template} from '@/lib/sceneBank'
 import {actions,stages} from '@/lib/motion'
 import type {Beat} from '@/lib/types'
 const key='kai.motion.library.v43'
 const encode=(items:Template[])=>JSON.stringify({version:'kai-scenes-1',items})
-export default function SceneLibrary({beat,index,save,duration}:{beat:Beat,index:number,save:(b:Beat)=>void,duration:number}){
+export default function SceneLibrary({enhanced,beat,index,save,duration}:{enhanced:boolean,beat:Beat,index:number,save:(b:Beat)=>void,duration:number}){
+ const defaults=enhanced?scenes45.concat(base):base
  const [bank,update]=useState<Template[]>(()=>{try{return readBank(localStorage.getItem(key)||'')}catch{return []}})
- const [id,select]=useState(10),[scope,mode]=useState<Scope>('all'),[msg,say]=useState('')
+ const [id,select]=useState(enhanced?0:10),[scope,mode]=useState<Scope>('all'),[msg,say]=useState('')
  const [undo,record]=useState<{before:Beat,after:Beat}>()
  const all=defaults.concat(bank),item=all[id]||defaults[0],m=item.motion
  function commit(items:Template[],i:number,message:string){
@@ -47,7 +48,7 @@ export default function SceneLibrary({beat,index,save,duration}:{beat:Beat,index
     {['Có sẵn','Của tôi'].map((name,i)=><optgroup key={name} label={name}>{all.map((v,j)=>(j<defaults.length)===(i===0)&&<option key={j} value={j}>{v.name}</option>)}</optgroup>)}
    </select>
    <select style={{width:"auto"}} className="input" aria-label="Phần áp dụng" value={beat.motion?scope:'all'} disabled={!beat.motion} onChange={e=>mode(e.target.value as Scope)}>
-    <option value="all">Toàn bộ mẫu</option><option value="set">Chỉ bối cảnh</option><option value="actions">Chỉ diễn xuất</option><option value="camera">Chỉ camera</option>
+    <option value="all">Toàn bộ mẫu</option><option value="set">Chỉ bối cảnh</option><option value="actions">Chỉ diễn xuất</option><option value="camera">Chỉ camera</option>{enhanced&&<option value="cast">Đạo cụ, bạn và trọng lực</option>}
    </select>
    <button className="btn" onClick={apply}>Áp dụng</button>
    <button className="btn-ghost" disabled={undo?.after!==beat} onClick={()=>{if(undo){save(undo.before);record(undefined);say('Đã hoàn tác.')}}}>Hoàn tác</button>

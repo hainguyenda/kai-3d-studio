@@ -1,0 +1,439 @@
+{
+  "title": "カイの動きのテスト",
+  "title_vi": "Thử hành động và đạo cụ",
+  "aspect": "16:9",
+  "beats": [
+    {
+      "id": "action45_1",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 4,
+      "ja_narration": "ポチ、ボールから目を離さないでね。",
+      "vi_note": "Pochi, nhớ nhìn quả bóng nhé!",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "shibuya_crossing",
+        "start": 0,
+        "natural": true,
+        "focus": 2,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "stand"
+          },
+          {
+            "at": 0.14,
+            "pose": "toss"
+          },
+          {
+            "at": 0.79,
+            "pose": "scan"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": -9,
+            "radius": 4.65,
+            "height": 1.45,
+            "aim": 1.14,
+            "pan": -0.16
+          },
+          {
+            "at": 1,
+            "angle": 13,
+            "radius": 4.05,
+            "height": 1.23,
+            "aim": 1.12,
+            "pan": -0.12
+          }
+        ],
+        "prop": "ball",
+        "partner": "dog",
+        "gravity": 9.81,
+        "side": -1
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "action45_2",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 4,
+      "ja_narration": "月の重力なら、どれだけ長く浮いていられる？",
+      "vi_note": "Với trọng lực Mặt Trăng, mình có thể lơ lửng bao lâu?",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "skyway",
+        "start": 0,
+        "natural": true,
+        "focus": 2,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "stand"
+          },
+          {
+            "at": 0.14,
+            "pose": "jump"
+          },
+          {
+            "at": 0.79,
+            "pose": "cheer"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": -9,
+            "radius": 4.65,
+            "height": 1.45,
+            "aim": 1.14,
+            "pan": -0.16
+          },
+          {
+            "at": 1,
+            "angle": 13,
+            "radius": 4.05,
+            "height": 1.23,
+            "aim": 1.12,
+            "pan": -0.12
+          }
+        ],
+        "prop": "none",
+        "partner": "none",
+        "gravity": 1.62,
+        "side": -1
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "action45_3",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 4,
+      "ja_narration": "地図だと、この先が駅だよ。",
+      "vi_note": "Theo bản đồ, nhà ga ở phía trước.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "future_city",
+        "start": 0,
+        "natural": true,
+        "focus": 2,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "stand"
+          },
+          {
+            "at": 0.14,
+            "pose": "show"
+          },
+          {
+            "at": 0.79,
+            "pose": "scan"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": -9,
+            "radius": 4.65,
+            "height": 1.45,
+            "aim": 1.14,
+            "pan": -0.16
+          },
+          {
+            "at": 1,
+            "angle": 13,
+            "radius": 4.05,
+            "height": 1.23,
+            "aim": 1.12,
+            "pan": -0.12
+          }
+        ],
+        "prop": "phone",
+        "partner": "friend",
+        "gravity": 9.81,
+        "side": -1
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "action45_4",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 4,
+      "ja_narration": "お土産です。いつもありがとう！",
+      "vi_note": "Quà cho bạn đây. Cảm ơn bạn nhiều nhé!",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "japanese_home",
+        "start": 0,
+        "natural": true,
+        "focus": 2,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "stand"
+          },
+          {
+            "at": 0.14,
+            "pose": "bow"
+          },
+          {
+            "at": 0.79,
+            "pose": "stand"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": -9,
+            "radius": 4.65,
+            "height": 1.45,
+            "aim": 1.14,
+            "pan": -0.16
+          },
+          {
+            "at": 1,
+            "angle": 13,
+            "radius": 4.05,
+            "height": 1.23,
+            "aim": 1.12,
+            "pan": -0.12
+          }
+        ],
+        "prop": "parcel",
+        "partner": "guide",
+        "gravity": 9.81,
+        "side": -1
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "action45_5",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 4,
+      "ja_narration": "あっちだ！　新幹線が来たよ。",
+      "vi_note": "Bên kia kìa! Tàu cao tốc đến rồi.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "shinkansen",
+        "start": 0,
+        "natural": true,
+        "focus": 2,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "stand"
+          },
+          {
+            "at": 0.14,
+            "pose": "point"
+          },
+          {
+            "at": 0.79,
+            "pose": "scan"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": -9,
+            "radius": 4.65,
+            "height": 1.45,
+            "aim": 1.14,
+            "pan": -0.16
+          },
+          {
+            "at": 1,
+            "angle": 13,
+            "radius": 4.05,
+            "height": 1.23,
+            "aim": 1.12,
+            "pan": -0.12
+          }
+        ],
+        "prop": "none",
+        "partner": "friend",
+        "gravity": 9.81,
+        "side": -1
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "action45_6",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 4,
+      "ja_narration": "出発する前に、水は足りるかな？",
+      "vi_note": "Trước khi đi, xem mình có đủ nước chưa nào.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "town",
+        "start": 0,
+        "natural": true,
+        "focus": 2,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "stand"
+          },
+          {
+            "at": 0.14,
+            "pose": "show"
+          },
+          {
+            "at": 0.79,
+            "pose": "scan"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": -9,
+            "radius": 4.65,
+            "height": 1.45,
+            "aim": 1.14,
+            "pan": -0.16
+          },
+          {
+            "at": 1,
+            "angle": 13,
+            "radius": 4.05,
+            "height": 1.23,
+            "aim": 1.12,
+            "pan": -0.12
+          }
+        ],
+        "prop": "water",
+        "partner": "dog",
+        "gravity": 9.81,
+        "side": -1
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    }
+  ]
+}

@@ -24,7 +24,7 @@ function tex(width:number,height:number,draw:(g:CanvasRenderingContext2D)=>void)
 function plane(o:T.Object3D,map:T.Texture,x:number,y:number,z:number,w:number,h:number){
  const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,toneMapped:false}));m.position.set(x,y,z);o.add(m);return m
 }
-function dog(p:T.Group){
+export function dog(p:T.Group){
  const root=group(p),orange='#da7432',fur='#fff0ce'
  ball(root,orange,0,.45,0,.255,.25,.423)
  ball(root,fur,0,.43,.21,.224,.229,.242)
@@ -52,17 +52,17 @@ function dog(p:T.Group){
  const tail=group(root,0,.51,-.32)
  mesh(tail,new T.TorusGeometry(.16,.068,8,20,4.5),orange,0,.16,-.055).rotation.y=PI/2
  ball(tail,fur,0,.296,-.14,.075)
- return (time:number)=>{
-  const q=smooth((time-3)/2.65),wait=smooth((time-6)/.8)
+ return (time:number,pace?:number,attention=0)=>{
+  const q=pace===undefined?smooth((time-3)/2.65):1-pace,wait=smooth((time-6)/.8)
   root.position.set(2.65-1.62*q+.68*smooth((time-8)/2),.019*Math.abs(sin(11*time))*(1-q),2.9+2.48*q)
   root.rotation.y=-.65-1.43*q+2.05*smooth((time-7.4)/1.8)
-  head.rotation.x=-.51*q+.043*sin(3*time);head.rotation.z=.26*wait*sin(2.5*time)
+  head.rotation.x=-.51*q+.043*sin(3*time)-.35*attention;head.rotation.z=.26*wait*sin(2.5*time)
   tail.rotation.z=.55*sin(time*13);tail.rotation.y=.46*sin(13*time)
   legs.forEach((v,i)=>v.rotation.x=sin(time*11)*.56*(i===1||i===2?1:-1)*(1-q))
   return root
  }
 }
-function walker(p:T.Group,i:number){
+export function walker(p:T.Group,i:number){
  const root=group(p),coat=['#edab38','#bc4659','#4084b4','#74b2a4','#967ac8','#f3cd9e'][i%6]
  const skin=['#eab68d','#f6cea2','#c38f71'][i%3],hair=['#392430','#211c2b','#62362d','#635669'][i%4]
  const body=group(root),head=group(body,0,1.53,0)
@@ -394,7 +394,7 @@ export class Town{
   this.lift.position.set(0,.01,d)
   this.people.visible=m.life?.crowd!==0
   this.traffic.visible=m.life?.vehicles!==false
-  this.pet.visible=m.life?.dog!==false
+  this.pet.visible=m.life?.dog!==false&&m.partner!=='dog'
   this.foliage.visible=m.life?.wind!==false
   this.moon.position.z=90+d;this.sky.position.z=d;this.sky.position.y=rise*80
   for(const run of this.loop)run(t,d,m)
