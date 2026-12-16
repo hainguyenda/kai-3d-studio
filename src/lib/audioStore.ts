@@ -22,7 +22,7 @@ function openDb(): Promise<IDBDatabase | null> {
     try {
       if (typeof indexedDB === "undefined") return resolve(null);
       const episodeTab = window.location.pathname.replace(/\/$/, "") === "/v3";
-      const req = indexedDB.open(window.location.pathname.replace(/\/$/, "") === "/v41" ? "kai3d.audio.v41" : window.location.pathname.replace(/\/$/, "") === "/v4" ? "kai3d.audio.v4" : episodeTab ? "kai3d.audio.day12.v3" : "kai3d.audio", VERSION);
+      const req = indexedDB.open(window.location.pathname.replace(/\/$/, "") === "/v42" ? "kai3d.audio.v42" : window.location.pathname.replace(/\/$/, "") === "/v41" ? "kai3d.audio.v41" : window.location.pathname.replace(/\/$/, "") === "/v4" ? "kai3d.audio.v4" : episodeTab ? "kai3d.audio.day12.v3" : "kai3d.audio", VERSION);
       req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE); };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => resolve(null);

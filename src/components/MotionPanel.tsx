@@ -22,8 +22,16 @@ export default function MotionPanel({motion:m,save,jump,disabled,progress}:Props
   })
  }
  return <fieldset disabled={disabled} className="panel space-y-3 text-xs">
-  <div className="flex justify-between"><b className="text-orange-400">CHUYỂN ĐỘNG {m.natural?"V4.1":"V4"} · CẦU KHÔNG GIAN</b><span>{Math.round(progress*100)}% cảnh</span></div>
+  <div className="flex justify-between"><b className="text-orange-400">CHUYỂN ĐỘNG · {m.set==="town"?"PHỐ LÚC CHẠNG VẠNG":"CẦU KHÔNG GIAN"}</b><span>{Math.round(progress*100)}% cảnh</span></div>
   <div className="flex flex-wrap items-center gap-2">
+  <label className="flex items-center gap-2">Bối cảnh
+   <select aria-label="Bối cảnh chuyển động" className="input w-auto" value={m.set} onChange={e=>edit(v=>{
+    v.set=e.target.value as Motion['set']
+    if(v.set==="town"&&!v.life)v.life={clock:0,crowd:16}
+   })}><option value="town">Phố lúc chạng vạng</option><option value="skyway">Cầu không gian</option></select>
+  </label>
+  {m.set==="town"&&<label>Giây bắt đầu trong phố <input className="input w-20" type="number" min={0} max={60} step={.1} value={m.life?.clock??0} onChange={e=>edit(v=>{v.life={...v.life,clock:Number(e.target.value)}})}/></label>}
+  {m.set==="town"&&<label><input type="checkbox" checked={!!m.life?.lift} onChange={e=>edit(v=>{v.life={clock:0,...v.life,lift:e.target.checked}})}/> Bệ nâng</label>}
   {m.natural&&<div className="flex w-full flex-wrap gap-3 items-center mb-2">
     <label className="flex items-center gap-2">Mờ nền <input className="accent-orange-400" type="range" min="0" max="10" value={m.focus??4} onChange={e=>edit(v=>{v.focus=Number(e.target.value)})}/>{m.focus??4}/10</label>
     {m.actions.some(k=>k.pose==='watch')&&<label className="flex gap-1"><input type="checkbox" checked={!!m.wrist} onChange={e=>edit(v=>{

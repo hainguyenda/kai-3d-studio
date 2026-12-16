@@ -1,3 +1,4 @@
+import {Town} from './Town'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {CharacterPrefab2} from './scenes/CharacterPrefab2'
@@ -43,6 +44,8 @@ export class Skyway{
  moon=new T.Group()
  starfield=new T.Group()
  private maps:T.Texture[]=[]
+ private town?:Town
+ private lunarMap!:T.Texture
  private focus?:FocusPass
  private watch=new T.Group()
  private plainWatch=new T.Group()
@@ -132,7 +135,7 @@ export class Skyway{
   assets.onLoad(()=>{if(assets.day){mat.map=assets.day;mat.color.setScalar(1);mat.needsUpdate=true}
     if(assets.clouds){clouds.material.alphaMap=assets.clouds;clouds.material.needsUpdate=true;clouds.visible=true}})
   glow(this.globe,soft,'#409dff',0,0,0,298,1.9)
-  const moonTex=moonGlobeTexture();this.maps.push(moonTex)
+  const moonTex=moonGlobeTexture();this.maps.push(moonTex);this.lunarMap=moonTex
   const lunar=new T.Mesh(new T.SphereGeometry(45,96,64),new T.MeshStandardMaterial({map:moonTex,bumpMap:moonTex,bumpScale:.85,color:'#fff4e2'}))
   this.moon.position.set(-18,53,253);this.moon.add(lunar)
   glow(this.moon,soft,'#ffe8bd',0,0,0,163,.75)
@@ -184,16 +187,23 @@ export class Skyway{
  }
  render(renderer:T.WebGLRenderer,ctx:FrameCtx,portrait:boolean,voice?:number){
   const {beat,lp:q,t}=ctx,m=beat.motion!,duration=beat.previewSeconds||4
+  const city=m.set==='town'
+  const clock=(m.life?.clock??0)+q*duration
+  if(city)this.town??=new Town(this.lunarMap)
+  const world=city?this.town!.scene:this.scene
+  if(this.kai.root.parent!==world)world.add(this.kai.root,this.shadow)
   const natural=!!m.natural, motion=dynamics(m,q,duration)
   const {weight:w,pose,d}=natural?motion:performanceAt(m,q,duration)
   const {body,head,legs,arms,curl,hem}=this.kai.joints
   const walk=w('walk'),run=w('run'),moving=walk+run,watch=w('watch'),look=w('look'),tired=w('tired'),shock=w('startle'),down=w('kneel'),cheer=w('cheer'),brace=w('brace')
+  const wave=w('wave'),greet=w('greet')*(m.life?.dog===false?0:1),scan=w('scan')
+  if(city)this.town!.update(clock,d,m)
   const phase=d/1.12,beatWave=sin(phase*PI*2),breath=sin(t*(3+1.25*tired))
   const impulse=natural?motion.pulse:0,lean=natural?motion.acceleration*.014:0
   const dip=.047*moving+.038*beatWave**2*moving+.15*brace+.085*tired+.36*down+.02*watch
   this.kai.root.position.set(0,0,d)
   body.position.set(.021*beatWave*moving,.019-dip+.005*breath,0)
-  const pitch=.095*run+.12*tired+.12*down-.082*shock+.12*brace+lean-impulse*.085
+  const pitch=.21*greet+.095*run+.12*tired+.12*down-.082*shock+.12*brace+lean-impulse*.085
   body.rotation.set(pitch,0,0)
   head.rotation.set(-.39*look+.39*watch+.3*tired+.36*down-.15*shock+.032*breath,.28*watch+.09*sin(t*1.2),beatWave*moving*.038-.16*shock)
   this.bag.rotation.x=.08+.09*moving*cos(4*PI*phase)
@@ -210,6 +220,10 @@ export class Skyway{
   }else{
    this.bag.position.set(0,1.09,-.304);this.bag.rotation.z=0;hem.rotation.z=0;hem.scale.x=1
   }
+  body.position.y-=.18*greet
+  head.rotation.x+=.26*greet
+  head.rotation.y+=greet*.76+scan*.82*sin(clock*3.1)-.31*wave
+  head.rotation.z+=.12*greet
   // Solve both shins against contact positions on the bridge.
   for(let i=0;i<2;i++){
    const s=i?1:-1,u=((phase+i*.5)%1+1)%1,swing=clamp((u-.5)*2)
@@ -230,6 +244,9 @@ export class Skyway{
     this.elbows[i].rotation.x+=s*.18*beatWave*moving
    }
   }
+  arms[1].rotation.z+=wave*(2.27+.31*sin(10*clock))+.72*greet
+  arms[1].rotation.x-=.47*greet+.1*wave
+  this.elbows[1].rotation.z=wave*.4*sin(clock*10-.5)
   const gaze=natural?dynamics(m,clamp(q+.11/duration),duration).weight:undefined
   const expression=pose==='startle'?'shocked':pose==='kneel'?'dizzy':pose==='tired'?'sweating':pose==='cheer'?'excited':
    natural&&pose==='watch'?'curious':natural&&pose==='run'?'excited':natural&&pose==='look'?'neutral':beat.emotion||'neutral'
@@ -251,7 +268,7 @@ export class Skyway{
    top.applyQuaternion(this.watch.quaternion.clone().invert())
    this.watch.rotateZ(Math.atan2(-top.x,top.y))
   }
-  this.shadow.position.set(.1,.006,d-.07)
+  this.shadow.position.set(.1,city?.023:.006,d-.07)
   this.globe.rotation.y=4.3+.008*t
   this.moon.rotation.y=.9+t*.002
   const origin=Math.floor(d/4)*4
@@ -292,10 +309,12 @@ export class Skyway{
   const amount=natural?(m.focus??4)*(insert?1:1-smooth((dist-3)/5)):0
   if(natural&&(m.focus??4)>0&&renderer.extensions.has("EXT_color_buffer_float")){
     this.focus??=new FocusPass()
-    this.focus.draw(renderer,this.scene,c,focusDistance,amount)
-  }else renderer.render(this.scene,c)
+    this.focus.draw(renderer,world,c,focusDistance,amount)
+  }else renderer.render(world,c)
  }
  dispose(){
+  this.scene.add(this.kai.root,this.shadow)
+  this.town?.dispose()
   this.focus?.dispose()
   this.batches.forEach(({batch})=>batch.dispose())
   this.kai.root.removeFromParent();this.kai.dispose()
