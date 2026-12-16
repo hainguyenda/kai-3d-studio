@@ -36,7 +36,7 @@ import lunar46 from "../../tap-thu/Moon-V46.json";
 import CinemaPanel from "@/components/CinemaPanel";
 import tour47 from "../../tap-thu/Worlds-V47.json";
 import Review49 from "@/components/Review49";
-const isV49=typeof window!=="undefined" && window.location.pathname.replace(/\/$/,"")==="/v49";
+const isV49=typeof window!=="undefined" && ["","/v49"].includes(window.location.pathname.replace(/\/$/,""));
 const isV47=isV49||typeof window!=="undefined" && window.location.pathname.replace(/\/$/,"")==="/v47";
 const touring=isV47&&new URLSearchParams(window.location.search).get("tour")==="1"
 const isV46=isV47||typeof window!=="undefined" && window.location.pathname.replace(/\/$/,"")==="/v46";
@@ -94,6 +94,8 @@ export default function StudioPage() {
   const [video, setVideo] = useState<{ url: string; name: string } | null>(null);
   const [thumbUrl, setThumbUrl] = useState<string | null>(null);
   const [character, setCharacter] = useState<CharacterId>("nv2");
+
+  useEffect(()=>{document.title = isV49 ? "Kai 3D Studio 4.9 · Đạo diễn tự động" : "Kai 3D Studio · Dựng video 3D"},[]);
 
   // nạp dữ liệu đã lưu
   useEffect(() => {
@@ -415,9 +417,11 @@ export default function StudioPage() {
       <header className="mb-4 flex flex-wrap items-end gap-3">
         <h1 className="text-2xl font-black">Kai 3D Studio <span className="text-orange-400">{hydrated&&isV49?"4.9 · Đạo diễn tự động":hydrated&&isV47?"4.7 · Thư viện thế giới":hydrated&&isV46?"4.6 · Máy quay điện ảnh":hydrated&&isV45?"4.5 · Diễn xuất":hydrated&&isV43?"4.3 · Thư viện cảnh":hydrated&&isV42?"4.2 · Phố chuyển động":hydrated&&isV41?"4.1 · Bản thử":hydrated&&isV4?"4.0 · Bản thử":"3.0"}</span></h1>
         <p className="text-sm text-studio-muted">{hydrated&&isV47?"18 bối cảnh · "+episode.title_vi:hydrated&&isV43?"10 bối cảnh · "+episode.title_vi:hydrated&&isV42?"Đi bộ lên Mặt Trăng · Từ cửa nhà đến vũ trụ":hydrated&&isV4?"Đi bộ lên Mặt Trăng · Xem thử 540p · Kai V4 · Chỉnh chuyển động dưới khung hình":"Kịch bản song ngữ → giọng Nhật tự động → hình 3D + HUD + phụ đề → MP4 1080p ngang 16:9 hoặc dọc 9:16 (Shorts / Reels / TikTok)"}</p>
-        <a href={hydrated && isDay12 ? "/" : "/v3"} target="_blank" rel="noopener" className="btn ml-auto">
-          {hydrated && isDay12 ? "Mở studio chính" : "V3 · Một ngày 12 tiếng"}
-        </a>
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          {hydrated&&!isV49&&<a href="/" className="btn">Studio 4.9</a>}
+          <a href="/legacy" target="_blank" rel="noopener" className="btn-ghost">Dự án cũ V3</a>
+          <a href="/v3" target="_blank" rel="noopener" className="btn-ghost">Mẫu V3 · Một ngày 12 tiếng</a>
+        </div>
         <button className="btn-ghost text-xs" disabled={!hydrated || playing || exporting || !!genProgress || !!busyBeat || working}
           onClick={() => {
             if (!confirm("Nạp lại kịch bản mẫu? Hãy lưu .kai trước để giữ chỉnh sửa và giọng đã tạo.")) return;

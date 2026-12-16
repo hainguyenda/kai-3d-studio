@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kai 3D Studio 3.0 – dựng video もしも tiếng Nhật",
+  title: "Kai 3D Studio – dựng video もしも tiếng Nhật",
   description: "Dựng video 3D giải thích kiểu もしも, giọng Nhật tự động, xuất MP4 1080p.",
 };
 
