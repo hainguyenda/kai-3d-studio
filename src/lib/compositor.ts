@@ -1,4 +1,5 @@
 import {finish} from './cinema';
+import {filmText} from "./film6";
 import {meter} from "./motion";
 import {experimentShot,drawExperiment} from "./DayExperiment";
 import type { FrameCtx } from "./types";
@@ -66,7 +67,10 @@ export class Compositor {
 
   draw(src: HTMLCanvasElement, ctx: FrameCtx, o: CompositeOptions): void {
     const g = this.g, W = this.out.width, H = this.out.height;
-    g.drawImage(src, 0, 0, W, H);
+    if(ctx.beat.reel6){
+      g.save();g.filter="saturate(113%)";g.drawImage(src,0,0,W,H);g.restore()
+      filmText(g,ctx.beat.reel6,ctx.lt,W,H)
+    }else g.drawImage(src, 0, 0, W, H);
     if(ctx.beat.motion?.cinema)finish(g,W,H,ctx.beat.motion.cinema);
     // ảnh beat & thẻ biểu đồ (vẽ theo hệ 1920x1080 rồi co theo độ phân giải xuất)
     const s = this.s;

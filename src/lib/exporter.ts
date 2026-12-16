@@ -57,7 +57,7 @@ export async function startPlayback(engine: StudioEngine, ep: Episode, tl: Timel
   if (audio.fullTrack) play(audio.fullTrack, LEAD);
   else audio.perBeat.forEach((b, i) => { if (b) play(b, tl.starts[i]); });
   if (audio.bgm) {
-    const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = audio.bgm; n.loop = true; g.gain.value = audio.bgmVolume;
+    const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = audio.bgm; n.loop = ep.score6!=="moon30"; g.gain.value = audio.bgmVolume;
     n.connect(g); g.connect(mix); n.start(ac.currentTime + 0.3, from % audio.bgm.duration); nodes.push(n);
     g.gain.setValueAtTime(audio.bgmVolume, Math.max(ac.currentTime,t0 + tl.total - 1.5)); g.gain.linearRampToValueAtTime(0, t0 + tl.total);
   }
@@ -135,7 +135,7 @@ async function renderAudio(ep: Episode, tl: Timeline, audio: PlaybackAudio): Pro
     const put = (buf: AudioBuffer, at: number) => { const n = ac.createBufferSource(); n.buffer = buf; n.connect(out); n.start(Math.max(0, at)); };
     if (audio.fullTrack) put(audio.fullTrack, LEAD); else audio.perBeat.forEach((b, i) => { if (b) put(b, tl.starts[i]); });
     if (!voiceOnly && audio.bgm) {
-      const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = audio.bgm; n.loop = true; g.gain.value = audio.bgmVolume;
+      const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = audio.bgm; n.loop = ep.score6!=="moon30"; g.gain.value = audio.bgmVolume;
       n.connect(g); g.connect(out); n.start(0);
       g.gain.setValueAtTime(audio.bgmVolume, Math.max(0, tl.total - 1.5)); g.gain.linearRampToValueAtTime(0, tl.total);
     }

@@ -9,6 +9,14 @@ export const estimateDuration = (text: string): number => Math.max(2.5, [...text
 /** durations[i] = độ dài file giọng của beat i (giây) nếu có */
 export function buildTimeline(ep: Episode, durations: (number | undefined)[], fullTrack?: { duration: number; bounds: number[] }): Timeline {
   const starts: number[] = [], durs: number[] = [];
+  if(ep.beats.some(b=>b.reel6)){
+    let total=0
+    ep.beats.forEach((b,i)=>{
+      const d=b.reel6?b.previewSeconds!:(durations[i]!==undefined?durations[i]!+PAUSE:b.previewSeconds??estimateDuration(b.ja_narration))
+      starts.push(total);durs.push(d);total+=d
+    })
+    return {starts,durs,total}
+  }
   if (fullTrack && fullTrack.bounds.length === ep.beats.length + 1) {
     ep.beats.forEach((_, i) => { starts.push(LEAD + fullTrack.bounds[i]); durs.push(Math.max(0.5, fullTrack.bounds[i + 1] - fullTrack.bounds[i])); });
     return { starts, durs, total: LEAD + fullTrack.duration + TAIL };
@@ -39,7 +47,7 @@ export function frameAt(ep: Episode, tl: Timeline, tRaw: number): Frame {
   const hudSeconds = lerp(parseHudTime(beat.hudStart.time), parseHudTime(beat.hudEnd.time), lp);
   // màn đen khi mở đầu, kết thúc và khi đổi cảnh
   let fade = 0;
-  if (t < LEAD) fade = 1 - t / LEAD;
+  if (!beat.reel6 && t < LEAD) fade = 1 - t / LEAD;
   const prev = ep.beats[i - 1], next = ep.beats[i + 1];
   if (!beat.motion && !experimentShot(beat.id) && prev && prev.scene !== beat.scene) fade = Math.max(fade, 1 - lt / 0.35);
   if (!beat.motion && !experimentShot(beat.id) && next && next.scene !== beat.scene) fade = Math.max(fade, 1 - (dur - lt) / 0.25);

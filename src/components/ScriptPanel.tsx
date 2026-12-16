@@ -1,4 +1,5 @@
 "use client";
+import {checkReel} from "@/lib/film6";
 import {direct49,recipes} from "@/lib/direct49";
 import {expand47} from "@/lib/sceneBank";
 import {checkMotion,actions as motionActions} from "@/lib/motion";
@@ -90,7 +91,7 @@ export default function ScriptPanel({ episode, timeline, audios, busyBeat, onCha
       validate(ep); onChange(ep); setErr(""); setMode("cards");
     } catch (e) { setErr(e instanceof Error ? e.message : String(e)); }
   };
-  const loadFile = async (f?: File) => { if (!f) return; setJson(await f.text()); setMode("json"); };
+  const loadFile = async (f?: File) => { if (!f) return; setErr(""); setJson(await f.text()); setMode("json"); };
   const saveFile = () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(episode, null, 2)], { type: "application/json" }));
     const a = document.createElement("a"); a.href = url; a.download = `${episode.beats.length}-beats-episode.json`; a.click(); URL.revokeObjectURL(url);
@@ -102,7 +103,7 @@ export default function ScriptPanel({ episode, timeline, audios, busyBeat, onCha
         <h2 className="panel-title mb-0 mr-auto">1. Kịch bản song ngữ (Việt – Nhật)</h2>
         <button className={mode === "cards" ? "btn" : "btn-ghost"} onClick={() => setMode("cards")}>Thẻ</button>
         <button className={mode === "json" ? "btn" : "btn-ghost"} onClick={openJson}>JSON</button>
-        <label className="btn-ghost cursor-pointer">Mở file<input type="file" accept=".json,application/json" className="hidden" onChange={e => loadFile(e.target.files?.[0])} /></label>
+        <label className="btn-ghost cursor-pointer">Mở file<input type="file" accept=".json,application/json" className="hidden" onChange={e => {void loadFile(e.target.files?.[0]);e.target.value=""}} /></label>
         <button className="btn-ghost" onClick={saveFile}>Lưu JSON</button>
       </div>
       <div className="mb-3">
@@ -230,6 +231,10 @@ export function validate(ep:Episode){
  b.id??='beat_'+String(i+1).padStart(2,'0')
  if(typeof b.id!=='string'||!b.id.trim()||b.id in {}||b.id==='__full_track__'||seen.has(b.id))fail('ID trùng hoặc sai')
  seen.add(b.id)
+ if(b.reel6!==undefined){
+   if(!b.motion||ep.aspect!=="16:9"||!Number.isFinite(b.previewSeconds)) fail("V6 cần motion, previewSeconds và 16:9")
+   else {const err=checkReel(b.reel6,b.previewSeconds!);if(err)fail(err)}
+ }
  if(b.motion!==undefined){b.motion=expand47(b.motion);const err=checkMotion(b.motion);if(err)fail(err);if(!Number.isFinite(b.previewSeconds)||b.previewSeconds!<=0||b.previewSeconds!>600)fail("V4 · thời lượng")}
  if(!SCENES.some(x=>x.id===b.scene))fail('scene '+b.scene)
  if(!CAMERA_PRESETS.includes(b.cameraPreset))fail('cameraPreset '+b.cameraPreset)

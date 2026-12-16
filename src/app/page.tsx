@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { AspectRatio, Beat, CharacterId, Episode } from "@/lib/types";
 import { aspectOf } from "@/lib/types";
+import opening6 from "../../public/Kai-Moon-V6.json";
 import { DEMO_EPISODE } from "@/lib/demoEpisode";
 import { buildTimeline, frameAt } from "@/lib/timeline";
 import { decodeAudio, getAudioContext, snapBounds } from "@/lib/audio";
@@ -33,7 +34,8 @@ import lunar46 from "../../tap-thu/Moon-V46.json";
 import CinemaPanel from "@/components/CinemaPanel";
 import tour47 from "../../tap-thu/Worlds-V47.json";
 import Review49 from "@/components/Review49";
-const isV49=typeof window!=="undefined" && ["","/v49"].includes(window.location.pathname.replace(/\/$/,""));
+const isV6=typeof window!=="undefined" && ["","/v6"].includes(window.location.pathname.replace(/\/$/,""));
+const isV49=isV6||typeof window!=="undefined" && ["","/v49"].includes(window.location.pathname.replace(/\/$/,""));
 const isV47=isV49||typeof window!=="undefined" && window.location.pathname.replace(/\/$/,"")==="/v47";
 const touring=isV47&&new URLSearchParams(window.location.search).get("tour")==="1"
 const isV46=isV47||typeof window!=="undefined" && window.location.pathname.replace(/\/$/,"")==="/v46";
@@ -43,9 +45,9 @@ const isV42=isV43||typeof window!=="undefined" && window.location.pathname.repla
 const isV41=isV42||typeof window!=="undefined" && window.location.pathname.replace(/\/$/,"")==="/v41";
 const isV4=isV41||typeof window!=="undefined" && window.location.pathname.replace(/\/$/,"")==="/v4";
 const previewSize=isV4?960:1920;
-const prefix = isV49 ? (touring?"kai.motion.v49.tour":"kai.motion.v49") : touring ? "kai.motion.v47.tour" : isV47 ? "kai.motion.v47" : isV46 ? "kai.motion.v46" : isV45 ? "kai.motion.v45" : isV43 ? "kai.motion.v43" : isV42 ? "kai.motion.v42" : isV41 ? "kai.motion.v41" : isV4 ? "kai.motion.v4" : isDay12 ? "kai.day12.v3" : "moshimo";
+const prefix = isV6?"kai.motion.v6":isV49 ? (touring?"kai.motion.v49.tour":"kai.motion.v49") : touring ? "kai.motion.v47.tour" : isV47 ? "kai.motion.v47" : isV46 ? "kai.motion.v46" : isV45 ? "kai.motion.v45" : isV43 ? "kai.motion.v43" : isV42 ? "kai.motion.v42" : isV41 ? "kai.motion.v41" : isV4 ? "kai.motion.v4" : isDay12 ? "kai.day12.v3" : "moshimo";
 const LS_EPISODE = prefix + ".episode.v1", LS_VOICE = prefix + ".voice.v1", LS_CHAR = prefix + ".character.v1";
-const initialScript = touring ? tour47 as Episode : isV46 ? lunar46 as Episode : isV45 ? lunar45 as Episode : isV42 ? lunar42 as Episode : isV41 ? lunar41 as Episode : isV4 ? lunar as Episode : isDay12 ? day12 as Episode : DEMO_EPISODE;
+const initialScript = isV6?opening6 as unknown as Episode:touring ? tour47 as Episode : isV46 ? lunar46 as Episode : isV45 ? lunar45 as Episode : isV42 ? lunar42 as Episode : isV41 ? lunar41 as Episode : isV4 ? lunar as Episode : isDay12 ? day12 as Episode : DEMO_EPISODE;
 const load = <T,>(key: string, fallback: T): T => {
   try { const s = localStorage.getItem(key); return s ? (key===LS_EPISODE?JSON.parse(s):{ ...fallback, ...JSON.parse(s) }) : fallback; } catch { return fallback; }
 };
@@ -92,13 +94,13 @@ export default function StudioPage() {
   const [thumbUrl, setThumbUrl] = useState<string | null>(null);
   const [character, setCharacter] = useState<CharacterId>("nv2");
 
-  useEffect(()=>{document.title = isV49 ? "Kai 3D Studio 4.9 · Đạo diễn tự động" : "Kai 3D Studio · Dựng video 3D"},[]);
+  useEffect(()=>{document.title = isV6?"Kai 3D Studio 6.0 · Điện ảnh":isV49 ? "Kai 3D Studio 4.9 · Đạo diễn tự động" : "Kai 3D Studio · Dựng video 3D"},[]);
 
   // nạp dữ liệu đã lưu
   useEffect(() => {
     const ep = bedroomEpisode(fixEpisode(load(LS_EPISODE, initialScript)));
     setHydrated(true);
-    if(isV41)setTime(.73);
+    if(isV6)setTime(0);else if(isV41)setTime(.73);
     setEpisode(ep); setVoice(load(LS_VOICE, DEFAULT_VOICE));
     // nạp lại giọng đã tạo từ IndexedDB (chỉ giữ beat có lời đọc chưa đổi)
     let cancelled = false;
@@ -133,7 +135,7 @@ export default function StudioPage() {
 
   // tỉ lệ khung hình nằm trong kịch bản (JSON "aspect") để lưu / mở file giữ nguyên
   const aspect = aspectOf(episode);
-  const onAspect = (a: AspectRatio) => setEpisode(ep => ({ ...ep, aspect: a }));
+  const onAspect = (a: AspectRatio) => episode.beats.some(b=>b.reel6)?notify("Đường máy V6 này được dựng cho khung ngang 16:9."):setEpisode(ep => ({ ...ep, aspect: a }));
 
   const timeline = useMemo(
     () => buildTimeline(episode, episode.beats.map(b => audios[b.id]?.buffer.duration), fullTrack ? { duration: fullTrack.buffer.duration, bounds: fullTrack.bounds } : undefined),
@@ -254,7 +256,7 @@ export default function StudioPage() {
   const onBgm = async (f?: File) => { if (!f) { setBgm(null); return; } try { setBgm(await decodeAudio(await f.arrayBuffer())); } catch { setVoiceMsg({ text: "Không đọc được nhạc nền", kind: "err" }); } };
 
   const onEpisodeChange = (input: Episode) => {
-    const ep = bedroomEpisode(input);
+    const ep = bedroomEpisode(input); if(ep.beats[0]?.reel6){setTime(0);setVideo(null);setBgm(null)}
     // giọng cũ không còn khớp nếu đổi lời đọc
     setAudios(a => {
       const keep: Record<string, BeatAudio> = {};
@@ -270,8 +272,24 @@ export default function StudioPage() {
   };
 
   /* ---------- phát / xuất ---------- */
+  const [score,setScore]=useState<AudioBuffer|null>(null)
+  const [soundState,setSoundState]=useState("")
+  useEffect(()=>{
+    let live=true
+    setScore(null);setSoundState("")
+    if(episode.score6!=="moon30")return
+    const loadScore=async()=>{
+      if(episode.audio6)return Uint8Array.from(atob(episode.audio6),c=>c.charCodeAt(0)).buffer
+      const res=await fetch("/score6.mp3")
+      if(!res.ok)throw new Error()
+      return res.arrayBuffer()
+    }
+    setSoundState("Đang nạp âm thanh…")
+    loadScore().then(decodeAudio).then(b=>{if(live){setScore(b);setSoundState("Nhạc và hiệu ứng đã sẵn sàng")}}).catch(()=>{if(live)setSoundState("Chưa có nhạc · mở JSON có âm thanh hoặc chọn MP3")})
+    return ()=>{live=false}
+  },[episode.audio6,episode.score6])
   const audioPayload = () => ({
-    perBeat: episode.beats.map(b => audios[b.id]?.buffer), fullTrack: fullTrack?.buffer, bgm: bgm ?? undefined, bgmVolume, sfx,
+    perBeat: episode.beats.map(b => audios[b.id]?.buffer), fullTrack: fullTrack?.buffer, bgm: bgm ?? score ?? undefined, bgmVolume:bgm?bgmVolume:score?1:0, sfx:score?false:sfx,
   });
   // mỗi lần phát có 1 mã riêng, để lần phát cũ (bị dừng khi tua) không tắt trạng thái của lần phát mới
   const playSession = useRef(0);
@@ -357,7 +375,7 @@ export default function StudioPage() {
     eng.out.toBlob(b => { if (!b) return; if (thumbUrl) URL.revokeObjectURL(thumbUrl); setThumbUrl(URL.createObjectURL(b)); eng.setResolution(previewSize,aspect); eng.renderAt(episode, timeline, time, { showHud, showSubs }); }, "image/png");
   };
 
-  const missingAudio = fullTrack ? 0 : episode.beats.filter(b => !audios[b.id]).length;
+  const missingAudio = fullTrack ? 0 : episode.beats.filter(b => b.ja_narration && !audios[b.id]).length;
   const chapters = useMemo(() => buildChapters(episode, timeline), [episode, timeline]);
   // VOICEVOX / AivisSpeech bắt buộc ghi credit trong mô tả video
   const [notice,notify]=useState("")
@@ -411,7 +429,7 @@ export default function StudioPage() {
   return (
     <main className="mx-auto max-w-[1500px] px-4 py-5">
       <header className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1">
-        <h1 className="text-2xl font-black">Kai 3D Studio <span className="text-orange-400">{hydrated&&isV49?"4.9":hydrated&&isV47?"4.7":hydrated&&isV46?"4.6":hydrated&&isV45?"4.5":hydrated&&isV43?"4.3":hydrated&&isV42?"4.2":hydrated&&isV41?"4.1":hydrated&&isV4?"4.0":"3.0"}</span></h1>
+        <h1 className="text-2xl font-black">Kai 3D Studio <span className="text-orange-400">{hydrated&&isV6?"6.0":hydrated&&isV49?"4.9":hydrated&&isV47?"4.7":hydrated&&isV46?"4.6":hydrated&&isV45?"4.5":hydrated&&isV43?"4.3":hydrated&&isV42?"4.2":hydrated&&isV41?"4.1":hydrated&&isV4?"4.0":"3.0"}</span></h1>
         <p className="text-sm text-studio-muted min-w-0 truncate">{episode.title_vi||episode.title}</p>
       </header>
       <fieldset disabled={working||exporting||playing||!!genProgress||!!busyBeat} className="mb-4 rounded-xl border border-studio-line bg-black/20 p-3 text-sm">
@@ -421,9 +439,13 @@ export default function StudioPage() {
           <button className="btn-ghost" disabled={!ready} onClick={storyboard}>Bảng phân cảnh</button>
           <button className="btn-ghost" disabled={!ready} onClick={()=>onExport(true)}>Xuất đoạn 15s</button>
           <button className="btn-ghost" disabled={!ready} onClick={()=>onExport(false,true)}>Xuất cảnh hiện tại</button>
-          <span className="ml-auto text-studio-muted text-xs">{episode.beats.length} cảnh · {Math.round(timeline.total)}s · {missing?missing+" đoạn thiếu giọng":"Đủ giọng"}</span>
+          <span className="ml-auto text-studio-muted text-xs">{episode.beats.length} cảnh · {Math.round(timeline.total)}s · {missing?missing+" đoạn thiếu giọng":episode.beats.every(b=>!b.ja_narration)?"Không lời":"Đủ giọng"}</span>
         </div>
-        {hydrated&&isV49&&<Review49 ep={episode} tl={timeline} save={e=>{onEpisodeChange(e);setVideo(null)}} seek={onSeekBeat}/>}
+        {hydrated&&isV49&&!episode.beats.some(b=>b.reel6)&&<Review49 ep={episode} tl={timeline} save={e=>{onEpisodeChange(e);setVideo(null)}} seek={onSeekBeat}/>}
+        {activeFrame.beat.reel6&&<div className="mt-3 flex flex-wrap gap-2 items-center text-xs">
+          <strong className="text-teal-300">{activeFrame.beat.reel6.shots.length} góc máy · {bgm?"Nhạc riêng":soundState}</strong>
+          {activeFrame.beat.reel6.shots.map(sh=><button key={sh.at} className={activeFrame.lt>=sh.at&&activeFrame.lt<sh.end?"btn":"btn-ghost"} onClick={()=>seekTo(timeline.starts[sceneIndex]+sh.at)}>{sh.at}s · {sh.label}</button>)}
+        </div>}
         {notice&&<p role="status" className="mt-2">{notice}</p>}
         <details className="mt-2 text-xs text-orange-200"><summary className="cursor-pointer">Rà soát trước khi xuất · {warnings.length} lưu ý</summary>{warnings.map((w,i)=><p key={i}>{w}</p>)}</details>
         {frames.length>0&&<div className="mt-2 flex gap-2 overflow-x-auto">{frames.map((src,i)=><button className="shrink-0" key={i} onClick={()=>onSeekBeat(i)}><img alt={"Cảnh "+(i+1)} src={src}/>#{i+1}</button>)}</div>}
@@ -445,7 +467,7 @@ export default function StudioPage() {
           <PreviewPanel motion={!!film} canvasRef={canvasRef} ready={ready} loadingText={loadingText} playing={playing} time={time} total={timeline.total}
             showHud={showHud} showSubs={showSubs} onPlay={() => void onPlay()} onPause={onPause} onSeek={seekTo} onHud={setShowHud} onSubs={setShowSubs} beatLabel={beatLabel}
             character={character} onCharacter={setCharacter} aspect={aspect} onAspect={onAspect} disabled={exporting} />
-          <details ref={advancedRef} className="panel space-y-3">
+          <details hidden={!!activeFrame.beat.reel6} ref={advancedRef} className="panel space-y-3">
             <summary className="cursor-pointer text-sm font-semibold text-studio-muted">Chỉnh cảnh {sceneIndex+1} · Bối cảnh, hành động và máy quay</summary>
             <div className="space-y-3">
         {hydrated&&isV43&&<SceneLibrary extended={isV47} enhanced={isV45} beat={activeFrame.beat} index={sceneIndex} duration={timeline.durs[sceneIndex]}

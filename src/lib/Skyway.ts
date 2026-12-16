@@ -1,3 +1,4 @@
+import {filmCamera} from "./film6"
 import {cameraMove} from './cinema'
 import {isWorld47} from './worlds47'
 import {Landscape} from './Landscape'
@@ -176,7 +177,7 @@ export class Skyway{
    glow(plate,soft,'#ff9c23',s*1.78,.15,1.74,.88,.77)
   }
   // Reuse the bridge geometry instead of issuing a draw per rail, tile and light.
-  const count=53
+  const count=90
   for(const part of plate.children){
     if(part instanceof T.Mesh){
       part.updateMatrix()
@@ -325,11 +326,16 @@ export class Skyway{
   this.globe.rotation.y=4.3+.008*t
   this.moon.rotation.y=.9+t*.002
   const origin=Math.floor(d/4)*4
-  this.globe.position.z=-242+d
+  this.globe.position.set(beat.reel6?55:44,beat.reel6?-36:-61,-242+d)
+  this.moon.position.x=beat.reel6?-23:-18;this.moon.position.y=beat.reel6?57:53
+  this.moon.scale.setScalar(beat.reel6?1.1:1)
+  this.globe.children[1].visible=!beat.reel6&&!!earthAssets().clouds
+  this.globe.children[2].visible=!beat.reel6
+  this.moon.children[1].visible=!beat.reel6
   this.moon.position.z=253+d
   this.starfield.position.z=d
   this.panels.forEach((p,i)=>{
-    const z=(i-9)*4+origin,far=Math.max(0,z-d-22)
+    const z=(i-46)*4+origin,far=Math.max(0,z-d-22)
     const k=m.build&&z>2?smooth((q*1.23-Math.sqrt(z/174))/.21):1
     p.visible=k>0
     p.position.set((1-k)*((i%2)*2-1)*3,far*far*.0017-(1-k)*8,z)
@@ -370,6 +376,11 @@ export class Skyway{
    focusDistance/=1-a.rack*.88
   }
   c.updateProjectionMatrix()
+  if(beat.reel6){
+   filmCamera(c,beat.reel6,ctx.lt,d)
+   renderer.render(world,c)
+   return
+  }
   const pull=m.cinema?.pull, rack=!insert&&(pull==='near'||pull==='far')
   const strength=pull==='off'?0:rack?Math.max(7,m.focus??0):(natural||m.cinema?m.focus??4:0)
   const amount=strength*(insert||rack?1:1-smooth((dist-3)/5))
