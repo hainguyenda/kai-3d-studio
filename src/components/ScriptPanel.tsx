@@ -1,4 +1,5 @@
 "use client";
+import {expand47} from "@/lib/sceneBank";
 import {checkMotion,actions as motionActions} from "@/lib/motion";
 import {options,worlds,moves,props,motions,sounds} from "@/lib/director";
 import { useState } from "react";
@@ -225,7 +226,7 @@ export function validate(ep:Episode){
  b.id??='beat_'+String(i+1).padStart(2,'0')
  if(typeof b.id!=='string'||!b.id.trim()||b.id in {}||b.id==='__full_track__'||seen.has(b.id))fail('ID trùng hoặc sai')
  seen.add(b.id)
- if(b.motion!==undefined){const err=checkMotion(b.motion);if(err)fail(err);if(!Number.isFinite(b.previewSeconds)||b.previewSeconds!<=0||b.previewSeconds!>600)fail("V4 · thời lượng")}
+ if(b.motion!==undefined){b.motion=expand47(b.motion);const err=checkMotion(b.motion);if(err)fail(err);if(!Number.isFinite(b.previewSeconds)||b.previewSeconds!<=0||b.previewSeconds!>600)fail("V4 · thời lượng")}
  if(!SCENES.some(x=>x.id===b.scene))fail('scene '+b.scene)
  if(!CAMERA_PRESETS.includes(b.cameraPreset))fail('cameraPreset '+b.cameraPreset)
  if(!ACTIONS.some(x=>x.id===b.characterAction))fail('characterAction '+b.characterAction)

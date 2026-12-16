@@ -184,7 +184,13 @@ export class CharacterPrefab2 implements CharacterLike {
     this.helmet.add(bubble, rimShell, neck, neck2); this.helmet.visible = false; this.body.add(this.helmet);
   }
 
-  setSpacesuit(on: boolean): void { this.helmet.visible = on; }
+  setSpacesuit(on: boolean, clearVisor=false): void {
+    this.helmet.visible = on;
+    if(on){
+      (this.helmet.children[0] as THREE.Mesh<THREE.SphereGeometry,THREE.MeshPhysicalMaterial>).material.opacity=clearVisor?.072:.22;
+      (this.helmet.children[1] as THREE.Mesh<THREE.SphereGeometry,THREE.MeshPhysicalMaterial>).material.opacity=clearVisor?.16:.35;
+    }
+  }
 
   /** chớp mắt mỗi ~3,2 s (lệch ngẫu nhiên nhưng cố định theo thời gian → video xuất ra luôn giống bản xem thử) */
   private blinkAt(t: number): number {

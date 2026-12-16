@@ -1,6 +1,7 @@
 import {validCinema,type Cinema} from './cinema'
 import {worlds} from './director'
-export const stages={town:'Phố lúc chạng vạng',skyway:'Cầu không gian',...worlds}
+import {worlds47} from './worlds47'
+export const stages={town:'Phố lúc chạng vạng',skyway:'Cầu không gian',...worlds,...worlds47}
 // All cue times are fractions of spoken beat duration, so dubbing preserves cuts.
 export const tools45={none:'Tay không',ball:'Bóng cam',parcel:'Hộp quà',phone:'Điện thoại',water:'Bình nước'}
 export const partners={none:'Một mình',dog:'Pochi',friend:'Bạn đội mũ',guide:'Hướng dẫn viên'}

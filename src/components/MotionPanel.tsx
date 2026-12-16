@@ -1,3 +1,4 @@
+import {isWorld47} from '@/lib/worlds47'
 import {stages,actions,checkMotion,type Motion,type Action} from '@/lib/motion'
 import {useState} from 'react'
 
@@ -34,7 +35,7 @@ export default function MotionPanel({library,motion:m,save,jump,disabled,progres
    })}>{Object.entries(stages).filter(([key])=>library||key==="town"||key==="skyway").map(([key,name])=><option key={key} value={key}>{name}</option>)}</select>
   </label>
   {library&&<label>Vị trí Kai <input className="input w-20" type="number" step={.1} value={m.start} onChange={e=>edit(v=>{v.start=+e.target.value})}/></label>}
-  {library&&["town","shinkansen","human_body","dinosaur_world","future_city"].includes(m.set)&&<label>Tốc độ nền <select className="input w-auto" value={m.life?.rate??1} onChange={e=>edit(v=>{v.life={clock:0,...v.life,rate:+e.target.value}})}>
+  {library&&(isWorld47(m.set)||["town","shinkansen","human_body","dinosaur_world","future_city"].includes(m.set))&&<label>Tốc độ nền <select className="input w-auto" value={m.life?.rate??1} onChange={e=>edit(v=>{v.life={clock:0,...v.life,rate:+e.target.value}})}>
     {[0,.25,.5,1,2].map(r=><option key={r} value={r}>{r?r+"×":"Đứng hình"}</option>)}</select></label>}
   {m.set==="town"&&<label>Giây bắt đầu trong phố <input className="input w-20" type="number" min={0} max={60} step={.1} value={m.life?.clock??0} onChange={e=>edit(v=>{v.life={...v.life,clock:Number(e.target.value)}})}/></label>}
   {m.set==="town"&&<label><input type="checkbox" checked={!!m.life?.lift} onChange={e=>edit(v=>{v.life={clock:0,...v.life,lift:e.target.checked}})}/> Bệ nâng</label>}

@@ -1,3 +1,4 @@
+import {worlds47} from './worlds47'
 import {copyCinema} from './cinema'
 import {checkMotion,stages,type Motion, type Action} from './motion'
 export type Template={name:string,motion:Motion}
@@ -6,7 +7,7 @@ export function preset(set:Motion['set'],poses:Action[]=['stand','scan'],angle=1
  return {set,start:0,natural:true,focus:2,actions:poses.map((pose,i)=>({pose,at:i/poses.length})),
   camera:[{at:0,angle:-angle,height:1.45,radius:4.7,aim:1.17},{at:1,angle,height:1.52,radius:3.3,aim:1.28}]}
 }
-export const defaults:Template[]=Object.entries(stages).map(([id,name],i)=>{
+export const defaults:Template[]=Object.entries(stages).filter(([id])=>!Object.prototype.hasOwnProperty.call(worlds47,id)).map(([id,name],i)=>{
  const poses:Action[][]=[['wave','walk'],['walk','run','look'],['watch','startle'],['scan','wave'],['look','watch','cheer'],['tired','look'],['scan','startle'],['look','cheer'],['brace','scan'],['startle','look']]
  const motion=preset(id as Motion['set'],poses[i],[22,65,11,-29,18,32,-12,24,9,-16][i])
  const [first,last]=motion.camera
@@ -59,3 +60,26 @@ export const scenes45:Template[]=[
  actions:[{at:0,pose:'stand' as const},{at:.14,pose:pose as Action},{at:.79,pose:pose==='jump'?'cheer' as const:pose==='bow'?'stand' as const:'scan' as const}],
  camera:[{at:0,angle:-9,radius:4.65,height:1.45,aim:1.14,pan:-.16},{at:1,angle:13,radius:4.05,height:1.23,aim:1.12,pan:-.12}]
 }}))
+
+export const scenes47:Template[]=Object.entries(worlds47).map(([key,name],i)=>{
+ const set=key as Motion['set']
+ const moves:Action[][]=[['stand','jump','cheer'],['walk','scan','point'],['look','wave','scan'],['scan','startle','look'],['walk','tired','wave'],['look','wave','scan'],['watch','point','look'],['scan','startle','brace']]
+ const motion=preset(set,moves[i],0)
+ const angle=[5,-11,6,-9,7,9,-12,-7][i]
+ motion.gravity=i===0?1.62:i===1?3.71:9.81
+ motion.life={clock:0,rate:1}
+ motion.focus=1
+ motion.actions[1].at=i===0?.13:.3;motion.actions[2].at=i===0?.8:.71
+ motion.camera=[{at:0,angle,height:1.22,radius:5.35,aim:1.27,fov:46},{at:1,angle:-angle,height:1.54,radius:4.05,aim:1.28,fov:42}]
+ motion.cinema={rig:(['push','shoulder','sweep','base','push','sweep','crane','punch'] as const)[i],power:[32,53,35,45,35,28,39,50][i],look:(['space','amber','space','clean','clean','amber','night','amber'] as const)[i],pull:'hold',cue:40,edge:26}
+ if(i===4||i===5)motion.partner='dog'
+ if(i===2)motion.partner='friend'
+ return {name,motion}
+})
+// Expand a compact JSON cue once at import. Hand-authored tracks have priority.
+export function expand47(m:Motion):Motion{
+ if(!m||m.actions!==undefined&&m.camera!==undefined)return m
+ const template=scenes47.concat(defaults).find(v=>v.motion.set===m.set)
+ if(!template)return m
+ return {...structuredClone(template.motion),...m}
+}

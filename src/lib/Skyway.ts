@@ -1,4 +1,6 @@
 import {cameraMove} from './cinema'
+import {isWorld47} from './worlds47'
+import {Landscape} from './Landscape'
 import {Town} from './Town'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
@@ -31,7 +33,7 @@ function glow(parent:T.Object3D,map:T.Texture,color:string,x:number,y:number,z:n
 }
 import {SetPiece} from './stage2'
 export class Skyway{
- private rooms=new Map<string,{scene:T.Scene,piece:SetPiece}>()
+ private rooms=new Map<string,{scene:T.Scene,piece:SetPiece|Landscape}>()
  scene=new T.Scene()
  cam=new T.PerspectiveCamera(42,16/9,.025,1800)
  kai=new CharacterPrefab2()
@@ -201,7 +203,7 @@ export class Skyway{
   if(m.set!=='town'&&m.set!=='skyway'){
    let room=this.rooms.get(m.set)
    if(!room){
-    const scene=new T.Scene(),piece=new SetPiece(m.set)
+    const scene=new T.Scene(),piece=isWorld47(m.set)?new Landscape(m.set):new SetPiece(m.set)
     piece.apply(scene);scene.add(piece.root)
     this.rooms.set(m.set,room={scene,piece})
    }
@@ -209,6 +211,7 @@ export class Skyway{
    world=room.scene
   }
   this.shadow.visible=m.set!=='human_body'
+  this.kai.setSpacesuit(isWorld47(m.set)&&(beat.spacesuit??['lunar_outpost','coral_reef','mars_valley'].includes(m.set)),true)
   this.bag.visible=!fixed
   if(this.kai.root.parent!==world)world.add(this.kai.root,this.shadow)
   const natural=!!m.natural, motion=dynamics(m,q,duration)

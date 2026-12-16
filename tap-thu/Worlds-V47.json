@@ -1,0 +1,658 @@
+{
+  "title": "カイと巡る八つの世界",
+  "title_vi": "Cùng Kai khám phá 8 thế giới",
+  "aspect": "16:9",
+  "beats": [
+    {
+      "id": "world47_1",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 5,
+      "ja_narration": "月から見ると、地球って青いね！",
+      "vi_note": "Từ Mặt Trăng nhìn về, Trái Đất xanh thật!",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "lunar_outpost",
+        "start": 0,
+        "natural": true,
+        "focus": 1,
+        "actions": [
+          {
+            "pose": "stand",
+            "at": 0
+          },
+          {
+            "pose": "jump",
+            "at": 0.13
+          },
+          {
+            "pose": "cheer",
+            "at": 0.8
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 5,
+            "height": 1.22,
+            "radius": 5.35,
+            "aim": 1.27,
+            "fov": 46
+          },
+          {
+            "at": 1,
+            "angle": -5,
+            "height": 1.54,
+            "radius": 4.05,
+            "aim": 1.28,
+            "fov": 42
+          }
+        ],
+        "gravity": 1.62,
+        "life": {
+          "clock": 0,
+          "rate": 1
+        },
+        "cinema": {
+          "rig": "push",
+          "power": 32,
+          "look": "space",
+          "pull": "hold",
+          "cue": 40,
+          "edge": 26
+        }
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "world47_2",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 5,
+      "ja_narration": "あっ、赤い砂の向こうに探査車がいる！",
+      "vi_note": "Kìa, một chiếc xe thám hiểm giữa cát đỏ!",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "mars_valley",
+        "start": 0,
+        "natural": true,
+        "focus": 1,
+        "actions": [
+          {
+            "pose": "walk",
+            "at": 0
+          },
+          {
+            "pose": "scan",
+            "at": 0.3
+          },
+          {
+            "pose": "point",
+            "at": 0.71
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": -11,
+            "height": 1.22,
+            "radius": 5.35,
+            "aim": 1.27,
+            "fov": 46
+          },
+          {
+            "at": 1,
+            "angle": 11,
+            "height": 1.54,
+            "radius": 4.05,
+            "aim": 1.28,
+            "fov": 42
+          }
+        ],
+        "gravity": 3.71,
+        "life": {
+          "clock": 0,
+          "rate": 1
+        },
+        "cinema": {
+          "rig": "shoulder",
+          "power": 53,
+          "look": "amber",
+          "pull": "hold",
+          "cue": 40,
+          "edge": 26
+        }
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "world47_3",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 5,
+      "ja_narration": "窓の外を、人工衛星が通り過ぎていく。",
+      "vi_note": "Ngoài cửa sổ, vệ tinh lướt qua.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "orbital_deck",
+        "start": 0,
+        "natural": true,
+        "focus": 1,
+        "actions": [
+          {
+            "pose": "look",
+            "at": 0
+          },
+          {
+            "pose": "wave",
+            "at": 0.3
+          },
+          {
+            "pose": "scan",
+            "at": 0.71
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 6,
+            "height": 1.22,
+            "radius": 5.35,
+            "aim": 1.27,
+            "fov": 46
+          },
+          {
+            "at": 1,
+            "angle": -6,
+            "height": 1.54,
+            "radius": 4.05,
+            "aim": 1.28,
+            "fov": 42
+          }
+        ],
+        "gravity": 9.81,
+        "life": {
+          "clock": 0,
+          "rate": 1
+        },
+        "cinema": {
+          "rig": "sweep",
+          "power": 35,
+          "look": "space",
+          "pull": "hold",
+          "cue": 40,
+          "edge": 26
+        },
+        "partner": "friend"
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "world47_4",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 5,
+      "ja_narration": "見て！　サンゴの上を魚が泳いでる。",
+      "vi_note": "Nhìn kìa! Đàn cá bơi trên rạn san hô.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "coral_reef",
+        "start": 0,
+        "natural": true,
+        "focus": 1,
+        "actions": [
+          {
+            "pose": "scan",
+            "at": 0
+          },
+          {
+            "pose": "startle",
+            "at": 0.3
+          },
+          {
+            "pose": "look",
+            "at": 0.71
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": -9,
+            "height": 1.22,
+            "radius": 5.35,
+            "aim": 1.27,
+            "fov": 46
+          },
+          {
+            "at": 1,
+            "angle": 9,
+            "height": 1.54,
+            "radius": 4.05,
+            "aim": 1.28,
+            "fov": 42
+          }
+        ],
+        "gravity": 9.81,
+        "life": {
+          "clock": 0,
+          "rate": 1
+        },
+        "cinema": {
+          "rig": "base",
+          "power": 45,
+          "look": "clean",
+          "pull": "hold",
+          "cue": 40,
+          "edge": 26
+        }
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "world47_5",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 5,
+      "ja_narration": "ポチ、雪の中に小屋が見えるよ！",
+      "vi_note": "Pochi, có căn nhà giữa rừng tuyết kìa!",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "snow_forest",
+        "start": 0,
+        "natural": true,
+        "focus": 1,
+        "actions": [
+          {
+            "pose": "walk",
+            "at": 0
+          },
+          {
+            "pose": "tired",
+            "at": 0.3
+          },
+          {
+            "pose": "wave",
+            "at": 0.71
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 7,
+            "height": 1.22,
+            "radius": 5.35,
+            "aim": 1.27,
+            "fov": 46
+          },
+          {
+            "at": 1,
+            "angle": -7,
+            "height": 1.54,
+            "radius": 4.05,
+            "aim": 1.28,
+            "fov": 42
+          }
+        ],
+        "gravity": 9.81,
+        "life": {
+          "clock": 0,
+          "rate": 1
+        },
+        "cinema": {
+          "rig": "push",
+          "power": 35,
+          "look": "clean",
+          "pull": "hold",
+          "cue": 40,
+          "edge": 26
+        },
+        "partner": "dog"
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "world47_6",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 5,
+      "ja_narration": "波の向こうに、白い帆が見える。",
+      "vi_note": "Một cánh buồm trắng thấp thoáng bên kia làn sóng.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "sunset_coast",
+        "start": 0,
+        "natural": true,
+        "focus": 1,
+        "actions": [
+          {
+            "pose": "look",
+            "at": 0
+          },
+          {
+            "pose": "wave",
+            "at": 0.3
+          },
+          {
+            "pose": "scan",
+            "at": 0.71
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 9,
+            "height": 1.22,
+            "radius": 5.35,
+            "aim": 1.27,
+            "fov": 46
+          },
+          {
+            "at": 1,
+            "angle": -9,
+            "height": 1.54,
+            "radius": 4.05,
+            "aim": 1.28,
+            "fov": 42
+          }
+        ],
+        "gravity": 9.81,
+        "life": {
+          "clock": 0,
+          "rate": 1
+        },
+        "cinema": {
+          "rig": "sweep",
+          "power": 28,
+          "look": "amber",
+          "pull": "hold",
+          "cue": 40,
+          "edge": 26
+        },
+        "partner": "dog"
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "world47_7",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 5,
+      "ja_narration": "街の明かりが、星みたいだね。",
+      "vi_note": "Đèn thành phố lấp lánh như những vì sao.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "city_roof",
+        "start": 0,
+        "natural": true,
+        "focus": 1,
+        "actions": [
+          {
+            "pose": "watch",
+            "at": 0
+          },
+          {
+            "pose": "point",
+            "at": 0.3
+          },
+          {
+            "pose": "look",
+            "at": 0.71
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": -12,
+            "height": 1.22,
+            "radius": 5.35,
+            "aim": 1.27,
+            "fov": 46
+          },
+          {
+            "at": 1,
+            "angle": 12,
+            "height": 1.54,
+            "radius": 4.05,
+            "aim": 1.28,
+            "fov": 42
+          }
+        ],
+        "gravity": 9.81,
+        "life": {
+          "clock": 0,
+          "rate": 1
+        },
+        "cinema": {
+          "rig": "crane",
+          "power": 39,
+          "look": "night",
+          "pull": "hold",
+          "cue": 40,
+          "edge": 26
+        }
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "world47_8",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 5,
+      "ja_narration": "うわっ、火口から溶岩が噴き上がった！",
+      "vi_note": "Ôi, dung nham phun lên từ miệng núi lửa!",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "lava_field",
+        "start": 0,
+        "natural": true,
+        "focus": 1,
+        "actions": [
+          {
+            "pose": "scan",
+            "at": 0
+          },
+          {
+            "pose": "startle",
+            "at": 0.3
+          },
+          {
+            "pose": "brace",
+            "at": 0.71
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": -7,
+            "height": 1.22,
+            "radius": 5.35,
+            "aim": 1.27,
+            "fov": 46
+          },
+          {
+            "at": 1,
+            "angle": 7,
+            "height": 1.54,
+            "radius": 4.05,
+            "aim": 1.28,
+            "fov": 42
+          }
+        ],
+        "gravity": 9.81,
+        "life": {
+          "clock": 0,
+          "rate": 1
+        },
+        "cinema": {
+          "rig": "punch",
+          "power": 50,
+          "look": "amber",
+          "pull": "hold",
+          "cue": 40,
+          "edge": 26
+        }
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ]
+    }
+  ]
+}

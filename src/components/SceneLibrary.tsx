@@ -1,11 +1,11 @@
 import {useState} from 'react'
-import {defaults as base,scenes45,portable,transfer,readBank,type Scope,type Template} from '@/lib/sceneBank'
+import {defaults as base,scenes47,scenes45,portable,transfer,readBank,type Scope,type Template} from '@/lib/sceneBank'
 import {actions,stages} from '@/lib/motion'
 import type {Beat} from '@/lib/types'
 const key='kai.motion.library.v43'
 const encode=(items:Template[])=>JSON.stringify({version:'kai-scenes-1',items})
-export default function SceneLibrary({enhanced,beat,index,save,duration}:{enhanced:boolean,beat:Beat,index:number,save:(b:Beat)=>void,duration:number}){
- const defaults=enhanced?scenes45.concat(base):base
+export default function SceneLibrary({extended,enhanced,beat,index,save,duration}:{extended:boolean,enhanced:boolean,beat:Beat,index:number,save:(b:Beat)=>void,duration:number}){
+ const defaults=extended?scenes47.concat(scenes45,base):enhanced?scenes45.concat(base):base
  const [bank,update]=useState<Template[]>(()=>{try{return readBank(localStorage.getItem(key)||'')}catch{return []}})
  const [id,select]=useState(enhanced?0:10),[scope,mode]=useState<Scope>('all'),[msg,say]=useState('')
  const [undo,record]=useState<{before:Beat,after:Beat}>()
