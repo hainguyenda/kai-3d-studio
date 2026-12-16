@@ -22,7 +22,7 @@ function openDb(): Promise<IDBDatabase | null> {
     try {
       if (typeof indexedDB === "undefined") return resolve(null);
       const episodeTab = window.location.pathname.replace(/\/$/, "") === "/v3";
-      const req = indexedDB.open(["", "/v49"].includes(window.location.pathname.replace(/\/$/, "")) ? (new URLSearchParams(window.location.search).get("tour")==="1"?"kai3d.audio.v49.tour":"kai3d.audio.v49") : window.location.pathname.replace(/\/$/, "") === "/v47" ? (new URLSearchParams(window.location.search).get("tour")==="1"?"kai3d.audio.v47.tour":"kai3d.audio.v47") : window.location.pathname.replace(/\/$/, "") === "/v46" ? "kai3d.audio.v46" : window.location.pathname.replace(/\/$/, "") === "/v45" ? "kai3d.audio.v45" : window.location.pathname.replace(/\/$/, "") === "/v43" ? "kai3d.audio.v43" : window.location.pathname.replace(/\/$/, "") === "/v42" ? "kai3d.audio.v42" : window.location.pathname.replace(/\/$/, "") === "/v41" ? "kai3d.audio.v41" : window.location.pathname.replace(/\/$/, "") === "/v4" ? "kai3d.audio.v4" : episodeTab ? "kai3d.audio.day12.v3" : "kai3d.audio", VERSION);
+      const req = indexedDB.open(["", "/v6"].includes(window.location.pathname.replace(/\/$/, "")) ? "kai3d.audio.v6" : ["/v49"].includes(window.location.pathname.replace(/\/$/, "")) ? (new URLSearchParams(window.location.search).get("tour")==="1"?"kai3d.audio.v49.tour":"kai3d.audio.v49") : window.location.pathname.replace(/\/$/, "") === "/v47" ? (new URLSearchParams(window.location.search).get("tour")==="1"?"kai3d.audio.v47.tour":"kai3d.audio.v47") : window.location.pathname.replace(/\/$/, "") === "/v46" ? "kai3d.audio.v46" : window.location.pathname.replace(/\/$/, "") === "/v45" ? "kai3d.audio.v45" : window.location.pathname.replace(/\/$/, "") === "/v43" ? "kai3d.audio.v43" : window.location.pathname.replace(/\/$/, "") === "/v42" ? "kai3d.audio.v42" : window.location.pathname.replace(/\/$/, "") === "/v41" ? "kai3d.audio.v41" : window.location.pathname.replace(/\/$/, "") === "/v4" ? "kai3d.audio.v4" : episodeTab ? "kai3d.audio.day12.v3" : "kai3d.audio", VERSION);
       req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE); };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => resolve(null);
@@ -64,3 +64,4 @@ export async function loadAllAudio(): Promise<Record<string, StoredAudio>> {
 
 /** chữ ký lời đọc cả bài, để biết file cả bài còn khớp kịch bản không */
 export const narrationSignature = (narrations: string[]) => narrations.join("\u0001");
+

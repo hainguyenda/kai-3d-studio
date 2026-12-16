@@ -1,8 +1,1236 @@
 {
   "title": "もしも月まで歩いて行けたら、何歳で帰ってくる？",
-  "title_vi": "Đi bộ lên Mặt Trăng, khi về nhà bạn sẽ bao nhiêu tuổi?",
+  "title_vi": "Đi bộ lên Mặt Trăng · Từ cửa nhà đến cây cầu",
   "aspect": "16:9",
+  "score6": "moon30",
   "beats": [
+    {
+      "id": "moon6_start_1",
+      "scene": "japanese_street",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 4,
+      "ja_narration": "行ってきます！　月まで歩いてくるね。",
+      "vi_note": "Con đi đây! Con đi bộ lên Mặt Trăng nhé.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "town",
+        "natural": true,
+        "life": {
+          "clock": 0,
+          "crowd": 16,
+          "vehicles": true,
+          "dog": true,
+          "wind": true
+        },
+        "start": 0,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "wave"
+          },
+          {
+            "at": 0.25,
+            "pose": "walk"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": -15,
+            "radius": 4.5,
+            "height": 1.68,
+            "aim": 1.22,
+            "pan": -0.32,
+            "fov": 39
+          },
+          {
+            "at": 0.58,
+            "angle": 9,
+            "radius": 3.7,
+            "height": 1.31,
+            "aim": 1.12,
+            "pan": 0,
+            "fov": 42
+          },
+          {
+            "at": 1,
+            "angle": 32,
+            "radius": 3.7,
+            "height": 0.96,
+            "aim": 1.02,
+            "pan": -0.29,
+            "fov": 43
+          }
+        ],
+        "focus": 1,
+        "side": -1
+      },
+      "soundEffects": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.16
+        }
+      ],
+      "intent49": "intro",
+      "lock49": true,
+      "reel6": {
+        "shots": [
+          {
+            "at": 0,
+            "end": 2.32,
+            "label": "Rời nhà 1",
+            "from": [
+              -1.16469,
+              1.68,
+              4.34667,
+              -0.3091,
+              1.22,
+              -0.08282,
+              39,
+              0
+            ],
+            "to": [
+              0.57881,
+              1.31,
+              3.65445,
+              0.0,
+              1.12,
+              -0.0,
+              42,
+              0
+            ],
+            "ease": "linear"
+          },
+          {
+            "at": 2.32,
+            "end": 4,
+            "label": "Rời nhà 2",
+            "from": [
+              0.57881,
+              1.31,
+              3.65445,
+              0.0,
+              1.12,
+              -0.0,
+              42,
+              0
+            ],
+            "to": [
+              1.9607,
+              0.96,
+              3.13778,
+              -0.24593,
+              1.02,
+              0.15368,
+              43,
+              0
+            ],
+            "ease": "linear"
+          }
+        ],
+        "overlays": [
+          {
+            "kind": "text",
+            "at": 0.15,
+            "end": 3.7,
+            "text": "月まで、歩いて？",
+            "size": 52,
+            "x": 49,
+            "y": 90,
+            "accent": true
+          }
+        ]
+      },
+      "chapter": "玄関から月へ"
+    },
+    {
+      "id": "moon6_start_2",
+      "scene": "japanese_street",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 4,
+      "ja_narration": "ポチも行くの？　帰りは何年も先だよ。",
+      "vi_note": "Pochi cũng đi à? Phải mấy năm nữa mới về đấy.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "town",
+        "natural": true,
+        "life": {
+          "clock": 4,
+          "crowd": 16,
+          "vehicles": true,
+          "dog": true,
+          "wind": true
+        },
+        "start": 3.54,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "walk"
+          },
+          {
+            "at": 0.3,
+            "pose": "greet"
+          },
+          {
+            "at": 0.86,
+            "pose": "stand"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 45,
+            "radius": 4,
+            "height": 1.24,
+            "aim": 1,
+            "pan": 0.23,
+            "fov": 41
+          },
+          {
+            "at": 0.38,
+            "angle": 11,
+            "radius": 3.69,
+            "height": 0.86,
+            "aim": 0.93,
+            "pan": 0.51,
+            "fov": 43
+          },
+          {
+            "at": 0.39,
+            "angle": 138,
+            "radius": 2.64,
+            "height": 0.78,
+            "aim": 0.85,
+            "pan": -0.7,
+            "fov": 40,
+            "cut": true
+          },
+          {
+            "at": 0.76,
+            "angle": 163,
+            "radius": 2.42,
+            "height": 0.7,
+            "aim": 0.78,
+            "pan": -0.78,
+            "fov": 42
+          },
+          {
+            "at": 0.77,
+            "angle": 24,
+            "radius": 3.52,
+            "height": 1.05,
+            "aim": 0.95,
+            "pan": 0.48,
+            "fov": 40,
+            "cut": true
+          },
+          {
+            "at": 1,
+            "angle": 36,
+            "radius": 3.6,
+            "height": 1.1,
+            "aim": 1,
+            "pan": 0.31,
+            "fov": 42
+          }
+        ],
+        "focus": 1
+      },
+      "lock49": true,
+      "reel6": {
+        "shots": [
+          {
+            "at": 0,
+            "end": 1.56,
+            "label": "Gặp Pochi 1",
+            "from": [
+              2.82843,
+              1.24,
+              2.82843,
+              0.16263,
+              1,
+              -0.16263,
+              41,
+              0
+            ],
+            "to": [
+              0.70409,
+              0.86,
+              3.6222,
+              0.50063,
+              0.93,
+              -0.09731,
+              43,
+              0
+            ],
+            "ease": "linear"
+          },
+          {
+            "at": 1.56,
+            "end": 3.08,
+            "label": "Gặp Pochi 2",
+            "from": [
+              1.7665,
+              0.78,
+              -1.9619,
+              0.5202,
+              0.85,
+              0.46839,
+              40,
+              0
+            ],
+            "to": [
+              0.70754,
+              0.7,
+              -2.31426,
+              0.74592,
+              0.78,
+              0.22805,
+              42,
+              0
+            ],
+            "ease": "linear"
+          },
+          {
+            "at": 3.08,
+            "end": 4,
+            "label": "Gặp Pochi 3",
+            "from": [
+              1.43171,
+              1.05,
+              3.21568,
+              0.4385,
+              0.95,
+              -0.19523,
+              40,
+              0
+            ],
+            "to": [
+              2.11603,
+              1.1,
+              2.91246,
+              0.2508,
+              1,
+              -0.18221,
+              42,
+              0
+            ],
+            "ease": "linear"
+          }
+        ],
+        "overlays": []
+      }
+    },
+    {
+      "id": "moon6_start_3",
+      "scene": "japanese_street",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "curious",
+      "hideHud": true,
+      "previewSeconds": 4,
+      "ja_narration": "月に行くのに、赤信号だ。",
+      "vi_note": "Đi lên Mặt Trăng mà vẫn phải chờ đèn đỏ.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "town",
+        "natural": true,
+        "life": {
+          "clock": 8,
+          "crowd": 16,
+          "vehicles": true,
+          "dog": true,
+          "wind": true
+        },
+        "start": 4.956,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "walk"
+          },
+          {
+            "at": 0.45,
+            "pose": "scan"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 142,
+            "radius": 4.1,
+            "height": 2.41,
+            "aim": 1.03,
+            "pan": -0.38,
+            "fov": 49
+          },
+          {
+            "at": 0.6,
+            "angle": 176,
+            "radius": 4.85,
+            "height": 2.26,
+            "aim": 1.48,
+            "pan": 0.32,
+            "fov": 49
+          },
+          {
+            "at": 1,
+            "angle": 192,
+            "radius": 4.1,
+            "height": 1.86,
+            "aim": 1.57,
+            "pan": 0.3,
+            "fov": 51
+          }
+        ],
+        "focus": 1
+      },
+      "soundEffects": [
+        {
+          "name": "whoosh",
+          "at": 2.48,
+          "volume": 0.16
+        }
+      ],
+      "lock49": true,
+      "reel6": {
+        "shots": [
+          {
+            "at": 0,
+            "end": 2.4,
+            "label": "Chờ đèn đỏ 1",
+            "from": [
+              2.52421,
+              2.41,
+              -3.23084,
+              0.29944,
+              1.03,
+              0.23395,
+              49,
+              0
+            ],
+            "to": [
+              0.33832,
+              2.26,
+              -4.83819,
+              -0.31922,
+              1.48,
+              -0.02232,
+              49,
+              0
+            ],
+            "ease": "linear"
+          },
+          {
+            "at": 2.4,
+            "end": 4,
+            "label": "Chờ đèn đỏ 2",
+            "from": [
+              0.33832,
+              2.26,
+              -4.83819,
+              -0.31922,
+              1.48,
+              -0.02232,
+              49,
+              0
+            ],
+            "to": [
+              -0.85244,
+              1.86,
+              -4.01041,
+              -0.29344,
+              1.57,
+              0.06237,
+              51,
+              0
+            ],
+            "ease": "linear"
+          }
+        ],
+        "overlays": []
+      }
+    },
+    {
+      "id": "moon6_start_4",
+      "scene": "japanese_street",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 7.2,
+      "ja_narration": "青だ！　みんなは駅へ。ぼくは、あの月へ。あれ、ここで道が終わってる。",
+      "vi_note": "Đèn xanh! Mọi người đi ra ga. Còn mình đi lên Mặt Trăng. Ơ, hết đường rồi.",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "town",
+        "natural": true,
+        "life": {
+          "clock": 12,
+          "crowd": 16,
+          "vehicles": true,
+          "dog": true,
+          "wind": true
+        },
+        "start": 7.08,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "scan"
+          },
+          {
+            "at": 0.06,
+            "pose": "walk"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 177,
+            "radius": 4.5,
+            "height": 2.07,
+            "aim": 1.45,
+            "pan": 0.26,
+            "fov": 48
+          },
+          {
+            "at": 0.28,
+            "angle": 158,
+            "radius": 5.6,
+            "height": 3.1,
+            "aim": 1.25,
+            "pan": 0,
+            "fov": 54
+          },
+          {
+            "at": 0.29,
+            "angle": 108,
+            "radius": 9,
+            "height": 6.4,
+            "aim": 0.56,
+            "pan": 0,
+            "fov": 49,
+            "cut": true
+          },
+          {
+            "at": 0.69,
+            "angle": 78,
+            "radius": 8.65,
+            "height": 5.5,
+            "aim": 0.76,
+            "pan": -0.46,
+            "fov": 51
+          },
+          {
+            "at": 0.7,
+            "angle": -32,
+            "radius": 4.25,
+            "height": 1.55,
+            "aim": 1.18,
+            "pan": -0.51,
+            "fov": 45,
+            "cut": true
+          },
+          {
+            "at": 1,
+            "angle": -4,
+            "radius": 3.89,
+            "height": 1.25,
+            "aim": 1.16,
+            "pan": -0.34,
+            "fov": 43
+          }
+        ],
+        "focus": 1
+      },
+      "soundEffects": [
+        {
+          "name": "tick",
+          "at": 0.1,
+          "volume": 0.16
+        }
+      ],
+      "lock49": true,
+      "reel6": {
+        "shots": [
+          {
+            "at": 0,
+            "end": 2.088,
+            "label": "Qua đường 1",
+            "from": [
+              0.23551,
+              2.07,
+              -4.49383,
+              -0.25964,
+              1.45,
+              -0.01361,
+              48,
+              0
+            ],
+            "to": [
+              2.0978,
+              3.1,
+              -5.19223,
+              -0.0,
+              1.25,
+              -0.0,
+              54,
+              0
+            ],
+            "ease": "linear"
+          },
+          {
+            "at": 2.088,
+            "end": 5.04,
+            "label": "Qua đường 2",
+            "from": [
+              8.55951,
+              6.4,
+              -2.78115,
+              -0.0,
+              0.56,
+              -0.0,
+              49,
+              0
+            ],
+            "to": [
+              8.46098,
+              5.5,
+              1.79844,
+              -0.09564,
+              0.76,
+              0.44995,
+              51,
+              0
+            ],
+            "ease": "linear"
+          },
+          {
+            "at": 5.04,
+            "end": 7.2,
+            "label": "Qua đường 3",
+            "from": [
+              -2.25216,
+              1.55,
+              3.6042,
+              -0.4325,
+              1.18,
+              -0.27026,
+              45,
+              0
+            ],
+            "to": [
+              -0.27135,
+              1.25,
+              3.88052,
+              -0.33917,
+              1.16,
+              -0.02372,
+              43,
+              0
+            ],
+            "ease": "linear"
+          }
+        ],
+        "overlays": [
+          {
+            "kind": "text",
+            "at": 0.1,
+            "end": 1.9,
+            "text": "青だ！",
+            "size": 54,
+            "x": 64,
+            "y": 94,
+            "accent": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "moon6_start_5",
+      "scene": "japanese_street",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "curious",
+      "hideHud": true,
+      "previewSeconds": 4.6,
+      "ja_narration": "電車の音が消えた。今度は、足元から？",
+      "vi_note": "Tiếng tàu vừa tắt. Giờ tiếng động lại phát ra từ dưới chân?",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "town",
+        "natural": true,
+        "life": {
+          "clock": 19.2,
+          "crowd": 16,
+          "vehicles": true,
+          "dog": true,
+          "wind": true
+        },
+        "start": 15.0662,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "walk"
+          },
+          {
+            "at": 0.52,
+            "pose": "look"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 164,
+            "radius": 4.91,
+            "height": 1.98,
+            "aim": 2.56,
+            "pan": -0.47,
+            "fov": 53
+          },
+          {
+            "at": 0.48,
+            "angle": 181,
+            "radius": 4.2,
+            "height": 0.86,
+            "aim": 2.11,
+            "pan": -0.12,
+            "fov": 58
+          },
+          {
+            "at": 0.76,
+            "angle": 186,
+            "radius": 3.5,
+            "height": 1.07,
+            "aim": 2.23,
+            "pan": 0,
+            "fov": 58
+          },
+          {
+            "at": 1,
+            "angle": 186,
+            "radius": 3.7,
+            "height": 1.02,
+            "aim": 2.33,
+            "pan": 0,
+            "fov": 56
+          }
+        ],
+        "focus": 1
+      },
+      "soundEffects": [
+        {
+          "name": "whoosh",
+          "at": 1.8,
+          "volume": 0.16
+        }
+      ],
+      "lock49": true,
+      "reel6": {
+        "shots": [
+          {
+            "at": 0,
+            "end": 2.208,
+            "label": "Tàu chạy qua 1",
+            "from": [
+              1.35338,
+              1.98,
+              -4.71979,
+              0.45179,
+              2.56,
+              0.12955,
+              53,
+              0
+            ],
+            "to": [
+              -0.0733,
+              0.86,
+              -4.19936,
+              0.11998,
+              2.11,
+              -0.00209,
+              58,
+              0
+            ],
+            "ease": "linear"
+          },
+          {
+            "at": 2.208,
+            "end": 3.496,
+            "label": "Tàu chạy qua 2",
+            "from": [
+              -0.0733,
+              0.86,
+              -4.19936,
+              0.11998,
+              2.11,
+              -0.00209,
+              58,
+              0
+            ],
+            "to": [
+              -0.36585,
+              1.07,
+              -3.48083,
+              -0.0,
+              2.23,
+              0.0,
+              58,
+              0
+            ],
+            "ease": "linear"
+          },
+          {
+            "at": 3.496,
+            "end": 4.6,
+            "label": "Tàu chạy qua 3",
+            "from": [
+              -0.36585,
+              1.07,
+              -3.48083,
+              -0.0,
+              2.23,
+              0.0,
+              58,
+              0
+            ],
+            "to": [
+              -0.38676,
+              1.02,
+              -3.67973,
+              -0.0,
+              2.33,
+              0.0,
+              56,
+              0
+            ],
+            "ease": "linear"
+          }
+        ],
+        "overlays": []
+      }
+    },
+    {
+      "id": "moon6_start_6",
+      "scene": "japanese_street",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "curious",
+      "hideHud": true,
+      "previewSeconds": 4.5,
+      "ja_narration": "うわっ、道路が浮いた！　街が小さくなる！",
+      "vi_note": "Mặt đường bay lên! Cả thành phố nhỏ dần!",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "town",
+        "natural": true,
+        "life": {
+          "clock": 23.8,
+          "crowd": 16,
+          "vehicles": true,
+          "dog": true,
+          "wind": true,
+          "lift": true
+        },
+        "start": 17.8888,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "look"
+          },
+          {
+            "at": 0.19,
+            "pose": "startle"
+          },
+          {
+            "at": 0.53,
+            "pose": "tired"
+          },
+          {
+            "at": 0.78,
+            "pose": "look"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 186,
+            "radius": 3.7,
+            "height": 1.02,
+            "aim": 2.33,
+            "pan": 0,
+            "fov": 56
+          },
+          {
+            "at": 0.27,
+            "angle": 216,
+            "radius": 5.5,
+            "height": 4,
+            "aim": 1,
+            "pan": 0,
+            "fov": 53
+          },
+          {
+            "at": 0.58,
+            "angle": 289,
+            "radius": 6,
+            "height": 9,
+            "aim": 0.5,
+            "pan": 0,
+            "fov": 54
+          },
+          {
+            "at": 0.83,
+            "angle": 345,
+            "radius": 4.8,
+            "height": 4.9,
+            "aim": 0.91,
+            "pan": -0.4,
+            "fov": 46
+          },
+          {
+            "at": 1,
+            "angle": 378,
+            "radius": 3.9,
+            "height": 1.24,
+            "aim": 1.13,
+            "pan": -0.32,
+            "fov": 41
+          }
+        ],
+        "focus": 1
+      },
+      "soundEffects": [
+        {
+          "name": "whoosh",
+          "volume": 0.23,
+          "at": 0.48
+        }
+      ],
+      "lock49": true,
+      "reel6": {
+        "shots": [
+          {
+            "at": 0,
+            "end": 1.215,
+            "label": "Bệ nâng 1",
+            "from": [
+              -0.38676,
+              1.02,
+              -3.67973,
+              -0.0,
+              2.33,
+              0.0,
+              56,
+              0
+            ],
+            "to": [
+              -3.23282,
+              4,
+              -4.44959,
+              -0.0,
+              1,
+              0.0,
+              53,
+              0
+            ],
+            "ease": "linear"
+          },
+          {
+            "at": 1.215,
+            "end": 2.61,
+            "label": "Bệ nâng 2",
+            "from": [
+              -3.23282,
+              4,
+              -4.44959,
+              -0.0,
+              1,
+              0.0,
+              53,
+              0
+            ],
+            "to": [
+              -5.67311,
+              9,
+              1.95341,
+              0.0,
+              0.5,
+              0.0,
+              54,
+              0
+            ],
+            "ease": "linear"
+          },
+          {
+            "at": 2.61,
+            "end": 3.735,
+            "label": "Bệ nâng 3",
+            "from": [
+              -5.67311,
+              9,
+              1.95341,
+              0.0,
+              0.5,
+              0.0,
+              54,
+              0
+            ],
+            "to": [
+              -1.24233,
+              4.9,
+              4.63644,
+              -0.38637,
+              0.91,
+              -0.10353,
+              46,
+              0
+            ],
+            "ease": "linear"
+          },
+          {
+            "at": 3.735,
+            "end": 4.5,
+            "label": "Bệ nâng 4",
+            "from": [
+              -1.24233,
+              4.9,
+              4.63644,
+              -0.38637,
+              0.91,
+              -0.10353,
+              46,
+              0
+            ],
+            "to": [
+              1.20517,
+              1.24,
+              3.70912,
+              -0.30434,
+              1.13,
+              0.09889,
+              41,
+              0
+            ],
+            "ease": "linear"
+          }
+        ],
+        "overlays": []
+      }
+    },
+    {
+      "id": "moon6_start_7",
+      "scene": "earth_moon_space",
+      "characterAction": "idle",
+      "cameraPreset": "em_follow",
+      "emotion": "excited",
+      "hideHud": true,
+      "previewSeconds": 5,
+      "ja_narration": "足元から、一枚ずつ。月まで道ができていく！",
+      "vi_note": "Từng tấm cầu ghép lại từ dưới chân, vươn tới Mặt Trăng!",
+      "hudStart": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "hudEnd": {
+        "progress": 0,
+        "time": "00:00:00",
+        "depthKm": 0,
+        "speedKmh": 0
+      },
+      "motion": {
+        "set": "skyway",
+        "start": 0,
+        "actions": [
+          {
+            "at": 0,
+            "pose": "look"
+          },
+          {
+            "at": 0.42,
+            "pose": "startle"
+          },
+          {
+            "at": 0.73,
+            "pose": "look"
+          }
+        ],
+        "camera": [
+          {
+            "at": 0,
+            "angle": 146,
+            "radius": 2.7,
+            "height": 1.46,
+            "aim": 1.69
+          },
+          {
+            "at": 0.45,
+            "angle": 174,
+            "radius": 4.8,
+            "height": 1.86,
+            "aim": 1.93,
+            "pan": -0.57,
+            "fov": 48
+          },
+          {
+            "at": 1,
+            "angle": 184,
+            "radius": 8.3,
+            "height": 3.37,
+            "aim": 2.5,
+            "pan": -0.48,
+            "fov": 52
+          }
+        ],
+        "build": true,
+        "natural": true,
+        "focus": 0
+      },
+      "soundEffects": [
+        {
+          "name": "whoosh",
+          "at": 0.35,
+          "volume": 0.23
+        },
+        {
+          "name": "sparkle",
+          "at": 2.6,
+          "volume": 0.23
+        }
+      ],
+      "lock49": true,
+      "reel6": {
+        "shots": [
+          {
+            "at": 0,
+            "end": 1.05,
+            "label": "Cầu ghép từng tấm 1",
+            "from": [
+              1.20517,
+              1.24,
+              3.70912,
+              -0.30434,
+              1.13,
+              0.09889,
+              41,
+              0
+            ],
+            "to": [
+              -0.2,
+              1.53,
+              3.15,
+              0.04,
+              1.4,
+              0,
+              41,
+              0
+            ],
+            "ease": "linear"
+          },
+          {
+            "at": 1.05,
+            "end": 5,
+            "label": "Cầu ghép từng tấm 2",
+            "from": [
+              -1.14,
+              1.32,
+              -3.4,
+              0.05,
+              1.74,
+              2,
+              51,
+              0
+            ],
+            "to": [
+              -1.05,
+              0.48,
+              -2.3,
+              0.1,
+              1.62,
+              2.9,
+              53,
+              -0.075
+            ],
+            "ease": "linear"
+          }
+        ],
+        "overlays": []
+      }
+    },
     {
       "id": "moon6_open",
       "scene": "earth_moon_space",
@@ -23,8 +1251,8 @@
         "progress": 0
       },
       "lock49": true,
-      "vi_note": "Kai đi bộ lên Mặt Trăng. Mẹ hỏi mấy giờ về ăn cà ri. Đi suốt 24 giờ, Kai mới được 120 km. Xuất phát lúc 10 tuổi, khi về cậu sẽ bao nhiêu tuổi?",
-      "ja_narration": "",
+      "vi_note": "Cầu đã nối tới Mặt Trăng. Vừa đặt chân lên cầu thì mẹ hỏi mấy giờ về ăn cà ri. Đi suốt 24 giờ mới được 120 km. Lúc về Kai sẽ bao nhiêu tuổi?",
+      "ja_narration": "本当に月まで続いてる！　あれ、お母さんからだ。何時に帰るの？　あっ、帰りの分を忘れてた！　時速五キロで丸一日歩いて、百二十キロ。えっ、まだ全体の零点零三パーセント？　十歳で出発したぼく。家に着くのは何歳だろう？",
       "previewSeconds": 30,
       "reel6": {
         "shots": [
@@ -249,9 +1477,9 @@
           {
             "at": 0,
             "end": 1.48,
-            "text": "月まで歩いてみた。",
+            "text": "最初の一歩。",
             "x": 640,
-            "y": 618,
+            "y": 522,
             "size": 67,
             "accent": true,
             "kind": "text",
@@ -307,7 +1535,7 @@
             "end": 9.3,
             "text": "…帰り？",
             "x": 640,
-            "y": 600,
+            "y": 522,
             "size": 78,
             "accent": true,
             "kind": "text",
@@ -318,7 +1546,7 @@
             "end": 11.1,
             "text": "帰りの分、忘れてた！",
             "x": 640,
-            "y": 648,
+            "y": 522,
             "size": 50,
             "accent": false,
             "kind": "text",
@@ -329,7 +1557,7 @@
             "end": 12.7,
             "text": "時速５kmで、休まず歩くと…",
             "x": 640,
-            "y": 650,
+            "y": 522,
             "size": 52,
             "accent": false,
             "kind": "text",
@@ -357,7 +1585,7 @@
             "end": 19,
             "text": "丸一日で、120km！",
             "x": 640,
-            "y": 619,
+            "y": 522,
             "size": 58,
             "accent": false,
             "kind": "text",
@@ -383,7 +1611,7 @@
             "end": 23.3,
             "text": "まだ 0.03％！？",
             "x": 640,
-            "y": 592,
+            "y": 522,
             "size": 81,
             "accent": true,
             "kind": "text",
@@ -394,7 +1622,7 @@
             "end": 25.4,
             "text": "カレー、冷めちゃうな…",
             "x": 640,
-            "y": 592,
+            "y": 522,
             "size": 53,
             "accent": false,
             "kind": "text",
@@ -506,8 +1734,8 @@
             "pose": "walk"
           }
         ]
-      }
+      },
+      "chapter": "何時に帰る？"
     }
-  ],
-  "score6": "moon30"
+  ]
 }

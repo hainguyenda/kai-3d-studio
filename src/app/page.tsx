@@ -220,6 +220,7 @@ export default function StudioPage() {
     setVoiceMsg(null);
     const beats = episode.beats;
     for (let i = 0; i < beats.length; i++) {
+      if(!beats[i].ja_narration.trim())continue
       setGenProgress({ done: i, total: beats.length, label: `Đang tạo giọng beat ${i + 1}/${beats.length}…` });
       try { await generateBeat(beats[i]); }
       catch (e) { setVoiceMsg({ text: `Dừng ở beat ${i + 1}: ${e instanceof Error ? e.message : String(e)}`, kind: "err" }); setGenProgress(null); return; }
@@ -256,7 +257,7 @@ export default function StudioPage() {
   const onBgm = async (f?: File) => { if (!f) { setBgm(null); return; } try { setBgm(await decodeAudio(await f.arrayBuffer())); } catch { setVoiceMsg({ text: "Không đọc được nhạc nền", kind: "err" }); } };
 
   const onEpisodeChange = (input: Episode) => {
-    const ep = bedroomEpisode(input); if(ep.beats[0]?.reel6){setTime(0);setVideo(null);setBgm(null)}
+    const ep = bedroomEpisode(input); if(ep.beats[0]?.reel6 && ep.beats[0]!==episode.beats[0]){playRef.current?.stop();setTime(0);setVideo(null);setBgm(null)}
     // giọng cũ không còn khớp nếu đổi lời đọc
     setAudios(a => {
       const keep: Record<string, BeatAudio> = {};
@@ -272,6 +273,7 @@ export default function StudioPage() {
   };
 
   /* ---------- phát / xuất ---------- */
+  const offset6=episode.audio6?0:episode.beats[0]?.id==="moon6_start_1"?(timeline.starts[7]??0):0
   const [score,setScore]=useState<AudioBuffer|null>(null)
   const [soundState,setSoundState]=useState("")
   useEffect(()=>{
@@ -285,9 +287,16 @@ export default function StudioPage() {
       return res.arrayBuffer()
     }
     setSoundState("Đang nạp âm thanh…")
-    loadScore().then(decodeAudio).then(b=>{if(live){setScore(b);setSoundState("Nhạc và hiệu ứng đã sẵn sàng")}}).catch(()=>{if(live)setSoundState("Chưa có nhạc · mở JSON có âm thanh hoặc chọn MP3")})
+    loadScore().then(decodeAudio).then(b=>{
+      if(offset6>0){
+        const delay=Math.round(offset6*b.sampleRate)
+        const aligned=new AudioBuffer({length:b.length+delay,numberOfChannels:b.numberOfChannels,sampleRate:b.sampleRate})
+        for(let i=0;i<b.numberOfChannels;i++)aligned.getChannelData(i).set(b.getChannelData(i),delay)
+        b=aligned
+      }
+      if(live){setScore(b);setSoundState("Nhạc và hiệu ứng đã sẵn sàng")}}).catch(()=>{if(live)setSoundState("Chưa có nhạc · mở JSON có âm thanh hoặc chọn MP3")})
     return ()=>{live=false}
-  },[episode.audio6,episode.score6])
+  },[episode.audio6,episode.score6,offset6])
   const audioPayload = () => ({
     perBeat: episode.beats.map(b => audios[b.id]?.buffer), fullTrack: fullTrack?.buffer, bgm: bgm ?? score ?? undefined, bgmVolume:bgm?bgmVolume:score?1:0, sfx:score?false:sfx,
   });
@@ -295,6 +304,7 @@ export default function StudioPage() {
   const playSession = useRef(0);
   const seekTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const onPlay = async (fromOverride?: number) => {
+    if(soundState==="Đang nạp âm thanh…")return
     const eng = engineRef.current; if (!eng) return;
     if (Math.max(eng.out.width, eng.out.height) !== previewSize || eng.aspect !== aspect) eng.setResolution(previewSize, aspect);
     const session = ++playSession.current;
@@ -328,6 +338,7 @@ export default function StudioPage() {
   const onEditBeat = (i: number) => {onSeekBeat(i); if(advancedRef.current){advancedRef.current.open=true;advancedRef.current.scrollIntoView({block:"nearest",behavior:"smooth"});}};
 
   const onExport = async (trial=false,segment=false) => {
+    if(soundState==="Đang nạp âm thanh…"){setExportStatus(soundState);return}
     try {validate(episode)}catch(e){setExportStatus(String(e));return}
     const start=segment?Math.max(0,timeline.starts.filter(t=>t<=time).length-1):0
     const from=segment?timeline.starts[start]:0
@@ -434,6 +445,15 @@ export default function StudioPage() {
       </header>
       <fieldset disabled={working||exporting||playing||!!genProgress||!!busyBeat} className="mb-4 rounded-xl border border-studio-line bg-black/20 p-3 text-sm">
         <div className="flex flex-wrap items-center gap-2">
+          {hydrated&&isV6&&<label className="btn cursor-pointer">Mở JSON<input type="file" hidden accept=".json,application/json" onChange={async e=>{
+            const file=e.target.files?.[0];e.target.value="";if(!file)return
+            try{
+              const incoming=JSON.parse((await file.text()).replace(/^\uFEFF/,"")) as Episode
+              validate(incoming)
+              if(episode!==initialScript&&episode.beats.length>8&&!confirm("Mở JSON sẽ thay dự án hiện tại. Bạn đã lưu bản .kai cần giữ chưa?"))return
+              onEpisodeChange(incoming);setTime(0);setVideo(null);notify("Đã mở "+file.name+" · "+incoming.beats.length+" cảnh")
+            }catch(err){notify(String(err))}
+          }}/></label>}
           <button className="btn" onClick={saveProject}>Lưu dự án .kai</button>
           <label className="btn-ghost cursor-pointer">Mở .kai<input hidden type="file" accept=".kai" onChange={e=>{const f=e.target.files?.[0];if(f)void openProject(f);e.target.value=""}}/></label>
           <button className="btn-ghost" disabled={!ready} onClick={storyboard}>Bảng phân cảnh</button>
@@ -521,6 +541,7 @@ export default function StudioPage() {
         </div>
       </div>
       <footer className="mt-8 border-t border-studio-line py-3 text-xs text-studio-muted flex gap-4">
+        {hydrated&&isV6&&<a href="/v49" className="hover:text-white">Dự án V4.9</a>}
         {hydrated&&!isV49?<a href="/" className="hover:text-white">Quay về Studio 4.9</a>:<a href="/legacy" target="_blank" rel="noopener" className="hover:text-white">Mở dự án cũ V3</a>}
       </footer>
     </main>
